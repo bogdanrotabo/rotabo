@@ -474,6 +474,9 @@ if (window.top !== window.self) {
   .mp-brand .mp-gc-tag{text-align:center;}
   .mp-brand .mp-gc-mark b{font-weight:800;color:#9b3fc0;}
   .mp-brand .mp-gc-tag{font-size:.82rem;font-weight:700;color:#7c2d9c;}
+  /* selfish.now's mark is a wide wordmark, not a square icon: same height
+     as the other marks, its own width. */
+  .mp-brand .mp-sn-logo{width:auto;border-radius:6px;}
 
   /* Side by side is the point, but not at 320px: below that the three words
      stop fitting and the marks start hyphenating. Three now share the row
@@ -1721,6 +1724,14 @@ if (window.top !== window.self) {
       <a class="mp-brand mp-selfies" href="https://selfies.lol" target="_blank" rel="noopener">
         <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/selfies-mark.png" width="40" height="40" alt="">selfies<b>.lol</b></span>
         <span class="mp-gc-tag">Make your campus impossible to ignore.</span>
+      </a>
+      <!-- selfish.now, the fourth sister site, on the owner's instruction. It has
+           no icon of its own -- its mark is the wordmark in its masthead -- so
+           the card carries that wordmark, cropped at 2x from the live site on
+           its own dark ground (#151515), where the others carry their square marks. -->
+      <a class="mp-brand mp-selfish" href="https://selfish.now" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo mp-sn-logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="">selfish<b>.now</b></span>
+        <span class="mp-gc-tag">Am I selfish for this?</span>
       </a>
     </div>
     <p class="mp-invite" id="mainPartnerInvite" data-i18n="main_partner.invite" hidden>This place is held for an organisation that stands behind the idea. It costs nothing, and it never will.</p>
