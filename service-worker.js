@@ -1,7 +1,7 @@
 /* Written by scripts/build-sw.mjs from a hash of everything precached below.
    Do not edit by hand: it was a number someone had to remember to raise, and
    for many deploys nobody did. */
-const CACHE_VERSION = "v72b6d3b169";
+const CACHE_VERSION = "vb264a95104";
 const CACHE_NAME = "rotabo-cache-" + CACHE_VERSION;
 
 // Where Google tag gateway serves gtag.js and receives its measurement
@@ -41,7 +41,8 @@ const PRECACHE_URLS = [
   "/icons/apple-touch-icon-180.png",
   "/icons/gift-mark.svg",
   "/icons/topten-mark.png",
-  "/icons/selfies-mark.png"
+  "/icons/selfies-mark.png",
+  "/icons/selfish-now-wordmark.png"
 ].concat(LOCALE_CODES.map(function (code) {
   return "/locales/" + code + ".json";
 }));
