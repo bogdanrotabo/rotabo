@@ -3850,11 +3850,38 @@ if (window.top !== window.self) {
 })();
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("/service-worker.js").catch(function (err) {
-      console.error("Service worker registration failed:", err);
+  // Installed app: the worker is registered on load, and once a day -- the
+  // first time the site is opened or brought back to the front that day --
+  // the browser is asked for a new /service-worker.js. When one has been
+  // deployed it takes over and the page reloads once, straight away, so
+  // nobody runs yesterday's site in an app that never navigates.
+  (function () {
+    var KEY = "rotabo-sw-last-update", DAY = 864e5, checkedAt = 0, reloaded = false;
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || reloaded || Date.now() - checkedAt > 30000) return;
+      reloaded = true;
+      location.reload();
     });
-  });
+    function daily(reg) {
+      var last = 0;
+      try { last = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+      if (Date.now() - last < DAY) return;
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      checkedAt = Date.now();
+      reg.update().catch(function () {});
+    }
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/service-worker.js", { updateViaCache: "none" }).then(function (reg) {
+        daily(reg);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") daily(reg);
+        });
+      }).catch(function (err) {
+        console.error("Service worker registration failed:", err);
+      });
+    });
+  })();
 }
 
 (function(){
