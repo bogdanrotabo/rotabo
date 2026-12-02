@@ -91,6 +91,9 @@ const MANUAL_PRODUCTS: Record<string, string> = {
 // silently swallowed.
 const ALTE_SITURI: Record<string, string> = {
   "plink_1U8F7c2eIfG2oegb4npVFInN": "topten.one",
+  // selfish.now "promote": pays to lift a photo in its ranking. The link
+  // redirects to selfish.now/promote/return, and its own webhook credits it.
+  "plink_1Ugsx02eIfG2oegbezQYiKKZ": "selfish.now",
 };
 
 // The same four links, as the tier slug sponsors_tier_check accepts.
