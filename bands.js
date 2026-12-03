@@ -73,6 +73,14 @@
     return [row.city, country].filter(Boolean).join(", ");
   }
 
+  /* The flag of the listing's country, as the picture the rest of the site
+     uses: Windows draws no flag emoji. Nothing when the country is unknown. */
+  function flagOf(row){
+    var C = window.RotaboCountries;
+    var iso = C && C.flagImgFor ? C.isoFor(row.country || "") : "";
+    return iso ? " " + C.flagImgFor(iso, "") : "";
+  }
+
   /* Original sponsor artwork, copied unchanged from the sponsor's favicon.
      No approximation, recolouring or change to the actual sponsor list. */
   var SPONSOR_MARKS = {
@@ -134,7 +142,7 @@
          + (who ? '<span class="tick__who">' + esc(who.slice(0, 40)) + '</span>' : "")
          + '<span>' + esc(verb) + '</span>'
          + '<span class="tick__cat">' + esc(cat) + '</span>'
-         + (where ? '<span class="tick__where">' + esc(where) + '</span>' : "")
+         + (where ? '<span class="tick__where">' + esc(where) + flagOf(row) + '</span>' : "")
          + (row.number ? '<span class="tick__num">#' + esc(row.number) + '</span>' : "")
          + '</span>';
   }
@@ -243,9 +251,8 @@
     if (isBiz) return sponsorCells()
       .concat(companies.map(companyCell))
       .concat([inviteCell("#categories")]);
-    var out = sponsorCells();
-    listings.forEach(function(row){ out.push(listingCell(row)); });
-    return out;
+    // People only, since 2026-12-03: the sponsors run on the band below.
+    return listings.map(listingCell);
   }
 
   function bizCells(){
