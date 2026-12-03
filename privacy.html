@@ -318,7 +318,8 @@ if (window.top !== window.self) {
       .catch(function(){ if (curent === code) pune("en", engleza); });
   }
 
-  reia();
+  /* The first pass waits for the visitor's country -- see lang.js. */
+  if (window.RotaboLang && window.RotaboLang.ready) window.RotaboLang.ready(reia); else reia();
   /* Coming back after changing the language on the site: the browser restores
      this page from its back/forward cache, where no script runs again. */
   window.addEventListener("pageshow", function(e){ if (e.persisted) reia(); });
