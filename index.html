@@ -3836,16 +3836,20 @@ if (window.top !== window.self) {
       if (e.key === "Escape") closePanel();
     });
 
-    // Saved choice first, then the browser, then English. This used to fall
+    // Saved choice first, then the country, then the browser, then English. This used to fall
     // straight from "saved" to "en", so every first-time visitor on earth was
     // served English regardless of what their browser asked for -- and the
     // other thirty-seven dictionaries were reachable only by finding the flag
     // menu. lang.js holds the order of authority; LANGS is passed in because
     // this page owns the menu and decides what is in it.
-    var initial = window.RotaboLang
-      ? window.RotaboLang.preferred(LANGS.map(function(l){ return l.code; }))
-      : "en";
-    loadLang(initial);
+    // ready() waits for the country; a pick from the menu made meanwhile
+    // has already raised loadSeq, and stands.
+    var R = window.RotaboLang;
+    function open(){
+      if (loadSeq) return;
+      loadLang(R ? R.preferred(LANGS.map(function(l){ return l.code; })) : "en");
+    }
+    if (R && R.ready) R.ready(open); else open();
   });
 })();
 

@@ -634,10 +634,10 @@ var TOKEN = {
    The page in the reader's language.
    ---------------------------------------------------------------------
    Same dictionaries as the rest of the site, same rule for which one:
-   lang.js answers with the saved choice, then the browser's own list, then
-   English. A visitor who set the language on rotabo.app arrives here with
+   lang.js answers with the saved choice, the country, the browser's own
+   list, then English. A visitor who set the language on rotabo.app arrives here with
    it already chosen, and one who lands straight on this page from a link
-   gets their browser's language rather than English by default.
+   gets their country's language rather than English by default.
 
    There is no language menu here. The page is one screen of prose with a
    contract address in the middle of it, and the menu is two taps away on
@@ -688,6 +688,7 @@ var TOKEN = {
     if (window.__dupaTraducere) window.__dupaTraducere();
   }
 
+  function deschide() {
   var cod = window.RotaboLang ? window.RotaboLang.preferred() : 'en';
   document.documentElement.setAttribute('lang', cod);
   document.documentElement.setAttribute('dir', RTL.indexOf(cod) !== -1 ? 'rtl' : 'ltr');
@@ -697,6 +698,9 @@ var TOKEN = {
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { if (!d) return; dict = d; aplica(); })
     .catch(function () { /* English is already on the page */ });
+  }
+  /* Waits for the visitor's country -- see lang.js. */
+  if (window.RotaboLang && window.RotaboLang.ready) window.RotaboLang.ready(deschide); else deschide();
 })();
 
 (function () {

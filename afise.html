@@ -1067,7 +1067,7 @@ if (window.top !== window.self) {
     var curent = null;
 
     /* lang.js is the single place that decides the language: the visitor's
-       saved choice, then the browser, then English. Duplicating that rule here
+       saved choice, the country, the browser, then English. Duplicating that rule here
        is how this page and the rest of the site drift apart. The fallback
        covers lang.js failing to load -- the page still has to come up in
        something. */
@@ -1187,7 +1187,8 @@ if (window.top !== window.self) {
     fetch("locales/en.json").then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){ engleza = d; }).catch(function(){});
 
-    reia();
+    /* The first pass waits for the visitor's country -- see lang.js. */
+    if (window.RotaboLang && window.RotaboLang.ready) window.RotaboLang.ready(reia); else reia();
 
     /* Coming back to this page after changing the language on the site: the
        browser restores it from the back/forward cache, where no script runs

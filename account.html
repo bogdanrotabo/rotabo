@@ -269,14 +269,17 @@ if (window.top !== window.self) {
   // Guarded: with cookies/site data blocked, merely touching localStorage
   // throws and would kill this whole script. English is the safe answer.
   var LANG = "en";
-  // Saved choice, then the browser, then English -- see lang.js. Reading
+  // Saved choice, country, browser, then English -- see lang.js. Reading
   // storage alone meant a visitor who had never opened the flag menu got
   // English here even when the rest of their browser asked for something
   // else. The || "en" stays as the floor for a page loaded without lang.js.
-  try {
-    LANG = (window.RotaboLang && window.RotaboLang.preferred())
-        || localStorage.getItem("rotabo_lang") || "en";
-  } catch (e) {}
+  function pickLang(){
+    try {
+      LANG = (window.RotaboLang && window.RotaboLang.preferred())
+          || localStorage.getItem("rotabo_lang") || "en";
+    } catch (e) {}
+  }
+  pickLang();
   var T = {
     title: "My account",
     subtitle: "Log in to see everything you've listed, from any device.",
@@ -307,7 +310,15 @@ if (window.top !== window.self) {
   function tr(key){ return T[key]; }
 
   function loadTranslations(){
-    return fetch("locales/" + LANG + ".json")
+    // ready() is where the visitor's country lands, and with it the language.
+    return new Promise(function(resolve){
+      if (window.RotaboLang && window.RotaboLang.ready) window.RotaboLang.ready(resolve);
+      else resolve();
+    })
+      .then(function(){
+        pickLang();
+        return fetch("locales/" + LANG + ".json");
+      })
       .then(function(res){ return res.ok ? res.json() : null; })
       .then(function(dict){
         window.__dict = dict; // let viewer.js localize its unlock modal, as browse.html does
