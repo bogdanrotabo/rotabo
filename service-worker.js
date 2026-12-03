@@ -1,7 +1,7 @@
 /* Written by scripts/build-sw.mjs from a hash of everything precached below.
    Do not edit by hand: it was a number someone had to remember to raise, and
    for many deploys nobody did. */
-const CACHE_VERSION = "vc09a2884d1";
+const CACHE_VERSION = "vb9efb61d59";
 const CACHE_NAME = "rotabo-cache-" + CACHE_VERSION;
 
 // Where Google tag gateway serves gtag.js and receives its measurement
@@ -121,6 +121,10 @@ function din_cache(url) {
   });
 }
 
+function din_cache_activ(url) {
+  return caches.match(url.pathname, { ignoreSearch: true });
+}
+
 function retea_intai(request, url) {
   return new Promise(function (resolve) {
     var raspuns = false;
@@ -192,6 +196,32 @@ self.addEventListener("fetch", function (event) {
   // slow path is still correct next time.
   if (event.request.mode === "navigate") {
     event.respondWith(retea_intai(event.request, url));
+    return;
+  }
+
+  // A script or stylesheet named with its content hash (?v=, stamped by
+  // scripts/build-sw.mjs) is matched on the whole address. Falling into the
+  // ignoreSearch branch below would answer a new page with the old file,
+  // which is how every change to the bands arrived one visit late. The old
+  // copy is only for when the network has nothing.
+  if (url.searchParams.has("v") &&
+      (event.request.destination === "script" || event.request.destination === "style")) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(function (cache) {
+        return cache.match(event.request).then(function (exact) {
+          if (exact) return exact;
+          return fetch(event.request).then(function (res) {
+            if (res && res.status === 200 && !res.redirected) {
+              cache.put(event.request, res.clone());
+              return res;
+            }
+            return din_cache_activ(url).then(function (c) { return c || res; });
+          }).catch(function () {
+            return din_cache_activ(url).then(function (c) { return c || Response.error(); });
+          });
+        });
+      })
+    );
     return;
   }
 
