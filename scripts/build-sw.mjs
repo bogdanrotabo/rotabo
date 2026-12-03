@@ -35,6 +35,29 @@ if (!lista || !coduri) {
 const urls = [...lista[1].matchAll(/"([^"]+)"/g)].map(m => m[1])
   .concat([...coduri[1].matchAll(/"([^"]+)"/g)].map(m => `/locales/${m[1]}.json`));
 
+/* The pages name each script and stylesheet with a hash of its content
+   (/bands.js?v=1a2b3c4d), so a page never runs with last deploy's copy: a
+   changed file is a new address, which no cache has ever seen. Stamped here,
+   before the pages themselves are hashed below. */
+const activ = new Map(urls.filter(u => /^\/[\w-]+\.(js|css)$/.test(u)).map(u => [u,
+  createHash("sha256").update(readFileSync(join(root, u.slice(1)), "utf8").replaceAll(String.fromCharCode(13), ""))
+    .digest("hex").slice(0, 8)]));
+const nestampilate = [];
+for (const u of urls.filter(u => u.endsWith(".html"))) {
+  const p = join(root, u.slice(1));
+  if (!existsSync(p)) continue;
+  const inainte = readFileSync(p, "utf8");
+  const dupa = inainte.replace(/((?:src|href)=")(\/[\w-]+\.(?:js|css))(?:\?v=[0-9a-f]*)?(")/g,
+    (tot, a, cale, z) => activ.has(cale) ? `${a}${cale}?v=${activ.get(cale)}${z}` : tot);
+  if (dupa === inainte) continue;
+  nestampilate.push(u);
+  if (!process.argv.includes("--check")) writeFileSync(p, dupa);
+}
+if (nestampilate.length && process.argv.includes("--check")) {
+  console.error("build-sw: stale ?v= in " + nestampilate.join(", ") + ". Run: node scripts/build-sw.mjs");
+  process.exit(1);
+}
+
 const h = createHash("sha256");
 const lipsa = [];
 for (const u of urls.sort()) {
