@@ -148,6 +148,11 @@
   color:var(--category-ink);
   background:#fff;border-radius:999px;padding:4px 16px;margin:-4px 14px;
 }
-.ticker:not(.ticker--biz) [class*="tick--cat-"] .tick__num,
 .ticker:not(.ticker--biz) [class*="tick--cat-"] .tick__where::before,
 .ticker:not(.ticker--biz) [class*="tick--cat-"] .tick__num::before{color:var(--category-ink);}
+/* Here too, because crypto.html has the band and not the rest. */
+.tick__where .flagimg{display:inline-block;height:1em;width:auto;margin-inline-start:4px;vertical-align:-.12em;border-radius:2px;}
+/* Rotabo Market in the violet of its own card; the number in orange, the one
+   colour nothing else in the capsule has. */
+.ticker:not(.ticker--biz) .tick--cat-other .tick__cat{color:#7c2596;}
+.ticker:not(.ticker--biz) [class*="tick--cat-"] .tick__num{color:#c2410c;}
