@@ -56,10 +56,10 @@
 /* Partner wordmarks stay small; their original taglines remain available to assistive technology. */
 footer #mainPartnerBrands {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: .38rem;
   box-sizing: border-box;
-  width: min(100%, 38rem);
+  width: min(100%, 44rem);
   margin: .25rem auto 0;
   padding: 0;
 }
@@ -135,3 +135,8 @@ footer #mainPartnerBrands .mp-gc-tag {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.rotabo-top-origin { display: flex; justify-content: center; padding: .3rem 1rem .4rem; }
+.rotabo-top-origin > span { display: inline-flex; align-items: center; gap: .45em; font: 600 .78rem/1.4 system-ui, sans-serif; white-space: nowrap; }
+.rotabo-top-origin img { display: block; width: 1em; height: 1em; }
+footer #mainPartnerBrands .mp-kissmyass img { border-radius: .25rem; }
