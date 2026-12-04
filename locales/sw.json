@@ -608,6 +608,7 @@
     "tier_platinum": "Platinamu — CHF 10 000"
   },
   "share": {
+    "instagram_hint": "Bandika kiungo kwenye ujumbe wa Instagram au kwenye kibandiko cha kiungo katika Story yako.",
     "title": "Shiriki Rotabo",
     "copyLink": "Nakili kiungo"
   },
@@ -643,7 +644,7 @@
     "contact": "Kwa saizi nyingine, idadi nyingine ya nakala au toleo la lugha nyingine, andika kwa"
   },
   "footer": {
-    "legal": "Rotabo ni jukwaa la teknolojia. Madereva ni watoa huduma huru, si wafanyakazi wa Rotabo.",
+    "legal": "Rotabo huwakutanisha watu. Haitoi huduma zilizotangazwa wala haitozi kamisheni kwa makubaliano kati ya watumiaji.",
     "terms": "Masharti",
     "privacy": "Faragha",
     "driver_terms": "Masharti ya dereva",

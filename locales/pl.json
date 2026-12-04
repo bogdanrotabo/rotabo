@@ -823,6 +823,7 @@
     "tier_platinum": "Platyna — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Wklej link do wiadomości na Instagramie lub do naklejki z linkiem w swojej relacji.",
     "title": "Udostępnij Rotabo",
     "copyLink": "Skopiuj link"
   },
@@ -858,7 +859,7 @@
     "contact": "W sprawie innego formatu, innego nakładu lub wersji w innym języku pisz na"
   },
   "footer": {
-    "legal": "Rotabo to platforma technologiczna. Kierowcy są niezależnymi usługodawcami, a nie pracownikami Rotabo.",
+    "legal": "Rotabo łączy ludzi. Nie świadczy usług opisanych w ogłoszeniach ani nie pobiera prowizji od umów zawieranych między użytkownikami.",
     "terms": "Regulamin",
     "privacy": "Prywatność",
     "driver_terms": "Regulamin kierowców",

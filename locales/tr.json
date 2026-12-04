@@ -823,6 +823,7 @@
     "tier_platinum": "Platin — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Bağlantıyı bir Instagram mesajına veya hikâyendeki bağlantı çıkartmasına yapıştır.",
     "title": "Rotabo'yu paylaş",
     "copyLink": "Bağlantıyı kopyala"
   },
@@ -858,7 +859,7 @@
     "contact": "Başka bir boyut, başka bir baskı adedi veya başka bir dilde bir sürüm için şuraya yaz"
   },
   "footer": {
-    "legal": "Rotabo bir teknoloji platformudur. Sürücüler bağımsız hizmet sağlayıcılardır, Rotabo çalışanı değildir.",
+    "legal": "Rotabo insanları bir araya getirir. İlanlarda yer alan hizmetleri kendisi sunmaz ve kullanıcıların kendi aralarında yaptıkları anlaşmalardan komisyon almaz.",
     "terms": "Koşullar",
     "privacy": "Gizlilik",
     "driver_terms": "Sürücü koşulları",

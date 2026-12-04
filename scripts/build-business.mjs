@@ -68,6 +68,11 @@ const SWAPS = [
   ['<meta name="twitter:description" content="People need things. People have things. Rotabo connects them.">',
    '<meta name="twitter:description" content="People need companies. People have companies. Rotabo connects them.">'],
 
+  ['class="nb-audience nb-audience-personal" href="/" aria-current="true"',
+   'class="nb-audience nb-audience-personal" href="/"'],
+  ['class="nb-audience nb-audience-business" href="/business.html"',
+   'class="nb-audience nb-audience-business" href="/business.html" aria-current="true"'],
+
   ['<a class="biz" href="/business.html" data-i18n="nav.business">Business</a>',
    '<a class="biz" href="/" data-i18n="nav.personal">For people</a>'],
 ];

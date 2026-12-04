@@ -24,14 +24,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const output = renderFirstPaint(source);
   const packPath = new URL('market-copy.json',root);
   const directory = new URL('locales/',root);
-  const pack = Object.fromEntries(readdirSync(directory).filter(n => n.endsWith('.json')).sort().map(name =>
-    [name.slice(0,-5),JSON.parse(readFileSync(new URL(name,directory),'utf8')).neighbourhood]));
+  const dictionaries = readdirSync(directory).filter(n => n.endsWith('.json')).sort().map(name =>
+    [name.slice(0,-5),JSON.parse(readFileSync(new URL(name,directory),'utf8'))]);
+  const pack = Object.fromEntries(dictionaries.map(([code,dict])=>[code,dict.neighbourhood]));
+  const labels = Object.fromEntries(dictionaries.map(([code,dict])=>[code,[dict.footer.legal,dict.nav.personal,dict.nav.business,dict.share.instagram_hint]]));
+  const langPath = new URL('lang.js',root);
+  const langSource = readFileSync(langPath,'utf8');
+  const marker = /\/\* ROTABO_LABELS_START \*\/[\s\S]*?\/\* ROTABO_LABELS_END \*\//;
+  if (!marker.test(langSource)) throw Error('Missing current-labels marker in lang.js');
+  const langOutput = langSource.replace(marker, () => '/* ROTABO_LABELS_START */'+JSON.stringify(labels)+'/* ROTABO_LABELS_END */');
   const packed = JSON.stringify(pack) + '\n';
   const packCurrent = existsSync(packPath) && readFileSync(packPath,'utf8') === packed;
   if (process.argv.includes('--check')) {
-    if (source !== output || !packCurrent) { console.error('Update the marketplace with node scripts/build-market.mjs'); process.exitCode = 1; }
+    if (source !== output || !packCurrent || langSource!==langOutput) { console.error('Update the marketplace with node scripts/build-market.mjs'); process.exitCode = 1; }
   } else {
     if (source !== output) writeFileSync(target,output);
     if (!packCurrent) writeFileSync(packPath,packed);
+    if (langSource!==langOutput) writeFileSync(langPath,langOutput);
   }
 }

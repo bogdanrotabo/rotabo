@@ -53,3 +53,85 @@
   color: var(--text-dark, #3a1650);
 }
 .rotabo-swiss-origin svg { flex: none; }
+/* Partner wordmarks stay small; their original taglines remain available to assistive technology. */
+footer #mainPartnerBrands {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .38rem;
+  box-sizing: border-box;
+  width: min(100%, 38rem);
+  margin: .25rem auto 0;
+  padding: 0;
+}
+footer #mainPartnerBrands .mp-brand {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .14rem;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .27rem .2rem;
+  border: 1px solid #decee5;
+  border-radius: .55rem;
+  background: #f6ecf9;
+  box-shadow: none;
+  color: #63317e;
+  text-align: center;
+  text-decoration: none;
+  direction: ltr;
+}
+footer #mainPartnerBrands .mp-brand:hover {
+  text-decoration: none;
+  border-color: #9b3fc0;
+  background: #efe2f4;
+}
+footer #mainPartnerBrands .mp-brand:focus-visible {
+  outline: 3px solid #7c2d9c;
+  outline-offset: 2px;
+}
+footer #mainPartnerBrands .mp-gc-mark,
+footer #mainPartnerBrands .mp-label {
+  display: block;
+  max-width: 100%;
+  font: 700 .72rem/1.15 system-ui, sans-serif;
+  letter-spacing: -.02em;
+  color: inherit;
+}
+footer #mainPartnerBrands .mp-gc-mark b { color: inherit; }
+footer #mainPartnerBrands .mp-gc-logo,
+footer #mainPartnerBrands .mp-as-logo {
+  display: block;
+  width: 1.48rem;
+  height: 1.48rem;
+  margin: 0 auto .14rem;
+  object-fit: contain;
+}
+footer #mainPartnerBrands .mp-sn-logo {
+  width: 3.35rem;
+  border-radius: .2rem;
+}
+footer #mainPartnerBrands .mp-as-logo {
+  width: 3.15rem;
+  margin-bottom: 0;
+}
+footer #mainPartnerBrands .mp-gc-tag {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 39rem) {
+  footer #mainPartnerBrands {
+    width: min(100%, 20rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

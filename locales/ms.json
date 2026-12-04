@@ -608,6 +608,7 @@
     "tier_platinum": "Platinum — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Tampal pautan dalam mesej Instagram atau pada pelekat pautan dalam cerita anda.",
     "title": "Kongsi Rotabo",
     "copyLink": "Salin pautan"
   },
@@ -643,7 +644,7 @@
     "contact": "Untuk saiz lain, cetakan lain atau versi dalam bahasa lain, tulis kepada"
   },
   "footer": {
-    "legal": "Rotabo ialah platform teknologi. Pemandu adalah penyedia perkhidmatan bebas, bukan pekerja Rotabo.",
+    "legal": "Rotabo menghubungkan orang ramai. Rotabo tidak menyediakan perkhidmatan yang diiklankan dalam hantaran dan tidak mengenakan komisen atas persetujuan antara pengguna.",
     "terms": "Terma",
     "privacy": "Privasi",
     "driver_terms": "Terma pemandu",

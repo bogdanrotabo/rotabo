@@ -549,7 +549,7 @@
     "how": "Cum funcționează",
     "safety": "Siguranță",
     "business": "Firme",
-    "personal": "Persoane",
+    "personal": "Privați",
     "drive": "Devino șofer",
     "drivers": "Șoferi",
     "account": "Contul meu",
@@ -840,6 +840,7 @@
     "tier_platinum": "Platină — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Lipește linkul într-un mesaj pe Instagram sau adaugă-l într-un Story folosind stickerul de link.",
     "title": "Distribuie Rotabo",
     "copyLink": "Copiază linkul"
   },
@@ -875,7 +876,7 @@
     "contact": "Pentru alt format, alt tiraj sau o versiune în altă limbă, scrie la"
   },
   "footer": {
-    "legal": "Rotabo este o platformă tehnologică. Șoferii sunt furnizori independenți, nu angajați ai Rotabo.",
+    "legal": "Rotabo este o platformă de conectare între oameni. Rotabo nu oferă serviciile din anunțuri și nu percepe comisioane pentru înțelegerile dintre utilizatori.",
     "terms": "Termeni",
     "privacy": "Confidențialitate",
     "driver_terms": "Termeni pentru șoferi",

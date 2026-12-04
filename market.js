@@ -71,7 +71,7 @@
       const tiles = [
         ['/afise.html', 'nb-posters', glyph('document'), 'footer.posters', n('posterText')],
         [address(s,'install'), 'nb-install', '<img src="/icons/icon-192.png" width="48" height="48" alt="">', 'neighbourhood.installCard', n('installText')],
-        [address(s,'share'), 'nb-share', '<span class="nb-share-symbol">↗</span>', 'share.title', '<bdi>WhatsApp · Telegram · Facebook</bdi>']
+        [address(s,'share'), 'nb-share', '<span class="nb-share-symbol">↗</span>', 'share.title', '<bdi>WhatsApp · Instagram · Snapchat · Pinterest</bdi>']
       ];
       return '<section class="nb-utility-grid">' + tiles.map(([href,cls,icon,title,desc]) => '<a href="' + escape(href) + '" class="nb-utility-card ' + cls + '"><span class="nb-utility-icon" aria-hidden="true">' + icon + '</span><div><h2>' + text(title) + '</h2><p>' + desc + '</p></div></a>').join('') + '</section>';
     }
@@ -82,9 +82,8 @@
         '</div><h1>' + text(a) + ' <em>' + text(b) + '</em></h1><p>' + text(s.business ? 'business.categories.section_lead' : 'neighbourhood.intro') + '</p>' + button('categories','neighbourhood.explore',{},false,'grid') +
         '</div><div class="nb-photo-stage">' + link('category','<img src="' + media + 'hero.webp" width="1360" height="907" fetchpriority="high" data-nb-alt="neighbourhood.alt" alt="' + escape(t('neighbourhood.alt')) + '"><span class="nb-photo-tag"><strong>' + n('caption') + '</strong><span class="nb-topic-label">' + glyph('tag') + text(nameKey('tools')) + '</span></span>','nb-photo-frame',{category:'tools'}) +
         '</div></div></section><div class="nb-wrap"><section class="nb-paths">' + action(true) + action(false) + '</section>' + utilities() +
-        '<div id="nb-presence" class="nb-legacy-surface"></div>' + (s.business ? '' : '<div id="nb-members" class="nb-legacy-surface"></div>') + '<div id="nb-partners" class="nb-legacy-surface"></div>' +
         (s.business ? '<section id="nb-business-tools" class="nb-page-section"></section>' : '') +
-        '<section class="nb-featured"><div class="nb-section-line"><h2>' + n('featured') + '</h2>' + link('categories',n('all'),'nb-inline-link') + '</div>' + topicGrid(categories.slice(0,4)) + '</section></div>';
+        '<section class="nb-featured"><div class="nb-section-line"><h2>' + n('featured') + '</h2>' + link('categories',n('search'),'nb-inline-link') + '</div>' + topicGrid(categories) + '</section><div id="nb-presence" class="nb-legacy-surface"></div>' + (s.business ? '' : '<div id="nb-members" class="nb-legacy-surface"></div>') + '</div>';
     }
     function directory() {
       const intent = s.view === 'need' ? 'seeking' : s.view === 'offer' ? 'offering' : '';
@@ -162,9 +161,7 @@
     move('#sponsor .spon-box','nb-supporters');
     move('#sponsorList','nb-supporters');
   }
-  if (state.view === 'home' || state.view === 'sponsors') {
-    move('.main-partner','nb-partners');
-  }
+  if (state.view === 'sponsors') move('.main-partner','nb-partners');
   if (state.view === 'home') move('#pulseBar','nb-presence');
   if (!state.business && state.view === 'home') {
     move('#members','nb-members');

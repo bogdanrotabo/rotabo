@@ -608,6 +608,7 @@
     "tier_platinum": "Platina — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Įklijuokite nuorodą į „Instagram“ žinutę arba į savo istorijos nuorodos lipduką.",
     "title": "Bendrinti Rotabo",
     "copyLink": "Kopijuoti nuorodą"
   },
@@ -643,7 +644,7 @@
     "contact": "Dėl kito formato, kito tiražo ar versijos kita kalba rašyk adresu"
   },
   "footer": {
-    "legal": "Rotabo yra technologijų platforma. Vairuotojai yra nepriklausomi paslaugų teikėjai, o ne Rotabo darbuotojai.",
+    "legal": "„Rotabo“ padeda žmonėms susisiekti. Platforma pati neteikia skelbimuose siūlomų paslaugų ir neima komisinių už naudotojų tarpusavio susitarimus.",
     "terms": "Sąlygos",
     "privacy": "Privatumas",
     "driver_terms": "Vairuotojų sąlygos",

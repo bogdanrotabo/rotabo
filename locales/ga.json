@@ -608,6 +608,7 @@
     "tier_platinum": "Platanam — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Greamaigh an nasc i dteachtaireacht Instagram nó sa ghreamán naisc ar do scéal.",
     "title": "Roinn Rotabo",
     "copyLink": "Cóipeáil an nasc"
   },
@@ -643,7 +644,7 @@
     "contact": "Le haghaidh méid eile, eagrán eile nó leagan i dteanga eile, scríobh chuig"
   },
   "footer": {
-    "legal": "Is ardán teicneolaíochta é Rotabo. Is soláthraithe neamhspleácha iad na tiománaithe, ní fostaithe de chuid Rotabo iad.",
+    "legal": "Cuireann Rotabo daoine i dteagmháil lena chéile. Ní sholáthraíonn Rotabo na seirbhísí a luaitear sna fógraí agus ní ghearrann sé coimisiún ar shocruithe idir úsáideoirí.",
     "terms": "Téarmaí",
     "privacy": "Príobháideachas",
     "driver_terms": "Téarmaí tiománaithe",

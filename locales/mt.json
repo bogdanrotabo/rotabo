@@ -608,6 +608,7 @@
     "tier_platinum": "Platinu — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Waħħal il-link f’messaġġ fuq Instagram jew fi sticker tal-link fl-istorja tiegħek.",
     "title": "Aqsam Rotabo",
     "copyLink": "Ikkopja l-link"
   },
@@ -643,7 +644,7 @@
     "contact": "Għal daqs ieħor, tiraġ ieħor jew verżjoni f'lingwa oħra, ikteb lil"
   },
   "footer": {
-    "legal": "Rotabo hija pjattaforma teknoloġika. Is-sewwieqa huma fornituri indipendenti, mhux impjegati ta' Rotabo.",
+    "legal": "Rotabo jlaqqa’ n-nies ma’ xulxin. Ma jipprovdix is-servizzi msemmija fl-avviżi u ma jitlobx kummissjoni fuq ftehim bejn l-utenti.",
     "terms": "Termini",
     "privacy": "Privatezza",
     "driver_terms": "Termini tas-sewwieqa",

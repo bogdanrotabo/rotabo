@@ -830,6 +830,7 @@
     "tier_platinum": "Platin — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Füge den Link in eine Instagram-Nachricht oder in den Link-Sticker deiner Story ein.",
     "title": "Rotabo teilen",
     "copyLink": "Link kopieren"
   },
@@ -865,7 +866,7 @@
     "contact": "Für ein anderes Format, eine andere Auflage oder eine Fassung in einer anderen Sprache schreibe an"
   },
   "footer": {
-    "legal": "Rotabo ist eine Technologieplattform. Fahrer sind unabhängige Anbieter, keine Angestellten von Rotabo.",
+    "legal": "Rotabo bringt Menschen miteinander in Kontakt. Rotabo erbringt die in Inseraten angebotenen Leistungen nicht selbst und erhebt keine Provision auf Vereinbarungen zwischen Nutzerinnen und Nutzern.",
     "terms": "AGB",
     "privacy": "Datenschutz",
     "driver_terms": "Fahrerbedingungen",

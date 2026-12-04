@@ -608,6 +608,7 @@
     "tier_platinum": "Platina — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Klistra in länken i ett Instagram-meddelande eller i en länkdekal i din händelse.",
     "title": "Dela Rotabo",
     "copyLink": "Kopiera länk"
   },
@@ -643,7 +644,7 @@
     "contact": "För ett annat format, en annan upplaga eller en version på ett annat språk, skriv till"
   },
   "footer": {
-    "legal": "Rotabo är en teknikplattform. Förarna är oberoende leverantörer, inte anställda hos Rotabo.",
+    "legal": "Rotabo förmedlar kontakt mellan människor. Rotabo utför inte tjänsterna som erbjuds i annonserna och tar inte ut någon provision på överenskommelser mellan användare.",
     "terms": "Villkor",
     "privacy": "Integritet",
     "driver_terms": "Villkor för förare",

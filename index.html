@@ -6,7 +6,7 @@
   html[data-nb-starting] #nb-shell{visibility:hidden}
   html[data-nb-starting] body.market-body::before{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;background:#fffcff url("/icons/rotabo-mark.svg") center/64px auto no-repeat}
 </style>
-<script src="/lang.js?v=dbead700"></script>
+<script src="/lang.js?v=015ac95f"></script>
 <script>
 (function(){
   if (!window.RotaboLang || !window.fetch) return;
@@ -1488,7 +1488,8 @@ if (window.top !== window.self) {
   .tier-option .tier-fx:empty{display:none;}
   .tier-option:has(input:checked){border-color:var(--violet-2);background:var(--bg-mid);}
 </style>
-<link rel="stylesheet" href="/market.css?v=32e164d7">
+<link rel="stylesheet" href="/market.css?v=f40e2ca8">
+<link rel="stylesheet" href="/site-footer.css?v=01626023">
 </head>
 <body class="market-body">
 
@@ -1522,10 +1523,15 @@ if (window.top !== window.self) {
   <header class="nb-top">
     <div class="nb-wrap nb-top-inner">
       <a data-nb-route data-route class="nb-wordmark" href="?view=home"><img src="/icons/rotabo-mark.svg" alt="" width="49" height="34"><span>Rotabo</span></a>
+      <div class="nb-audiences">
+        <a class="nb-audience nb-audience-personal" href="/" aria-current="true"><span data-i18n="nav.personal">Individuals</span></a>
+        <a class="nb-audience nb-audience-business" href="/business.html"><span data-i18n="nav.business">Businesses</span></a>
+      </div>
       <nav class="nb-nav-main">
           <a data-nb-route data-route href="?view=categories" data-i18n="neighbourhood.categories">Categories</a>
           <a data-nb-route data-route href="?view=how" data-i18n="nav.how">How it works</a>
           <a data-nb-route data-route href="?view=sponsors" data-i18n="neighbourhood.sponsors">Sponsors</a>
+          <a href="/afise.html" data-i18n="footer.posters">Posters</a>
       </nav>
       <div class="nb-header-actions">
         <div class="lang-switcher">
@@ -1548,21 +1554,21 @@ if (window.top !== window.self) {
           <a data-nb-route data-route href="?view=categories" data-i18n="neighbourhood.categories">Categories</a>
           <a data-nb-route data-route href="?view=how" data-i18n="nav.how">How it works</a>
           <a data-nb-route data-route href="?view=sponsors" data-i18n="neighbourhood.sponsors">Sponsors</a>
-          <a href="/account.html" data-i18n="nav.account">My account</a>
           <a href="/afise.html" data-i18n="footer.posters">Posters</a>
+          <a href="/account.html" data-i18n="nav.account">My account</a>
           </nav>
         </details>
       </div>
     </div>
   </header>
-  <main id="nb-main" tabindex="-1"><!-- NB_HOME_START --><section class="nb-hero"><div class="nb-wrap nb-hero-grid"><div class="nb-hero-copy"><div class="nb-origin"><b class="nb-flag" aria-hidden="true"></b><span data-nb-text="neighbourhood.origin">Made in Switzerland</span></div><h1><span data-nb-text="neighbourhood.title.0">Ask a</span> <em><span data-nb-text="neighbourhood.title.1">neighbour.</span></em></h1><p><span data-nb-text="neighbourhood.intro">A drill for the afternoon. An extra pair of hands on moving day. On Rotabo, say what you need or what you can offer and connect directly with people nearby.</span></p><a href="/?view=categories" class="nb-button nb-primary"><i class="nb-icon nb-i-grid" aria-hidden="true"></i><span data-nb-text="neighbourhood.explore">Explore categories</span></a></div><div class="nb-photo-stage"><a href="/?view=category&amp;category=tools" class="nb-photo-frame"><img src="/media/neighbourhood/hero.webp" width="1360" height="907" fetchpriority="high" data-nb-alt="neighbourhood.alt" alt="Two neighbours lending each other a cordless drill outside a workshop."><span class="nb-photo-tag"><strong><span data-nb-text="neighbourhood.caption">A drill for the afternoon.</span></strong><span class="nb-topic-label"><i class="nb-icon nb-i-tag" aria-hidden="true"></i><span data-nb-text="neighbourhood.names.0">Tools</span></span></span></a></div></div></section><div class="nb-wrap"><section class="nb-paths"><a href="/?view=need" class="nb-action-card nb-ask"><span class="nb-insignia" aria-hidden="true"><i class="nb-icon nb-i-search" aria-hidden="true"></i></span><h2><span data-nb-text="neighbourhood.ask">I need a hand</span></h2><p><span data-nb-text="neighbourhood.askText">Say what you need, where and when.</span></p><span class="nb-action-link"><span data-nb-text="neighbourhood.writeNeed">Write a request</span></span></a><a href="/?view=offer" class="nb-action-card nb-give"><span class="nb-insignia" aria-hidden="true"><i class="nb-icon nb-i-hand" aria-hidden="true"></i></span><h2><span data-nb-text="neighbourhood.give">I can help</span></h2><p><span data-nb-text="neighbourhood.giveText">Offer your time, a skill or something to lend.</span></p><span class="nb-action-link"><span data-nb-text="neighbourhood.writeOffer">Write an offer</span></span></a></section><section class="nb-utility-grid"><a href="/afise.html" class="nb-utility-card nb-posters"><span class="nb-utility-icon" aria-hidden="true"><i class="nb-icon nb-i-document" aria-hidden="true"></i></span><div><h2><span data-nb-text="footer.posters">Posters</span></h2><p><span data-nb-text="neighbourhood.posterText">Free posters to print or share as PDFs.</span></p></div></a><a href="/?view=install" class="nb-utility-card nb-install"><span class="nb-utility-icon" aria-hidden="true"><img src="/icons/icon-192.png" width="48" height="48" alt=""></span><div><h2><span data-nb-text="neighbourhood.installCard">Install the app</span></h2><p><span data-nb-text="neighbourhood.installText">Open Rotabo from your home screen.</span></p></div></a><a href="/?view=share" class="nb-utility-card nb-share"><span class="nb-utility-icon" aria-hidden="true"><span class="nb-share-symbol">↗</span></span><div><h2><span data-nb-text="share.title">Share Rotabo</span></h2><p><bdi>WhatsApp · Telegram · Facebook</bdi></p></div></a></section><div id="nb-presence" class="nb-legacy-surface"></div><div id="nb-members" class="nb-legacy-surface"></div><div id="nb-partners" class="nb-legacy-surface"></div><section class="nb-featured"><div class="nb-section-line"><h2><span data-nb-text="neighbourhood.featured">Browse by category</span></h2><a href="/?view=categories" class="nb-inline-link"><span data-nb-text="neighbourhood.all">All 12 categories</span></a></div><div class="nb-topic-grid"><a href="/?view=category&amp;category=tools" class="nb-topic-card" data-nb-topic="tools"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/tools.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.0">Tools</span></h3><p><span data-nb-text="categories.tools.desc">Power tools and machinery, ready when you need them.</span></p></div></a><a href="/?view=category&amp;category=move" class="nb-topic-card" data-nb-topic="move"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/move.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.1">Moving</span></h3><p><span data-nb-text="categories.move.desc">Furniture, boxes, or a whole home — with a van and a driver.</span></p></div></a><a href="/?view=category&amp;category=translator" class="nb-topic-card" data-nb-topic="translator"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/translator.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.2">Translation</span></h3><p><span data-nb-text="categories.translator.desc">A translator or interpreter when you need one — calls, appointments, paperwork, or in person.</span></p></div></a><a href="/?view=category&amp;category=pets" class="nb-topic-card" data-nb-topic="pets"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/pets.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.3">Pets</span></h3><p><span data-nb-text="categories.pets.desc">Lost or found a cat, a dog, or any pet? Post it here — someone nearby may have seen it. Vets and clinics belong here too, whether they are offering or looking.</span></p></div></a></div></section></div><!-- NB_HOME_END --></main>
+  <main id="nb-main" tabindex="-1"><!-- NB_HOME_START --><section class="nb-hero"><div class="nb-wrap nb-hero-grid"><div class="nb-hero-copy"><div class="nb-origin"><b class="nb-flag" aria-hidden="true"></b><span data-nb-text="neighbourhood.origin">Made in Switzerland</span></div><h1><span data-nb-text="neighbourhood.title.0">Ask a</span> <em><span data-nb-text="neighbourhood.title.1">neighbour.</span></em></h1><p><span data-nb-text="neighbourhood.intro">A drill for the afternoon. An extra pair of hands on moving day. On Rotabo, say what you need or what you can offer and connect directly with people nearby.</span></p><a href="/?view=categories" class="nb-button nb-primary"><i class="nb-icon nb-i-grid" aria-hidden="true"></i><span data-nb-text="neighbourhood.explore">Explore categories</span></a></div><div class="nb-photo-stage"><a href="/?view=category&amp;category=tools" class="nb-photo-frame"><img src="/media/neighbourhood/hero.webp" width="1360" height="907" fetchpriority="high" data-nb-alt="neighbourhood.alt" alt="Two neighbours lending each other a cordless drill outside a workshop."><span class="nb-photo-tag"><strong><span data-nb-text="neighbourhood.caption">A drill for the afternoon.</span></strong><span class="nb-topic-label"><i class="nb-icon nb-i-tag" aria-hidden="true"></i><span data-nb-text="neighbourhood.names.0">Tools</span></span></span></a></div></div></section><div class="nb-wrap"><section class="nb-paths"><a href="/?view=need" class="nb-action-card nb-ask"><span class="nb-insignia" aria-hidden="true"><i class="nb-icon nb-i-search" aria-hidden="true"></i></span><h2><span data-nb-text="neighbourhood.ask">I need a hand</span></h2><p><span data-nb-text="neighbourhood.askText">Say what you need, where and when.</span></p><span class="nb-action-link"><span data-nb-text="neighbourhood.writeNeed">Write a request</span></span></a><a href="/?view=offer" class="nb-action-card nb-give"><span class="nb-insignia" aria-hidden="true"><i class="nb-icon nb-i-hand" aria-hidden="true"></i></span><h2><span data-nb-text="neighbourhood.give">I can help</span></h2><p><span data-nb-text="neighbourhood.giveText">Offer your time, a skill or something to lend.</span></p><span class="nb-action-link"><span data-nb-text="neighbourhood.writeOffer">Write an offer</span></span></a></section><section class="nb-utility-grid"><a href="/afise.html" class="nb-utility-card nb-posters"><span class="nb-utility-icon" aria-hidden="true"><i class="nb-icon nb-i-document" aria-hidden="true"></i></span><div><h2><span data-nb-text="footer.posters">Posters</span></h2><p><span data-nb-text="neighbourhood.posterText">Free posters to print or share as PDFs.</span></p></div></a><a href="/?view=install" class="nb-utility-card nb-install"><span class="nb-utility-icon" aria-hidden="true"><img src="/icons/icon-192.png" width="48" height="48" alt=""></span><div><h2><span data-nb-text="neighbourhood.installCard">Install the app</span></h2><p><span data-nb-text="neighbourhood.installText">Open Rotabo from your home screen.</span></p></div></a><a href="/?view=share" class="nb-utility-card nb-share"><span class="nb-utility-icon" aria-hidden="true"><span class="nb-share-symbol">↗</span></span><div><h2><span data-nb-text="share.title">Share Rotabo</span></h2><p><bdi>WhatsApp · Instagram · Snapchat · Pinterest</bdi></p></div></a></section><section class="nb-featured"><div class="nb-section-line"><h2><span data-nb-text="neighbourhood.featured">Browse by category</span></h2><a href="/?view=categories" class="nb-inline-link"><span data-nb-text="neighbourhood.search">Search categories</span></a></div><div class="nb-topic-grid"><a href="/?view=category&amp;category=tools" class="nb-topic-card" data-nb-topic="tools"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/tools.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.0">Tools</span></h3><p><span data-nb-text="categories.tools.desc">Power tools and machinery, ready when you need them.</span></p></div></a><a href="/?view=category&amp;category=move" class="nb-topic-card" data-nb-topic="move"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/move.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.1">Moving</span></h3><p><span data-nb-text="categories.move.desc">Furniture, boxes, or a whole home — with a van and a driver.</span></p></div></a><a href="/?view=category&amp;category=translator" class="nb-topic-card" data-nb-topic="translator"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/translator.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.2">Translation</span></h3><p><span data-nb-text="categories.translator.desc">A translator or interpreter when you need one — calls, appointments, paperwork, or in person.</span></p></div></a><a href="/?view=category&amp;category=pets" class="nb-topic-card" data-nb-topic="pets"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/pets.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.3">Pets</span></h3><p><span data-nb-text="categories.pets.desc">Lost or found a cat, a dog, or any pet? Post it here — someone nearby may have seen it. Vets and clinics belong here too, whether they are offering or looking.</span></p></div></a><a href="/?view=category&amp;category=drive" class="nb-topic-card" data-nb-topic="drive"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/drive.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.4">Drivers</span></h3><p><span data-nb-text="categories.drive.desc">A driver who comes to you and drives your own car. Me + my car both need to get home.</span></p></div></a><a href="/?view=category&amp;category=build" class="nb-topic-card" data-nb-topic="build"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/build.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.5">Construction</span></h3><p><span data-nb-text="categories.build.desc">Excavators, generators, lifts — heavy equipment with an operator.</span></p></div></a><a href="/?view=category&amp;category=home" class="nb-topic-card" data-nb-topic="home"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/home.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.6">Home repairs</span></h3><p><span data-nb-text="categories.home.desc">Electricians, plumbers, cleaners, and other home help.</span></p></div></a><a href="/?view=category&amp;category=auto" class="nb-topic-card" data-nb-topic="auto"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/auto.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.7">Car care</span></h3><p><span data-nb-text="categories.auto.desc">Roadside help — battery, tyre, tow, mobile mechanic.</span></p></div></a><a href="/?view=category&amp;category=care" class="nb-topic-card" data-nb-topic="care"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/care.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.8">Borrowed grandparents</span></h3><p><span data-nb-text="categories.care.desc">Retirees 60+ who give young families a few hours of childcare, company, and stories.</span></p></div></a><a href="/?view=category&amp;category=learn" class="nb-topic-card" data-nb-topic="learn"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/learn.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.9">Lessons</span></h3><p><span data-nb-text="categories.learn.desc">Tutors and teachers for school subjects, languages, or skills — students helping students, retirees sharing experience, or anyone teaching Excel, cooking, gardening, and more.</span></p></div></a><a href="/?view=category&amp;category=stay" class="nb-topic-card" data-nb-topic="stay"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/stay.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.10">Holiday stays</span></h3><p><span data-nb-text="categories.stay.desc">Swap vacation homes — you stay at theirs, they stay at yours — or host each other for a visit.</span></p></div></a><a href="/?view=category&amp;category=other" class="nb-topic-card" data-nb-topic="other"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/other.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.11">Something else</span></h3><p><span data-nb-text="categories.other.desc">Doesn&#39;t fit anywhere else? Tell Rotabo what happened — someone nearby might be able to help.</span></p></div></a></div></section><div id="nb-presence" class="nb-legacy-surface"></div><div id="nb-members" class="nb-legacy-surface"></div></div><!-- NB_HOME_END --></main>
   <nav class="nb-wrap nb-secondary-nav">
     <a class="biz" href="/business.html" data-i18n="nav.business">Business</a>
     <a href="?view=ideas" data-i18n="ideas.title">Ideas and problems</a>
   </nav>
   <footer class="nb-site-footer nb-legal-footer">
     <div class="nb-wrap">
-      <p class="nb-legal-line" data-i18n="footer.legal">Rotabo is a technology platform. Drivers are independent providers, not employees of Rotabo.</p>
+      <p class="nb-legal-line" data-i18n="footer.legal">Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.</p>
       <nav class="nb-legal-links">
         <a href="https://rotabo.app/terms.html" data-i18n="footer.terms">Terms</a>
         <a href="https://rotabo.app/privacy.html" data-i18n="footer.privacy">Privacy</a>
@@ -1573,10 +1579,38 @@ if (window.top !== window.self) {
       <p><a class="peerpush-badge" href="https://peerpush.com/p/rotabo" target="_blank" rel="noopener"><img src="https://peerpush.com/p/rotabo/badge.png" alt="Rotabo on PeerPush" width="230" height="65" loading="lazy" decoding="async"></a></p>
       <p class="nb-footer-origin" lang="en" dir="ltr"><b class="nb-flag" aria-hidden="true"></b>Swiss made · Available worldwide</p>
       <p class="nb-copyright" data-i18n="footer.copyright">© 2026 Rotabo</p>
+    <div class="mp-brands" id="mainPartnerBrands">
+      <a class="mp-brand mp-gift" href="https://gift.ceo" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/gift-mark.svg" width="40" height="40" alt="" loading="lazy" decoding="async">gift<b>.ceo</b></span>
+        <span class="mp-gc-tag">Only CEOs give here.</span>
+      </a>
+      <a class="mp-brand mp-topten" href="https://topten.one" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/topten-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">TopTen<b>.one</b></span>
+        <span class="mp-gc-tag">Be the one.</span>
+      </a>
+      <a class="mp-brand mp-selfies" href="https://selfies.lol" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/selfies-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">selfies<b>.lol</b></span>
+        <span class="mp-gc-tag">Make your campus impossible to ignore.</span>
+      </a>
+      <a class="mp-brand mp-selfish" href="https://selfish.now" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo mp-sn-logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="" loading="lazy" decoding="async">selfish<b>.now</b></span>
+        <span class="mp-gc-tag">Am I selfish for this?</span>
+      </a>
+      <a class="mp-brand mp-autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/autosportevent-logo.png" alt="AutoSport Event" width="150" height="100" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">AutoSport Event</span>
+        <span class="mp-gc-tag">Motorsport events · Sibiu</span>
+      </a>
+      <a class="mp-brand mp-gemsstuebli" href="https://www.gemsstuebli.ch" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/gemsstuebli-logo.png" alt="Restaurant Gemsstübli" width="300" height="249" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">Gemsstübli</span>
+        <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
+      </a>
+    </div>
     </div>
   </footer>
 </div>
-<script>window.RotaboMarketDefaults = {"neighbourhood":{"title":["Ask a","neighbour."],"intro":"A drill for the afternoon. An extra pair of hands on moving day. On Rotabo, say what you need or what you can offer and connect directly with people nearby.","origin":"Made in Switzerland","caption":"A drill for the afternoon.","alt":"Two neighbours lending each other a cordless drill outside a workshop.","ask":"I need a hand","give":"I can help","askText":"Say what you need, where and when.","giveText":"Offer your time, a skill or something to lend.","writeNeed":"Write a request","writeOffer":"Write an offer","explore":"Explore categories","categories":"Categories","featured":"Browse by category","all":"All 12 categories","examples":"What a listing can look like","sampleNeed":"Sample request","sampleOffer":"Sample offer","useExample":"Start with this example","search":"Search categories","home":"Home","sponsors":"Sponsors","privateContact":"Contact details are visible only to people with authorised access.","names":["Tools","Moving","Translation","Pets","Drivers","Construction","Home repairs","Car care","Borrowed grandparents","Lessons","Holiday stays","Something else"],"samples":[["I want to put up two shelves on Saturday afternoon. I need a drill for a few hours and can pick it up nearby.","I can lend my sander this weekend. I can also show you how to change the sanding sheet."],["I found an armchair nearby and need someone with a van to bring it home on Sunday.","I am free on Saturday morning and can spend two hours carrying light moving boxes."],["I have an appointment on Thursday afternoon and need someone who can help me communicate in German and Romanian.","I can explain an everyday English letter in Romanian over the phone or in person."],["My tabby went missing near the station yesterday evening. I would appreciate hearing from anyone who has seen her.","I saw a dog wearing a collar near the park. If you are looking for yours, please describe its markings."],["I need a driver on Friday evening to take me home in my own car. We can agree on the time and route.","I am available to drive your car on a route agreed in advance. Send me the area, date and time."],["I need to prepare part of a garden. I can send details of the ground and access.","I operate a mini excavator and can discuss local jobs. Let me know the dimensions and dates."],["My kitchen tap is dripping. I would like to arrange a visit with a plumber in the area.","I can help with shelves and flat-pack furniture. Tell me what needs assembling and where."],["My car will not start. I am looking for a mobile mechanic and can share where it is parked.","I offer local wheel and tyre assistance. Tell me where you are and what type of vehicle you have."],["Our family would like to meet a retired neighbour to read stories and play games with the children together.","I am retired and would enjoy meeting a local family for an hour of reading during the week."],["I am learning German and would like to practise everyday conversations once a week.","I can show you how to set up a table and use basic formulas in an hour together."],["I would like to swap my flat for a summer weekend. We can compare dates and arrangements.","I have a spare room and would like to discuss exchanging visits with someone from a different town."],["We need a few clean boxes for a community workshop on Saturday. We can collect them locally.","I have cotton offcuts left from a project and can give them to someone organising a craft workshop."]],"installCard":"Install the app","installText":"Open Rotabo from your home screen.","posterText":"Free posters to print or share as PDFs.","installed":"Rotabo is installed."},"categories":{"section_eyebrow":"THE ROTABO MARKETPLACE","section_lead":"Pick what you need — or list yourself as someone who can help.","need_btn":"I need this","offer_btn":"I offer this","see_who_btn":"See who is here","drive":{"name":"Drive","desc":"A driver who comes to you and drives your own car. Me + my car both need to get home."},"translator":{"name":"Translator","desc":"A translator or interpreter when you need one — calls, appointments, paperwork, or in person.","seeking_title":"Need a translator?","seeking_lead":"Tell us which languages you need and where.","offering_title":"Offer to translate or interpret","offering_lead":"List the languages you speak so people who need them can find you."},"move":{"name":"Move","desc":"Furniture, boxes, or a whole home — with a van and a driver.","seeking_title":"Need help moving?","seeking_lead":"Tell us what needs to move and where.","offering_title":"Offer moving help","offering_lead":"List yourself so people who need a hand can find you."},"build":{"name":"Build","desc":"Excavators, generators, lifts — heavy equipment with an operator.","seeking_title":"Need equipment or an operator?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer equipment or operating","offering_lead":"List your machine or your skills so people who need them can find you."},"tools":{"name":"Tools — hire and use","desc":"Power tools and machinery, ready when you need them.","seeking_title":"Need a tool or machine?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer your tools","offering_lead":"List what you have so people who need it can find you."},"home":{"name":"Home — utilities and repairs","desc":"Electricians, plumbers, cleaners, and other home help.","seeking_title":"Need help at home?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer home help","offering_lead":"List your skills so people who need them can find you."},"auto":{"name":"Auto — hire and servicing","desc":"Roadside help — battery, tyre, tow, mobile mechanic.","seeking_title":"Need roadside help?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer roadside help","offering_lead":"List your skills so people who need them can find you."},"care":{"name":"Borrowed Grandparents — care and supervision","desc":"Retirees 60+ who give young families a few hours of childcare, company, and stories.","seeking_title":"Need a hand with the kids?","seeking_lead":"Tell us what you need and where — a few hours a week of care and company.","offering_title":"Offer to be a borrowed grandparent","offering_lead":"List yourself so families nearby who'd love your time can find you."},"learn":{"name":"Teachers","desc":"Tutors and teachers for school subjects, languages, or skills — students helping students, retirees sharing experience, or anyone teaching Excel, cooking, gardening, and more.","seeking_title":"Need a tutor or teacher?","seeking_lead":"Tell us what you want to learn and where.","offering_title":"Offer to teach","offering_lead":"List your skills so students and learners nearby can find you."},"stay":{"name":"Vacation Stays — travel agencies","desc":"Swap vacation homes — you stay at theirs, they stay at yours — or host each other for a visit.","seeking_title":"Looking for a place to stay?","seeking_lead":"Tell us where you'd like to go and when.","offering_title":"Offer your place for a swap or stay","offering_lead":"List your home so others looking to swap or visit can find you."},"pets":{"browse_offering_title":"Found a pet, or offering vet care","browse_seeking_title":"Lost a pet, or looking for a vet","name":"Pets — vets and clinics","desc":"Lost or found a cat, a dog, or any pet? Post it here — someone nearby may have seen it. Vets and clinics belong here too, whether they are offering or looking.","lost_btn":"I lost a pet, or need a vet","found_btn":"I found a pet, or I offer vet care","seeking_title":"Lost a pet?","seeking_lead":"Tell us what happened and where, so people nearby can watch out.","offering_title":"Found a pet?","offering_lead":"Post what you found and where, so the owner can reach you."},"other":{"name":"Rotabo Market","desc":"Doesn't fit anywhere else? Tell Rotabo what happened — someone nearby might be able to help.","seeking_title":"Something unexpected happen?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer to help with anything","offering_lead":"List yourself so people with an unusual request can find you."}},"nav":{"how":"How it works","safety":"Safety","business":"Business","personal":"For people","drive":"Become a driver","drivers":"Drivers","account":"My account","posters":"Download Rotabo posters"},"works":{"eyebrow":"HOW ROTABO WORKS","h2":"You need something. Someone can help.","step1":"Tell us what you need.","step2":"Find someone nearby who can help.","step3":"Connect directly and agree on the details.","examples":"It could be a driver, a van, a moving service, construction equipment, a tool, a delivery or simply someone with the right skills and time.","closing":"One network. Thousands of possibilities."},"supporters":{"cat":"SUPPORTERS","h3":"People and places behind this","p":"Rotabo is kept going by the people and businesses who put their name behind it, so that finding someone nearby never depends on who you already know.","invite":"We especially welcome hotels, chambers of commerce, relocation and moving companies, residential communities, and the organisations that help people settle in somewhere new.","first":"No supporters yet — be the first name on this list.","form_title":"Become a supporter","form_sub":"After payment, the name below appears on the supporters list — with a link if you add a website.","display_name_label":"Name to show on the list","display_name_hint":"Your own name or your company's — exactly as it should appear.","type_label":"This is","type_company":"A company","type_person":"A person","email_hint":"Use a real address — we'll send a verification code here before payment. Never shown on the list.","phone_hint":"Only so we can reach you about your sponsorship. Never shown on the list.","website_label":"Website (optional)","tier_pick_label":"Sponsorship","tier_bronze":"Bronze — 100 CHF","tier_silver":"Silver — 300 CHF","tier_gold":"Gold — 750 CHF","tier_platinum":"Platinum — 10 000 CHF"},"hero":{"free_line":"Free to join, free to post — what you need, or what you offer.","origin_badge":"Made in Switzerland — for the whole world","number_intro":"Everyone on Rotabo has a number. One number. Yours forever. It says who you are, where you are, and what you can do — findable by anyone on Earth.","search_placeholder":"Find a Rotabo number — e.g. 2244","search_btn":"Search","get_number":"Get your number","tagline3":"Your car.","lede":"Pick what you need — or list yourself as someone who can help.","cta_find":"Find what you need","cta_offer":"Offer what you can","cta_find_driver":"Find a driver","cta_become_driver":"Become a driver","cta_translator":"Translator on demand","cta_login":"Log in","cta_become_sponsor":"Become a sponsor","cta_home_screen":"⬇ Add Rotabo to your home screen","fine":"Works in your browser — no app store needed.","badge_verified":"Verified users","badge_live":"Live journey sharing","badge_pay":"Google Pay / Apple Pay"},"footer":{"legal":"Rotabo is a technology platform. Drivers are independent providers, not employees of Rotabo.","terms":"Terms","privacy":"Privacy","driver_terms":"Driver terms","supporters":"Supporters","contact":"Contact","copyright":"© 2026 Rotabo","posters":"Posters"},"lang_selector":{"label":"Language","search_placeholder":"Search language…","no_matches":"No matches"},"business":{"idea":{"tagline1":"People need companies.","tagline2":"People have companies."},"hero":{"free_line":"Free to list, free to be found - your company, where people are already looking."},"categories":{"section_eyebrow":"ROTABO FOR BUSINESS","section_lead":"Pick the work your company does - and be found by the people and firms that need it.","need_btn":"We need this","offer_btn":"We offer this"},"choose":{"need_title":"My company needs something","need_text":"Post what your company is looking for and get offers from suppliers nearby.","need_btn":"Post what you need","offer_title":"My company offers something","offer_text":"List what your company does and the area you cover, and be found by whoever needs it.","offer_btn":"List your company"}},"ideas":{"title":"Ideas and problems","subtitle":"What do you need that Rotabo does not do yet? What went wrong for you? Write it here — everyone can read it, and I read all of it.","locked":"Sign in to write. Reading is open to everyone.","sign_in":"Sign in","name_placeholder":"Your name","body_placeholder":"Write your idea or your problem…","submit":"Post","empty":"Nothing here yet. Be the first.","reply":"Reply","replying_to":"Replying to"},"safety":{"eyebrow":"THE PEOPLE WHO DRIVE","h2":"Drivers who drive for a reason","check1":"Every driver joins to keep someone off the road who shouldn't be on it","check2":"Identity and licence confirmed before the first journey","check3":"A shared code of conduct, agreed by everyone who drives","check4":"Share your live journey with anyone you choose","check5":"Rate every driver, report any incident"},"share":{"title":"Share Rotabo","copyLink":"Copy link"},"company_form":{"name_label":"Company name","domain_label":"Your field","domain_placeholder":"Start typing what you do","domain_hint":"This is what companies are searched by. Pick the closest one.","domain_error":"Pick your field from the list.","website_label":"Website (optional)","logo_label":"Your logo (optional)","logo_hint":"PNG, JPEG or WebP, up to 512 KB. It is looked at before it appears on the site.","logo_too_big":"That picture is over 512 KB. Use a smaller one.","logo_bad_type":"That file is not a PNG, JPEG or WebP picture.","regno_label":"Company or VAT number (optional)","regno_hint":"Stored as you write it. Rotabo does not check it against any register, and does not claim to."},"main_partner":{"label":"Main Partner","invite":"This place is held for an organisation that stands behind the idea. It costs nothing, and it never will."}};</script>
+<script>window.RotaboMarketDefaults = {"neighbourhood":{"title":["Ask a","neighbour."],"intro":"A drill for the afternoon. An extra pair of hands on moving day. On Rotabo, say what you need or what you can offer and connect directly with people nearby.","origin":"Made in Switzerland","caption":"A drill for the afternoon.","alt":"Two neighbours lending each other a cordless drill outside a workshop.","ask":"I need a hand","give":"I can help","askText":"Say what you need, where and when.","giveText":"Offer your time, a skill or something to lend.","writeNeed":"Write a request","writeOffer":"Write an offer","explore":"Explore categories","categories":"Categories","featured":"Browse by category","all":"All 12 categories","examples":"What a listing can look like","sampleNeed":"Sample request","sampleOffer":"Sample offer","useExample":"Start with this example","search":"Search categories","home":"Home","sponsors":"Sponsors","privateContact":"Contact details are visible only to people with authorised access.","names":["Tools","Moving","Translation","Pets","Drivers","Construction","Home repairs","Car care","Borrowed grandparents","Lessons","Holiday stays","Something else"],"samples":[["I want to put up two shelves on Saturday afternoon. I need a drill for a few hours and can pick it up nearby.","I can lend my sander this weekend. I can also show you how to change the sanding sheet."],["I found an armchair nearby and need someone with a van to bring it home on Sunday.","I am free on Saturday morning and can spend two hours carrying light moving boxes."],["I have an appointment on Thursday afternoon and need someone who can help me communicate in German and Romanian.","I can explain an everyday English letter in Romanian over the phone or in person."],["My tabby went missing near the station yesterday evening. I would appreciate hearing from anyone who has seen her.","I saw a dog wearing a collar near the park. If you are looking for yours, please describe its markings."],["I need a driver on Friday evening to take me home in my own car. We can agree on the time and route.","I am available to drive your car on a route agreed in advance. Send me the area, date and time."],["I need to prepare part of a garden. I can send details of the ground and access.","I operate a mini excavator and can discuss local jobs. Let me know the dimensions and dates."],["My kitchen tap is dripping. I would like to arrange a visit with a plumber in the area.","I can help with shelves and flat-pack furniture. Tell me what needs assembling and where."],["My car will not start. I am looking for a mobile mechanic and can share where it is parked.","I offer local wheel and tyre assistance. Tell me where you are and what type of vehicle you have."],["Our family would like to meet a retired neighbour to read stories and play games with the children together.","I am retired and would enjoy meeting a local family for an hour of reading during the week."],["I am learning German and would like to practise everyday conversations once a week.","I can show you how to set up a table and use basic formulas in an hour together."],["I would like to swap my flat for a summer weekend. We can compare dates and arrangements.","I have a spare room and would like to discuss exchanging visits with someone from a different town."],["We need a few clean boxes for a community workshop on Saturday. We can collect them locally.","I have cotton offcuts left from a project and can give them to someone organising a craft workshop."]],"installCard":"Install the app","installText":"Open Rotabo from your home screen.","posterText":"Free posters to print or share as PDFs.","installed":"Rotabo is installed."},"categories":{"section_eyebrow":"THE ROTABO MARKETPLACE","section_lead":"Pick what you need — or list yourself as someone who can help.","need_btn":"I need this","offer_btn":"I offer this","see_who_btn":"See who is here","drive":{"name":"Drive","desc":"A driver who comes to you and drives your own car. Me + my car both need to get home."},"translator":{"name":"Translator","desc":"A translator or interpreter when you need one — calls, appointments, paperwork, or in person.","seeking_title":"Need a translator?","seeking_lead":"Tell us which languages you need and where.","offering_title":"Offer to translate or interpret","offering_lead":"List the languages you speak so people who need them can find you."},"move":{"name":"Move","desc":"Furniture, boxes, or a whole home — with a van and a driver.","seeking_title":"Need help moving?","seeking_lead":"Tell us what needs to move and where.","offering_title":"Offer moving help","offering_lead":"List yourself so people who need a hand can find you."},"build":{"name":"Build","desc":"Excavators, generators, lifts — heavy equipment with an operator.","seeking_title":"Need equipment or an operator?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer equipment or operating","offering_lead":"List your machine or your skills so people who need them can find you."},"tools":{"name":"Tools — hire and use","desc":"Power tools and machinery, ready when you need them.","seeking_title":"Need a tool or machine?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer your tools","offering_lead":"List what you have so people who need it can find you."},"home":{"name":"Home — utilities and repairs","desc":"Electricians, plumbers, cleaners, and other home help.","seeking_title":"Need help at home?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer home help","offering_lead":"List your skills so people who need them can find you."},"auto":{"name":"Auto — hire and servicing","desc":"Roadside help — battery, tyre, tow, mobile mechanic.","seeking_title":"Need roadside help?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer roadside help","offering_lead":"List your skills so people who need them can find you."},"care":{"name":"Borrowed Grandparents — care and supervision","desc":"Retirees 60+ who give young families a few hours of childcare, company, and stories.","seeking_title":"Need a hand with the kids?","seeking_lead":"Tell us what you need and where — a few hours a week of care and company.","offering_title":"Offer to be a borrowed grandparent","offering_lead":"List yourself so families nearby who'd love your time can find you."},"learn":{"name":"Teachers","desc":"Tutors and teachers for school subjects, languages, or skills — students helping students, retirees sharing experience, or anyone teaching Excel, cooking, gardening, and more.","seeking_title":"Need a tutor or teacher?","seeking_lead":"Tell us what you want to learn and where.","offering_title":"Offer to teach","offering_lead":"List your skills so students and learners nearby can find you."},"stay":{"name":"Vacation Stays — travel agencies","desc":"Swap vacation homes — you stay at theirs, they stay at yours — or host each other for a visit.","seeking_title":"Looking for a place to stay?","seeking_lead":"Tell us where you'd like to go and when.","offering_title":"Offer your place for a swap or stay","offering_lead":"List your home so others looking to swap or visit can find you."},"pets":{"browse_offering_title":"Found a pet, or offering vet care","browse_seeking_title":"Lost a pet, or looking for a vet","name":"Pets — vets and clinics","desc":"Lost or found a cat, a dog, or any pet? Post it here — someone nearby may have seen it. Vets and clinics belong here too, whether they are offering or looking.","lost_btn":"I lost a pet, or need a vet","found_btn":"I found a pet, or I offer vet care","seeking_title":"Lost a pet?","seeking_lead":"Tell us what happened and where, so people nearby can watch out.","offering_title":"Found a pet?","offering_lead":"Post what you found and where, so the owner can reach you."},"other":{"name":"Rotabo Market","desc":"Doesn't fit anywhere else? Tell Rotabo what happened — someone nearby might be able to help.","seeking_title":"Something unexpected happen?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer to help with anything","offering_lead":"List yourself so people with an unusual request can find you."}},"nav":{"how":"How it works","safety":"Safety","business":"Businesses","personal":"Individuals","drive":"Become a driver","drivers":"Drivers","account":"My account","posters":"Download Rotabo posters"},"works":{"eyebrow":"HOW ROTABO WORKS","h2":"You need something. Someone can help.","step1":"Tell us what you need.","step2":"Find someone nearby who can help.","step3":"Connect directly and agree on the details.","examples":"It could be a driver, a van, a moving service, construction equipment, a tool, a delivery or simply someone with the right skills and time.","closing":"One network. Thousands of possibilities."},"supporters":{"cat":"SUPPORTERS","h3":"People and places behind this","p":"Rotabo is kept going by the people and businesses who put their name behind it, so that finding someone nearby never depends on who you already know.","invite":"We especially welcome hotels, chambers of commerce, relocation and moving companies, residential communities, and the organisations that help people settle in somewhere new.","first":"No supporters yet — be the first name on this list.","form_title":"Become a supporter","form_sub":"After payment, the name below appears on the supporters list — with a link if you add a website.","display_name_label":"Name to show on the list","display_name_hint":"Your own name or your company's — exactly as it should appear.","type_label":"This is","type_company":"A company","type_person":"A person","email_hint":"Use a real address — we'll send a verification code here before payment. Never shown on the list.","phone_hint":"Only so we can reach you about your sponsorship. Never shown on the list.","website_label":"Website (optional)","tier_pick_label":"Sponsorship","tier_bronze":"Bronze — 100 CHF","tier_silver":"Silver — 300 CHF","tier_gold":"Gold — 750 CHF","tier_platinum":"Platinum — 10 000 CHF"},"hero":{"free_line":"Free to join, free to post — what you need, or what you offer.","origin_badge":"Made in Switzerland — for the whole world","number_intro":"Everyone on Rotabo has a number. One number. Yours forever. It says who you are, where you are, and what you can do — findable by anyone on Earth.","search_placeholder":"Find a Rotabo number — e.g. 2244","search_btn":"Search","get_number":"Get your number","tagline3":"Your car.","lede":"Pick what you need — or list yourself as someone who can help.","cta_find":"Find what you need","cta_offer":"Offer what you can","cta_find_driver":"Find a driver","cta_become_driver":"Become a driver","cta_translator":"Translator on demand","cta_login":"Log in","cta_become_sponsor":"Become a sponsor","cta_home_screen":"⬇ Add Rotabo to your home screen","fine":"Works in your browser — no app store needed.","badge_verified":"Verified users","badge_live":"Live journey sharing","badge_pay":"Google Pay / Apple Pay"},"footer":{"legal":"Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.","terms":"Terms","privacy":"Privacy","driver_terms":"Driver terms","supporters":"Supporters","contact":"Contact","copyright":"© 2026 Rotabo","posters":"Posters"},"lang_selector":{"label":"Language","search_placeholder":"Search language…","no_matches":"No matches"},"business":{"idea":{"tagline1":"People need companies.","tagline2":"People have companies."},"hero":{"free_line":"Free to list, free to be found - your company, where people are already looking."},"categories":{"section_eyebrow":"ROTABO FOR BUSINESS","section_lead":"Pick the work your company does - and be found by the people and firms that need it.","need_btn":"We need this","offer_btn":"We offer this"},"choose":{"need_title":"My company needs something","need_text":"Post what your company is looking for and get offers from suppliers nearby.","need_btn":"Post what you need","offer_title":"My company offers something","offer_text":"List what your company does and the area you cover, and be found by whoever needs it.","offer_btn":"List your company"}},"ideas":{"title":"Ideas and problems","subtitle":"What do you need that Rotabo does not do yet? What went wrong for you? Write it here — everyone can read it, and I read all of it.","locked":"Sign in to write. Reading is open to everyone.","sign_in":"Sign in","name_placeholder":"Your name","body_placeholder":"Write your idea or your problem…","submit":"Post","empty":"Nothing here yet. Be the first.","reply":"Reply","replying_to":"Replying to"},"safety":{"eyebrow":"THE PEOPLE WHO DRIVE","h2":"Drivers who drive for a reason","check1":"Every driver joins to keep someone off the road who shouldn't be on it","check2":"Identity and licence confirmed before the first journey","check3":"A shared code of conduct, agreed by everyone who drives","check4":"Share your live journey with anyone you choose","check5":"Rate every driver, report any incident"},"share":{"instagram_hint":"Paste the link into an Instagram message or a link sticker in your story.","title":"Share Rotabo","copyLink":"Copy link"},"company_form":{"name_label":"Company name","domain_label":"Your field","domain_placeholder":"Start typing what you do","domain_hint":"This is what companies are searched by. Pick the closest one.","domain_error":"Pick your field from the list.","website_label":"Website (optional)","logo_label":"Your logo (optional)","logo_hint":"PNG, JPEG or WebP, up to 512 KB. It is looked at before it appears on the site.","logo_too_big":"That picture is over 512 KB. Use a smaller one.","logo_bad_type":"That file is not a PNG, JPEG or WebP picture.","regno_label":"Company or VAT number (optional)","regno_hint":"Stored as you write it. Rotabo does not check it against any register, and does not claim to."},"main_partner":{"label":"Main Partner","invite":"This place is held for an organisation that stands behind the idea. It costs nothing, and it never will."}};</script>
 <div id="nb-native-store" hidden>
 <!-- Filled by the band script at the bottom of the page. It ships empty and
      stays hidden until there is something to run, so a database that does not
@@ -1714,12 +1748,17 @@ if (window.top !== window.self) {
     <a class="sb-btn" data-share-to="x" href="https://x.com/intent/post?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.&url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">X</a>
     <a class="sb-btn" data-share-to="whatsapp" href="https://wa.me/?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%20https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">WhatsApp</a>
     <a class="sb-btn" data-share-to="telegram" href="https://t.me/share/url?url=https%3A%2F%2Frotabo.app%2F&text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them." target="_blank" rel="noopener">Telegram</a>
+    <a class="sb-btn" data-share-to="snapchat" href="https://www.snapchat.com/scan?attachmentUrl=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener noreferrer">Snapchat</a>
     <a class="sb-btn" data-share-to="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">Facebook</a>
     <a class="sb-btn" data-share-to="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="sb-btn" data-share-to="threads" href="https://www.threads.net/intent/post?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%20https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">Threads</a>
+    <a class="sb-btn" data-share-to="threads" href="https://www.threads.com/intent/post?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%20https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">Threads</a>
     <a class="sb-btn" data-share-to="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Frotabo.app%2F&title=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them." target="_blank" rel="noopener">Reddit</a>
+    <a class="sb-btn" data-share-to="pinterest" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener noreferrer">Pinterest</a>
+    <a class="sb-btn" data-share-instagram href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><bdi>Instagram</bdi> · <span data-i18n="share.copyLink">Copy link</span></a>
     <!--email_off--><a class="sb-btn" data-share-to="email" href="mailto:?subject=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.&body=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%0A%0Ahttps%3A%2F%2Frotabo.app%2F">Email</a><!--email_on-->
     <button class="sb-btn" type="button" data-share-sheet data-i18n="share.title" hidden>Share Rotabo</button>
+    <p data-instagram-note hidden role="status"></p>
+    <label data-share-manual hidden><span data-i18n="share.copyLink">Copy link</span> <input type="url" readonly dir="ltr" value="https://rotabo.app/"></label>
   </div>
 
   <!-- The payment line and who is on Rotabo, above the three dark boxes of
@@ -1752,53 +1791,6 @@ if (window.top !== window.self) {
        partner we do not have. -->
   <div class="main-partner">
     <div class="mp-list" id="mainPartnerList" hidden></div>
-    <!-- The other three sites hold the band until a paying partner takes it,
-         side by side and the same size: none is the main one. Each wears
-         its own ground and its own wordmark -- redrawn in this page's
-         lavender they would be different marks. The invitation below is
-         hidden while the place is occupied, and renderMainPartner() hides
-         this whole band the moment a real principal sponsor exists, so a
-         stand-in is never shown next to a real partner.
-
-         The "Main Partner" heading above them is gone. The owner's own
-         sites are not a partner, and calling them one was the band
-         claiming something it did not have. -->
-    <div class="mp-brands" id="mainPartnerBrands">
-      <a class="mp-brand mp-gift" href="https://gift.ceo" target="_blank" rel="noopener">
-        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/gift-mark.svg" width="40" height="40" alt="">gift<b>.ceo</b></span>
-        <span class="mp-gc-tag">Only CEOs give here.</span>
-      </a>
-      <a class="mp-brand mp-topten" href="https://topten.one" target="_blank" rel="noopener">
-        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/topten-mark.png" width="40" height="40" alt="">TopTen<b>.one</b></span>
-        <span class="mp-gc-tag">Be the one.</span>
-      </a>
-      <a class="mp-brand mp-selfies" href="https://selfies.lol" target="_blank" rel="noopener">
-        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/selfies-mark.png" width="40" height="40" alt="">selfies<b>.lol</b></span>
-        <span class="mp-gc-tag">Make your campus impossible to ignore.</span>
-      </a>
-      <!-- selfish.now, the fourth sister site, on the owner's instruction. It has
-           no icon of its own -- its mark is the wordmark in its masthead -- so
-           the card carries that wordmark, cropped at 2x from the live site on
-           its own dark ground (#151515), where the others carry their square marks. -->
-      <a class="mp-brand mp-selfish" href="https://selfish.now" target="_blank" rel="noopener">
-        <span class="mp-gc-mark"><img class="mp-gc-logo mp-sn-logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="">selfish<b>.now</b></span>
-        <span class="mp-gc-tag">Am I selfish for this?</span>
-      </a>
-      <!-- AutoSport Event (Sibiu), added beside the sister sites on the owner's
-           instruction. Its own logo, on a light card rather than a dark plate:
-           the mark carries the wordmark, so the card stays out of its way. -->
-      <a class="mp-brand mp-autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
-        <img class="mp-as-logo" src="/autosportevent-logo.png" alt="AutoSport Event" width="150" height="100" decoding="async">
-        <span class="mp-gc-tag">Motorsport events · Sibiu</span>
-      </a>
-      <!-- Restaurant Gemsstübli (Schaffhausen), the fifth card, on the owner's
-           instruction. Same light family panel; its round badge carries the
-           name, so it stands where the others have a mark and a name. -->
-      <a class="mp-brand mp-gemsstuebli" href="https://www.gemsstuebli.ch" target="_blank" rel="noopener">
-        <img class="mp-as-logo" src="/gemsstuebli-logo.png" alt="Restaurant Gemsstübli" width="300" height="249" decoding="async">
-        <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
-      </a>
-    </div>
     <p class="mp-invite" id="mainPartnerInvite" data-i18n="main_partner.invite" hidden>This place is held for an organisation that stands behind the idea. It costs nothing, and it never will.</p>
   </div>
 
@@ -3300,8 +3292,9 @@ if (window.top !== window.self) {
   // invitation line and shows no empty list.
   function renderMainPartner(rows){
     var list = document.getElementById("mainPartnerList");
-    if (!list || !rows || !rows.length) return;
-    list.innerHTML = "";
+    if (!list) return;
+    list.textContent = "";
+    if (!rows || !rows.length) { list.hidden = true; return; }
     rows.forEach(function(row){
       var line = document.createElement("div");
       var name;
@@ -3330,10 +3323,6 @@ if (window.top !== window.self) {
     // removed: the i18n engine still rewrites it on every language switch.
     var invite = document.getElementById("mainPartnerInvite");
     if (invite) invite.hidden = true;
-    // A paying partner takes the band; the two stand-ins step out together
-    // rather than sharing it.
-    var tt = document.getElementById("mainPartnerBrands");
-    if (tt) tt.hidden = true;
   }
 
   // ---- the supporters list itself ----
@@ -3674,12 +3663,16 @@ if (window.top !== window.self) {
   // background, whenever another language is chosen (SW-precached, so
   // it costs nothing after the first visit).
   var enWarm = null;
+  function currentLocaleLabels(code,dict){
+    var service=window.RotaboLang;
+    return service && service.applyCurrentLabels ? service.applyCurrentLabels(code,dict) : dict;
+  }
   function warmEnglish(){
     if (cache.en || enWarm) return;
     enWarm = fetch("locales/en.json")
       .then(function(res){ return res.ok ? res.json() : null; })
       .then(function(dict){
-        if (dict && (!cache.en || (!cache.en.neighbourhood && dict.neighbourhood))) cache.en = forThisSide(dict);
+        if (dict && (!cache.en || (!cache.en.neighbourhood && dict.neighbourhood))) cache.en = forThisSide(currentLocaleLabels("en",dict));
       })
       .catch(function(){ enWarm = null; });
   }
@@ -3752,7 +3745,7 @@ if (window.top !== window.self) {
       });
     }
     var request = !refresh && first && first.code === code ? first.request.then(function(d){return d || fetchDictionary();}) : fetchDictionary();
-    return request.then(function(dict){return completeMarketCopy(dict,code);})
+    return request.then(function(dict){return completeMarketCopy(currentLocaleLabels(code,dict),code);})
       .then(function(dict){
         cache[code] = forThisSide(dict);
         if (seq !== loadSeq) return;
@@ -4611,86 +4604,22 @@ if ("serviceWorker" in navigator) {
 <script>
 (function(){
   try {
+    // Use the shared client for the aggregate visitor counter displayed on the homepage.
     var sid = localStorage.getItem("rotabo_sid");
-    if (!sid) { sid = (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + "-" + Math.random().toString(16).slice(2))); localStorage.setItem("rotabo_sid", sid); }
-    // Written out once instead of pasted into every call. It is the public
-    // anon key -- safe in the page, it only opens what RLS already allows.
-    var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhcWZicHp3ZGdud2pvYWVkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMDkwMzgsImV4cCI6MjEwMTc4NTAzOH0.nds6gT2P32WT0wKoeCFAWuGLX3oipGKtvuU2mwdxi3w";
-    // Visitor country, read from Cloudflare's own trace endpoint on this
-    // origin -- no third-party geo service and no IP kept. Anything that
-    // is not a plain two-letter code (Tor reports "T1", a dev server has
-    // no Cloudflare in front of it) is stored as unknown. Cached for the
-    // session so only the first page load pays for the extra request.
-    function visitorCountry(){
-      var cached = null;
-      try { cached = sessionStorage.getItem("rotabo_geo"); } catch (e) {}
-      if (cached !== null) return Promise.resolve(cached || null);
-      return fetch("/cdn-cgi/trace", { cache: "no-store" })
-        .then(function(res){ return res.ok ? res.text() : ""; })
-        .then(function(txt){
-          var m = /(?:^|\n)loc=([A-Z]{2})(?:\r?\n|$)/.exec(txt || "");
-          var code = m ? m[1] : "";
-          try { sessionStorage.setItem("rotabo_geo", code); } catch (e) {}
-          return code || null;
-        })
-        .catch(function(){ return null; });
+    if (!sid) {
+      sid = crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2);
+      localStorage.setItem("rotabo_sid", sid);
     }
-
-    // The visits table stores the query string, and account.html is where
-    // a password-recovery link lands with its token in that query string.
-    // Analytics is not a place to write down credentials, so anything
-    // that looks like one is dropped before the row is sent. gclid stays:
-    // the paid/organic split is derived from it.
-    function safePath(){
-      try {
-        var u = new URL(location.href);
-        ["code","token","token_hash","access_token","refresh_token","otp","secret","password","email_otp"].forEach(function(k){ u.searchParams.delete(k); });
-        return u.pathname + (u.search || "");
-      } catch (e) { return location.pathname; }
-    }
-
-    visitorCountry().then(function(country){
-      fetch("https://auth.rotabo.app/rest/v1/site_visits", {
-        method: "POST",
-        headers: {
-          "apikey": ANON_KEY,
-          "Authorization": "Bearer " + ANON_KEY,
-          "Content-Type": "application/json",
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({ path: safePath(), referrer: document.referrer || null, language: navigator.language || null, session_id: sid, country: country }),
-        keepalive: true
-      }).catch(function(){});
-    });
-
-    // Visitor counter. Same sid as the visit row above, so one person is
-    // one visitor in both numbers.
-    //
-    // The online figure is no longer printed -- only the green dot beside
-    // "online now" -- but the call is unchanged: it is what writes the
-    // heartbeat, and site_pulse() returns the visitor total in the same
-    // answer. The write below is guarded on the span existing, so this keeps
-    // working with the span gone and starts printing again the moment it is
-    // put back. It stops while the tab is hidden: a browser with forty
-    // background tabs would otherwise report forty people online, and the
-    // number has to mean what it says.
     var pulseBar    = document.getElementById("pulseBar");
     var pulseTotal  = document.getElementById("pulseTotal");
     var pulseOnline = document.getElementById("pulseOnline");
     var pulseTimer  = null;
 
     function pulse(){
-      if (document.hidden) return;
-      fetch("https://auth.rotabo.app/rest/v1/rpc/site_pulse", {
-        method: "POST",
-        headers: {
-          "apikey": ANON_KEY,
-          "Authorization": "Bearer " + ANON_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ p_session: sid })
-      })
-        .then(function(r){ return r.ok ? r.json() : null; })
+      var client = window.__rotaboSupabaseClient;
+      if (document.hidden || !client) return;
+      client.rpc("site_pulse", { p_session: sid })
+        .then(function(result){ return result.error ? null : result.data; })
         .then(function(rows){
           var row = rows && rows[0];
           if (!row || !pulseBar) return;
@@ -4746,6 +4675,11 @@ if ("serviceWorker" in navigator) {
   var feedbackTimer;
   var copyButton = bar.querySelector("[data-share-copy]");
   var sheet = bar.querySelector("[data-share-sheet]");
+  var instagramNote = bar.querySelector("[data-instagram-note]");
+  var manual = bar.querySelector("[data-share-manual]");
+  var manualInput = manual.querySelector("input");
+  var instagramUsed = false;
+  var instagramCopied = false;
 
   function copyLabel(){
     var share = dictionary.share || {};
@@ -4766,10 +4700,12 @@ if ("serviceWorker" in navigator) {
       x: "https://x.com/intent/post?text=" + text + "&url=" + site,
       whatsapp: "https://wa.me/?text=" + withLink,
       telegram: "https://t.me/share/url?url=" + site + "&text=" + text,
+      snapchat: "https://www.snapchat.com/scan?attachmentUrl=" + site,
       facebook: "https://www.facebook.com/sharer/sharer.php?u=" + site,
       linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + site,
-      threads: "https://www.threads.net/intent/post?text=" + withLink,
+      threads: "https://www.threads.com/intent/post?text=" + withLink,
       reddit: "https://www.reddit.com/submit?url=" + site + "&title=" + text,
+      pinterest: "https://www.pinterest.com/pin/create/button/?url=" + site + "&description=" + text,
       email: "mailto:?subject=" + text + "&body=" + encodeURIComponent(pitch + "\n\n" + SITE)
     };
     bar.querySelectorAll("[data-share-to]").forEach(function(link){
@@ -4779,6 +4715,26 @@ if ("serviceWorker" in navigator) {
     });
     if (sheet) sheet.textContent = (dictionary.share && dictionary.share.title) || "Share Rotabo";
     if (copyButton) copyButton.textContent = copyLabel();
+    manualInput.value = SITE;
+    if (instagramUsed) paintInstagramNote();
+  }
+  function paintInstagramNote(){
+    var share = dictionary.share || {};
+    var hint = share.instagram_hint || share.copyLink || "Copy link";
+    var prefix = instagramCopied && dictionary.crypto && dictionary.crypto.copied;
+    instagramNote.textContent = (prefix ? prefix + " · " : "") + hint;
+    instagramNote.hidden = false;
+  }
+  function copyAddress(){
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return Promise.resolve(false);
+    try {
+      return navigator.clipboard.writeText(SITE).then(function(){return true;},function(){return false;});
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function offerManualCopy(){
+    manual.hidden = false;
+    manualInput.focus();
+    manualInput.select();
   }
   function showFeedback(value){
     feedback = value;
@@ -4803,10 +4759,23 @@ if ("serviceWorker" in navigator) {
       return;
     }
 
+    if (e.target.closest("[data-share-instagram]")) {
+      // Let the real link open in this same user gesture. A copied address
+      // can be pasted in an Instagram message or a Story link sticker.
+      instagramUsed = true;
+      copyAddress().then(function(ok){
+        instagramCopied = ok;
+        if (!ok) offerManualCopy(); else manual.hidden = true;
+        paintInstagramNote();
+      });
+      return;
+    }
     if (!e.target.closest("[data-share-copy]")) return;
     e.preventDefault();
-    if (!navigator.clipboard || !navigator.clipboard.writeText) { showFeedback("failed"); return; }
-    navigator.clipboard.writeText(SITE).then(function(){ showFeedback("copied"); }, function(){ showFeedback("failed"); });
+    copyAddress().then(function(ok){
+      if (!ok) offerManualCopy(); else manual.hidden = true;
+      showFeedback(ok ? "copied" : "failed");
+    });
   });
 })();
 </script>
@@ -5750,6 +5719,6 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
-<script src="/market.js?v=774222d9"></script>
+<script src="/market.js?v=40b3114c"></script>
 </body>
 </html>

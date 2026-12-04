@@ -608,6 +608,7 @@
     "tier_platinum": "铂金 — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "将链接粘贴到 Instagram 私信中，或添加到快拍的链接贴纸中。",
     "title": "分享 Rotabo",
     "copyLink": "复制链接"
   },
@@ -643,7 +644,7 @@
     "contact": "如需其他尺寸、其他印量或其他语言版本，请写信至"
   },
   "footer": {
-    "legal": "Rotabo 是一个技术平台。司机为独立服务提供者，并非 Rotabo 的雇员。",
+    "legal": "Rotabo 帮助人们取得联系。平台不提供帖子中介绍的服务，也不对用户之间达成的约定收取佣金。",
     "terms": "条款",
     "privacy": "隐私政策",
     "driver_terms": "司机条款",

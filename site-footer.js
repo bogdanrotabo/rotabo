@@ -19,7 +19,7 @@
         .then(function (response) { return response.ok ? response.json() : null; })
         .then(function (dict) {
           if (dict && dict.footer) {
-            dictionaries[code] = dict.footer;
+            dictionaries[code] = win.RotaboLang && win.RotaboLang.applyCurrentLabels ? win.RotaboLang.applyCurrentLabels(code,dict).footer : dict.footer;
             if (active === code) paint();
           }
         })
@@ -40,7 +40,7 @@
   function setLanguage(code, words) {
     if (!/^[a-z]{2}$/.test(code)) return;
     active = code;
-    if (words) dictionaries[code] = words;
+    if (words) dictionaries[code] = win.RotaboLang && win.RotaboLang.applyCurrentLabels ? win.RotaboLang.applyCurrentLabels(code,{footer:words}).footer : words;
     paint();
   }
 

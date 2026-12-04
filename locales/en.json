@@ -543,8 +543,8 @@
   "nav": {
     "how": "How it works",
     "safety": "Safety",
-    "business": "Business",
-    "personal": "For people",
+    "business": "Businesses",
+    "personal": "Individuals",
     "drive": "Become a driver",
     "drivers": "Drivers",
     "account": "My account",
@@ -840,6 +840,7 @@
     "tier_platinum": "Platinum — 10 000 CHF"
   },
   "share": {
+    "instagram_hint": "Paste the link into an Instagram message or a link sticker in your story.",
     "title": "Share Rotabo",
     "copyLink": "Copy link"
   },
@@ -875,7 +876,7 @@
     "contact": "For another format, another print run or a version in another language, write to"
   },
   "footer": {
-    "legal": "Rotabo is a technology platform. Drivers are independent providers, not employees of Rotabo.",
+    "legal": "Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.",
     "terms": "Terms",
     "privacy": "Privacy",
     "driver_terms": "Driver terms",

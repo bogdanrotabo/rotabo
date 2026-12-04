@@ -93,7 +93,7 @@ if (window.top !== window.self) {
   footer{border-top:1px solid var(--border);text-align:center;padding:40px 24px;color:#8a7a94;font-size:.9rem;}
 </style>
 <link rel="stylesheet" href="/language-menu.css?v=1dfd76e7">
-<link rel="stylesheet" href="/site-footer.css?v=47011806">
+<link rel="stylesheet" href="/site-footer.css?v=01626023">
 </head>
 <body>
 
@@ -135,18 +135,18 @@ if (window.top !== window.self) {
 
 <div class="wrap">
   <div class="doc">
-    <p class="eyebrow" data-back="Back to home">LEGAL</p>
+    <p class="eyebrow" data-back="Back to home" data-rotabo-legal="2026-12-04">LEGAL</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: September 2026</p>
+    <p class="updated"><time datetime="2026-12-04">4 December 2026</time></p>
 
     <div class="card">
-      <p>Rotabo is operated from Switzerland and available worldwide. This Policy explains what personal data we collect, why, and what rights you have. It applies to anyone who submits a listing, pays a fee, or visits rotabo.app.</p>
+      <p>This policy explains how Rotabo handles the data of visitors, people who post listings and sponsors.</p>
       <p style="margin-bottom:0;">We process personal data in accordance with the Swiss Federal Act on Data Protection (FADP) and, where applicable, the EU General Data Protection Regulation (GDPR).</p>
     </div>
 
     <h2>1. Who Is Responsible</h2>
     <p>The controller of your personal data is the operator of the Rotabo platform, based in Switzerland.</p>
-    <p><strong>Contact:</strong> <!--email_off--><a href="mailto:support@rotabo.app">support@rotabo.app</a><!--email_on--></p>
+    <p><strong>Contact:</strong> <a href="mailto:support@rotabo.app">support@rotabo.app</a></p>
 
     <h2>2. What Data We Collect</h2>
     <p><strong>Everyone who submits a listing</strong> (any category, seeking or offering)</p>
@@ -160,21 +160,14 @@ if (window.top !== window.self) {
     <p><strong>Email verification</strong></p>
     <p>Before a listing can be published, we send a one-time 6-digit code to the email address you provided and ask you to type it back. We temporarily store the email address, the code, and its expiry time to check this; a short-lived token confirming your email is verified is then used to let you submit your listing. This step confirms only that the address works and that whoever is submitting can read mail sent to it — it is not an identity check, and it verifies nothing else about the person or the listing.</p>
     <p><strong>Payment data</strong></p>
-    <p>Payments are processed by <strong>Stripe</strong>. Rotabo does <strong>not</strong> collect, see, or store your full card number, CVC, or bank details. We receive only confirmation of a completed payment and limited metadata (amount, currency, timestamp, transaction reference) tied to your listing.</p>
+    <p>Stripe handles sponsorship payments. Rotabo may keep the amount, currency, status and transaction reference for sponsorships and earlier payments. Full card details are entered with Stripe.</p>
     <p><strong>Sponsors</strong></p>
-    <ul>
-      <li>Chosen display option: business (company name, address, map location), private supporter (name, country, city), or anonymous</li>
-      <li>Contact email for confirmation</li>
-    </ul>
-    <p><strong>Viewer access (people who pay to see the listings, without publishing one)</strong></p>
-    <ul>
-      <li>Your email address, and the one-time code sent to it, to confirm the address is yours — the same verification used before a listing</li>
-      <li>Confirmation of a completed payment and limited metadata (amount, currency, timestamp, transaction reference) from Stripe, as above</li>
-      <li>The date your access runs until, stored against your email address so the site knows what you have paid for, and a random session token stored in your device's local storage so you do not have to repeat the emailed code on every visit</li>
-    </ul>
+    <p>For sponsorship, Rotabo uses the display name, supporter type, contact details and optional website entered on the form. The display name and optional website may appear on the public supporters list.</p>
+    <p>Viewer access</p>
+    <p>To recognize existing contact-access rights, Rotabo may process the verified email, payment reference and access expiry. New paid contact-access plans are currently unavailable.</p>
     <p><strong>All visitors (browsing only, no listing submitted)</strong></p>
     <ul>
-      <li>Basic page-visit data: which page you loaded, the referring page (if any), your browser's language setting, the country your visit came from (a two-letter country code our CDN derives from your connection — we store the code only, never your IP address), and a random identifier generated in your browser (stored in your device's local storage, not a traditional cookie) so we can distinguish separate visits</li>
+      <li>Rotabo uses the country of your connection and your language preference to select the site language. The homepage visitor counter uses a random identifier stored in your browser.</li>
       <li>Aggregate traffic statistics via Google Analytics (see Section 4)</li>
       <li>Standard technical data collected automatically by any web server or hosting/CDN provider (such as IP address in server logs), which we do not otherwise access or combine with the data above</li>
     </ul>
@@ -184,7 +177,7 @@ if (window.top !== window.self) {
       <tr><th>Purpose</th><th>Legal basis</th></tr>
       <tr><td>Publishing your listing so others can find and contact you</td><td>Contract</td></tr>
       <tr><td>Verifying your email address before publishing a listing</td><td>Contract / legitimate interest (fraud prevention)</td></tr>
-      <tr><td>Processing and recording visibility-fee, viewer-access, and sponsorship payments</td><td>Contract / legal obligation</td></tr>
+      <tr><td>Payment data</td><td>Contract / legal obligation</td></tr>
       <tr><td>Displaying sponsors on the supporters list</td><td>Consent</td></tr>
       <tr><td>Sending service emails (verification codes, payment confirmations)</td><td>Contract</td></tr>
       <tr><td>Site traffic analytics and abuse prevention</td><td>Legitimate interest</td></tr>
@@ -192,9 +185,8 @@ if (window.top !== window.self) {
     </table>
 
     <h2>4. What We Share — and With Whom</h2>
-    <p><strong>To users who have purchased viewer access, once your listing is paid and visible:</strong> your name, phone number, email, city, country, address, and note (if any) are shown to anyone holding viewer access who browses the opposite role in your category. Being found is the point of a listing — but your contact details are never public: a visitor without viewer access cannot see your phone number, email address, street address or note, and cannot open your listing.</p>
-    <p><strong>Publicly, in the running band on the home page:</strong> while your listing is visible, the band shows your <strong>first name only</strong> — the first word of the name you entered — the category, whether you are offering it or looking for it, your town and country, and your Rotabo number if you have one. It never shows your surname, phone number, email address, street address or note. If you would rather not appear there, write to <!--email_off-->support@rotabo.app<!--email_on--> and we will remove your listing.</p>
-    <p><strong>Sponsors:</strong> the display information you choose is published publicly on the supporters page. Anonymous sponsors are never named.</p>
+    <p>Public listings may show a first name, Rotabo number, category, role, city and country. Phone numbers, email addresses, street addresses and private notes are shown only to people with authorized access.</p>
+    <p><strong>Publicly, in the running band on the home page:</strong> while your listing is visible, the band shows your <strong>first name only</strong> — the first word of the name you entered — the category, whether you are offering it or looking for it, your town and country, and your Rotabo number if you have one. It never shows your surname, phone number, email address, street address or note. If you would rather not appear there, write to support@rotabo.app and we will remove your listing.</p>
     <p><strong>Service providers acting on our instructions:</strong></p>
     <ul>
       <li><strong>Stripe</strong> — payment processing</li>
@@ -208,7 +200,7 @@ if (window.top !== window.self) {
 
     <h2>5. After You're Connected</h2>
     <p>Rotabo does not monitor, record, or track what happens once two users contact each other. We hold no data about any arrangement, journey, exchange, or service carried out between users after they connect.</p>
-    <p>Rotabo makes the connection and nothing more. It does not vet, screen, or background-check anyone, and it holds no information that would let it tell you whether another user is trustworthy. Decide that for yourself: ask questions, verify what matters to you before agreeing to anything, and follow the law that applies to you. If a listing is false, unlawful, or harmful, tell us at <!--email_off--><a href="mailto:support@rotabo.app">support@rotabo.app</a><!--email_on--> and we will look at it.</p>
+    <p>Rotabo makes the connection and nothing more. It does not vet, screen, or background-check anyone, and it holds no information that would let it tell you whether another user is trustworthy. Decide that for yourself: ask questions, verify what matters to you before agreeing to anything, and follow the law that applies to you. If a listing is false, unlawful, or harmful, tell us at <a href="mailto:support@rotabo.app">support@rotabo.app</a> and we will look at it.</p>
 
     <h2>6. International Transfers</h2>
     <p>Rotabo operates from Switzerland and serves users worldwide. Our database is hosted in the EU (Frankfurt); some of the service providers listed in Section 4, such as GitHub and Google, are based outside Switzerland and the EEA. Where data is transferred outside Switzerland or the EEA, we rely on appropriate safeguards such as adequacy decisions or Standard Contractual Clauses.</p>
@@ -234,7 +226,7 @@ if (window.top !== window.self) {
       <li>withdraw consent at any time (for example, sponsor display)</li>
       <li>lodge a complaint with a supervisory authority (in Switzerland, the FDPIC; in the EU, your national authority)</li>
     </ul>
-    <p>To exercise any right, write to <!--email_off--><a href="mailto:support@rotabo.app">support@rotabo.app</a><!--email_on-->.</p>
+    <p>To exercise any right, write to <a href="mailto:support@rotabo.app">support@rotabo.app</a>.</p>
 
     <h2>9. Security</h2>
     <p>We use encryption in transit (HTTPS), restricted access to data (an internal, password-protected view of listings and traffic used only to operate the platform), and rely on Stripe's certified infrastructure for all payment handling. No system is completely secure, but we take reasonable measures to protect your data.</p>
@@ -249,13 +241,13 @@ if (window.top !== window.self) {
     <p>We may update this Policy, including as categories, features, or service providers change. The current version is always available on the platform, with the date of last update shown above.</p>
 
     <hr>
-    <p><strong>Contact for any privacy question:</strong> <!--email_off--><a href="mailto:support@rotabo.app">support@rotabo.app</a><!--email_on--></p>
+    <p><strong>Contact for any privacy question:</strong> <a href="mailto:support@rotabo.app">support@rotabo.app</a></p>
   </div>
 </div>
 
 <footer class="rotabo-site-footer" lang="en" dir="ltr">
   <div>
-    <p data-footer-key="legal">Rotabo is a technology platform. Drivers are independent providers, not employees of Rotabo.</p>
+    <p data-footer-key="legal">Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.</p>
     <div class="rotabo-footer-links">
       <a href="https://rotabo.app/terms.html" data-footer-key="terms">Terms</a>
       <a href="https://rotabo.app/privacy.html" data-footer-key="privacy">Privacy</a>
@@ -266,12 +258,40 @@ if (window.top !== window.self) {
     <a class="rotabo-peerpush" href="https://peerpush.com/p/rotabo" target="_blank" rel="noopener"><img src="https://peerpush.com/p/rotabo/badge.png" alt="Rotabo on PeerPush" width="230" height="65" loading="lazy" decoding="async"></a>
     <p class="rotabo-swiss-origin" lang="en" dir="ltr"><svg viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#D52B1E"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Swiss made · Available worldwide</p>
     <p dir="ltr">© 2026 Rotabo</p>
+    <div class="mp-brands" id="mainPartnerBrands">
+      <a class="mp-brand mp-gift" href="https://gift.ceo" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/gift-mark.svg" width="40" height="40" alt="" loading="lazy" decoding="async">gift<b>.ceo</b></span>
+        <span class="mp-gc-tag">Only CEOs give here.</span>
+      </a>
+      <a class="mp-brand mp-topten" href="https://topten.one" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/topten-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">TopTen<b>.one</b></span>
+        <span class="mp-gc-tag">Be the one.</span>
+      </a>
+      <a class="mp-brand mp-selfies" href="https://selfies.lol" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/selfies-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">selfies<b>.lol</b></span>
+        <span class="mp-gc-tag">Make your campus impossible to ignore.</span>
+      </a>
+      <a class="mp-brand mp-selfish" href="https://selfish.now" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo mp-sn-logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="" loading="lazy" decoding="async">selfish<b>.now</b></span>
+        <span class="mp-gc-tag">Am I selfish for this?</span>
+      </a>
+      <a class="mp-brand mp-autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/autosportevent-logo.png" alt="AutoSport Event" width="150" height="100" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">AutoSport Event</span>
+        <span class="mp-gc-tag">Motorsport events · Sibiu</span>
+      </a>
+      <a class="mp-brand mp-gemsstuebli" href="https://www.gemsstuebli.ch" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/gemsstuebli-logo.png" alt="Restaurant Gemsstübli" width="300" height="249" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">Gemsstübli</span>
+        <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
+      </a>
+    </div>
   </div>
 </footer>
 
-<script src="/lang.js?v=dbead700"></script>
+<script src="/lang.js?v=015ac95f"></script>
 <script src="/language-menu.js?v=2deb9c4a"></script>
-<script src="/site-footer.js?v=c3e3a0f5"></script>
+<script src="/site-footer.js?v=973265e3"></script>
 <script>
 /* The legal pages were English for everyone, on a site that reads in 38
    languages -- and these are the two pages a person is most entitled to
@@ -287,6 +307,8 @@ if (window.top !== window.self) {
   var CHEIE = "privacy";
   var RTL = ["ar", "ur"];
   var curent = null;
+  var staleTranslation = false;
+  var revision = "2026-12-04";
 
   function alege(){
     /* ?lang=xx wins over everything, and does not change what the visitor has
@@ -326,10 +348,16 @@ if (window.top !== window.self) {
     if (code === curent) return;
     curent = code;
     if (code === "en") { pune("en", engleza); return; }
-    fetch("/legal/" + CHEIE + "-" + code + ".html")
+    staleTranslation = false;
+    fetch("/legal/" + CHEIE + "-" + code + ".html?revision=" + revision, {cache:"no-cache"})
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function(html){
         if (curent !== code) return;          /* a later switch already won */
+        if (html.indexOf('data-rotabo-legal="' + revision + '"') < 0) {
+          staleTranslation = true;
+          pune("en", engleza);
+          return;
+        }
         pune(code, html);
       })
       /* No translation for that language yet, or the fetch failed: the
@@ -339,6 +367,9 @@ if (window.top !== window.self) {
 
   /* The first pass waits for the visitor's country -- see lang.js. */
   window.rotaboRefreshPageLanguage = reia;
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("controllerchange", function(){
+    if (staleTranslation) { curent = null; reia(); }
+  });
   if (window.RotaboLang && window.RotaboLang.ready) window.RotaboLang.ready(reia); else reia();
   /* Coming back after changing the language on the site: the browser restores
      this page from its back/forward cache, where no script runs again. */
@@ -352,47 +383,7 @@ if (window.top !== window.self) {
 })();
 </script>
 
-<script>
-(function(){
-  try {
-    var sid = localStorage.getItem("rotabo_sid");
-    if (!sid) { sid = (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + "-" + Math.random().toString(16).slice(2))); localStorage.setItem("rotabo_sid", sid); }
-    // Visitor country, read from Cloudflare's own trace endpoint on this
-    // origin -- no third-party geo service and no IP kept. Anything that
-    // is not a plain two-letter code (Tor reports "T1", a dev server has
-    // no Cloudflare in front of it) is stored as unknown. Cached for the
-    // session so only the first page load pays for the extra request.
-    function visitorCountry(){
-      var cached = null;
-      try { cached = sessionStorage.getItem("rotabo_geo"); } catch (e) {}
-      if (cached !== null) return Promise.resolve(cached || null);
-      return fetch("/cdn-cgi/trace", { cache: "no-store" })
-        .then(function(res){ return res.ok ? res.text() : ""; })
-        .then(function(txt){
-          var m = /(?:^|\n)loc=([A-Z]{2})(?:\r?\n|$)/.exec(txt || "");
-          var code = m ? m[1] : "";
-          try { sessionStorage.setItem("rotabo_geo", code); } catch (e) {}
-          return code || null;
-        })
-        .catch(function(){ return null; });
-    }
 
-    visitorCountry().then(function(country){
-      fetch("https://auth.rotabo.app/rest/v1/site_visits", {
-        method: "POST",
-        headers: {
-          "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhcWZicHp3ZGdud2pvYWVkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMDkwMzgsImV4cCI6MjEwMTc4NTAzOH0.nds6gT2P32WT0wKoeCFAWuGLX3oipGKtvuU2mwdxi3w",
-          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhcWZicHp3ZGdud2pvYWVkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMDkwMzgsImV4cCI6MjEwMTc4NTAzOH0.nds6gT2P32WT0wKoeCFAWuGLX3oipGKtvuU2mwdxi3w",
-          "Content-Type": "application/json",
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({ path: location.pathname + location.search, referrer: document.referrer || null, language: navigator.language || null, session_id: sid, country: country }),
-        keepalive: true
-      }).catch(function(){});
-    });
-  } catch (e) {}
-})();
-</script>
 
 </body>
 </html>
