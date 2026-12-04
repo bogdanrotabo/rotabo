@@ -315,47 +315,6 @@ if (window.top !== window.self) {
     margin:0 0 18px;
     display:inline-flex;align-items:center;gap:7px;
   }
-  /* Live visitor counter. A thin band under the header rather than a chip
-     inside it: the header already carries the brand, three links and the
-     language switcher, and on a 375px screen a fourth item pushed the
-     switcher off. The number comes from site_pulse() and is distinct
-     sessions ever -- real, and not padded. The band stays hidden until the
-     first answer arrives, so a visitor never sees a zero that only means
-     "not loaded yet". */
-  .pulse-bar{
-    display:none;
-    gap:18px;
-    align-items:center;justify-content:center;flex-wrap:wrap;
-    padding:9px 16px;
-    background:#fff;
-    border-bottom:1px solid var(--border);
-    font-size:.85rem;font-weight:600;
-    color:var(--text-eyebrow);
-  }
-  .pulse-bar[data-ready="1"]{display:flex;}
-  .pulse-item{display:inline-flex;align-items:center;gap:7px;}
-  .pulse-num{
-    font-weight:800;color:var(--violet-1);
-    font-variant-numeric:tabular-nums;
-  }
-  /* The dot sits on "online now", which is now the whole of that line: the
-     figure beside it is not printed, so the dot is what says the site has
-     somebody on it. It spent a while on the visitor total instead, back when
-     "online now" was out of the markup altogether, and a bar with one still
-     line on it stopped reading as live -- which is the one thing a counter is
-     for. */
-  .pulse-dot{
-    width:8px;height:8px;border-radius:50%;
-    background:#22a45d;
-    animation:pulseDot 2s ease-in-out infinite;
-  }
-  @keyframes pulseDot{
-    0%,100%{opacity:1;transform:scale(1);}
-    50%{opacity:.35;transform:scale(.8);}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .pulse-dot{animation:none;}
-  }
   /* The free-signup line: the first thing the page says. Sized with
      clamp() rather than the flat rem the partner label below it uses.
      That label is two words and can hold a fixed ratio; this is a whole
@@ -1580,11 +1539,6 @@ if (window.top !== window.self) {
       <p><a class="peerpush-badge" href="https://peerpush.com/p/rotabo" target="_blank" rel="noopener"><img src="https://peerpush.com/p/rotabo/badge.png" alt="Rotabo on PeerPush" width="230" height="65" loading="lazy" decoding="async"></a></p>
       <p class="nb-footer-origin" lang="en" dir="ltr" translate="no"><b class="nb-flag" aria-hidden="true"></b>Swiss made · Available worldwide</p>
       <p class="nb-copyright" dir="ltr" translate="no">© 2026 rotabo.app</p>
-    <div class="family-visit-meter" data-footer-visits="">
-  <span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span>
-  <span><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span>
-</div>
-<script defer src="/footer-visits.js?v=2b9c1156"></script>
 <div class="mp-brands" id="mainPartnerBrands">
       <a class="mp-brand mp-gift" href="https://gift.ceo" target="_blank" rel="noopener">
         <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/gift-mark.svg" width="40" height="40" alt="" loading="lazy" decoding="async">gift<b>.ceo</b></span>
@@ -1616,6 +1570,11 @@ if (window.top !== window.self) {
         <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
       </a>
     </div>
+    <div class="family-visit-meter" data-footer-visits="">
+  <span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span>
+  <span><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span>
+</div>
+<script defer src="/footer-visits.js?v=2b9c1156"></script>
     </div>
   </footer>
 </div>
@@ -1641,29 +1600,6 @@ if (window.top !== window.self) {
      which is also where the launch time and the mint address live. -->
 <div class="ticker ticker--token" id="tokenBand" hidden aria-label="Rotabo Token">
   <div class="ticker__track" id="tokenTrack"></div>
-</div>
-
-<!-- Live counter: how many people have ever been on the site, and a green
-     dot saying somebody is on it now. Both come back from the one
-     site_pulse() call. Hidden until it answers, see the CSS note: a zero
-     shown before the first reply reads as "nobody" when it only means "not
-     asked yet".
-
-     The online figure itself is not printed, at the owner's word on
-     2026-09-05: a small number on a quiet hour says the opposite of what the
-     visitor total says, and the dot says the same thing without putting a
-     number on it. The call still runs and the heartbeat is still written --
-     printing it again is putting one span back, and it will not restart from
-     zero when it happens. -->
-<div class="pulse-bar" id="pulseBar" role="status" aria-live="polite">
-  <span class="pulse-item">
-    <span class="pulse-dot" aria-hidden="true"></span>
-    <span data-i18n="pulse.online">online now</span>
-  </span>
-  <span class="pulse-item">
-    <span class="pulse-num" id="pulseTotal">–</span>
-    <span data-i18n="pulse.total">visitors so far</span>
-  </span>
 </div>
 
 <section class="hero">
@@ -4608,62 +4544,6 @@ if ("serviceWorker" in navigator) {
     open(cat ? decodeURIComponent(cat[1]) : "drive",
          role ? decodeURIComponent(role[1]) : "seeking");
   });
-})();
-</script>
-<script>
-(function(){
-  try {
-    // Use the shared client for the aggregate visitor counter displayed on the homepage.
-    var sid = localStorage.getItem("rotabo_sid");
-    if (!sid) {
-      sid = crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2);
-      localStorage.setItem("rotabo_sid", sid);
-    }
-    var pulseBar    = document.getElementById("pulseBar");
-    var pulseTotal  = document.getElementById("pulseTotal");
-    var pulseOnline = document.getElementById("pulseOnline");
-    var pulseTimer  = null;
-
-    function pulse(){
-      var client = window.__rotaboSupabaseClient;
-      if (document.hidden || !client) return;
-      client.rpc("site_pulse", { p_session: sid })
-        .then(function(result){ return result.error ? null : result.data; })
-        .then(function(rows){
-          var row = rows && rows[0];
-          if (!row || !pulseBar) return;
-          pulseTotal.textContent  = Number(row.total).toLocaleString();
-          if (pulseOnline) pulseOnline.textContent = Number(row.online).toLocaleString();
-          pulseBar.setAttribute("data-ready", "1");
-        })
-        .catch(function(){});
-    }
-
-    if (pulseBar) {
-      pulse();
-      pulseTimer = setInterval(pulse, 45000);
-      // The bar is display:none until the first answer arrives, so one
-      // failed call -- a phone that lost signal in the second the page
-      // loaded, a blocker that ate the request -- hides the counter for the
-      // next forty-five seconds. Three quick retries cost nothing and turn
-      // that into a wait nobody notices. They stop as soon as one lands.
-      (function () {
-        var incercari = 0;
-        var din_nou = setInterval(function () {
-          if (pulseBar.getAttribute("data-ready") === "1" || ++incercari > 3) {
-            clearInterval(din_nou);
-            return;
-          }
-          pulse();
-        }, 4000);
-      })();
-      // A tab brought back to the front should not wait up to 45s to be
-      // counted again -- by then its own heartbeat has already expired.
-      document.addEventListener("visibilitychange", function(){
-        if (!document.hidden) pulse();
-      });
-    }
-  } catch (e) {}
 })();
 </script>
 
