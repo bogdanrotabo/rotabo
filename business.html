@@ -4,8 +4,24 @@
      Change index.html, then run: node scripts/build-business.mjs -->
 <html lang="en" data-mode="business">
 <head>
-<script src="/lang.js?v=dbead700"></script>
 <meta charset="UTF-8">
+<style>
+  html[data-nb-starting] #nb-shell{visibility:hidden}
+  html[data-nb-starting] body.market-body::before{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;background:#fffcff url("/icons/rotabo-mark.svg") center/64px auto no-repeat}
+</style>
+<script src="/lang.js?v=dbead700"></script>
+<script>
+(function(){
+  if (!window.RotaboLang || !window.fetch) return;
+  document.documentElement.setAttribute("data-nb-starting","");
+  setTimeout(function(){document.documentElement.removeAttribute("data-nb-starting");},4500);
+  window.RotaboLang.ready(function(){
+    var code = window.RotaboLang.preferred();
+    window.rotaboFirstLocale = { code: code, request: fetch("locales/" + code + ".json")
+      .then(function(r){return r.ok ? r.json() : null;}).catch(function(){return null;}) };
+  });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- fara cadru -->
 <script>
@@ -3619,6 +3635,7 @@ if (window.top !== window.self) {
       if (val !== undefined) el.setAttribute("placeholder", val);
     });
     if (window.__afterTranslate) { try { window.__afterTranslate(dict); } catch (e) {} }
+    window.rotaboHasPageLanguage = !!dict.neighbourhood;
     document.dispatchEvent(new CustomEvent("rotabo:language", { detail: dict }));
   }
 
@@ -3702,11 +3719,23 @@ if (window.top !== window.self) {
   }
 
   var requestedLanguage = null;
+  var marketCopies = null;
+  function completeMarketCopy(dict, code){
+    if (dict.neighbourhood && dict.neighbourhood.installCard) return dict;
+    // An older service worker can answer the standard dictionary URL from its
+    // cache. This distinct published path supplies the new copy on that visit.
+    if (!marketCopies) marketCopies = fetch("/market-copy.json")
+      .then(function(r){return r.ok ? r.json() : null;})
+      .catch(function(){ marketCopies = null; return null; });
+    return marketCopies.then(function(all){
+      return all && all[code] ? Object.assign({}, dict, {neighbourhood:all[code]}) : dict;
+    });
+  }
   function loadLang(code, refresh){
     requestedLanguage = code;
     var seq = ++loadSeq;
     if (code !== "en") warmEnglish();
-    if (!refresh && cache[code]){
+    if (!refresh && cache[code] && cache[code].neighbourhood){
       // Language and direction go on the document first: applyTranslations
       // fires __afterTranslate, and a listener there (the city picker, which
       // localises country names) would otherwise read the language the
@@ -3717,11 +3746,16 @@ if (window.top !== window.self) {
       applyTranslations(cache[code]);
       return Promise.resolve();
     }
-    return fetch("locales/" + code + ".json", refresh ? { cache: "reload" } : undefined)
-      .then(function(res){
+    var first = window.rotaboFirstLocale;
+    if (first && code === first.code) window.rotaboFirstLocale = null;
+    function fetchDictionary(){
+      return fetch("locales/" + code + ".json", refresh ? { cache: "reload" } : undefined).then(function(res){
         if (!res.ok) throw new Error("Failed to load " + code);
         return res.json();
-      })
+      });
+    }
+    var request = !refresh && first && first.code === code ? first.request.then(function(d){return d || fetchDictionary();}) : fetchDictionary();
+    return request.then(function(dict){return completeMarketCopy(dict,code);})
       .then(function(dict){
         cache[code] = forThisSide(dict);
         if (seq !== loadSeq) return;
@@ -3868,6 +3902,7 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (window.rotaboT && window.rotaboT.refreshIfStale && window.rotaboT.refreshIfStale()) return;
       if (!hadController || reloaded || Date.now() - checkedAt > 30000) return;
+      if (document.querySelector("#nb-form-slot form")) return;
       reloaded = true;
       location.reload();
     });
@@ -5718,6 +5753,6 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
-<script src="/market.js?v=e6e65ccc"></script>
+<script src="/market.js?v=774222d9"></script>
 </body>
 </html>

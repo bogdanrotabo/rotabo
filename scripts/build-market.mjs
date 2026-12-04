@@ -1,5 +1,5 @@
 /* Keep the first paint and the browser renderer in sync, including when JavaScript is slow. */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import market from '../market.js';
 
@@ -22,7 +22,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const target = new URL('index.html',root);
   const source = readFileSync(target,'utf8');
   const output = renderFirstPaint(source);
+  const packPath = new URL('market-copy.json',root);
+  const directory = new URL('locales/',root);
+  const pack = Object.fromEntries(readdirSync(directory).filter(n => n.endsWith('.json')).sort().map(name =>
+    [name.slice(0,-5),JSON.parse(readFileSync(new URL(name,directory),'utf8')).neighbourhood]));
+  const packed = JSON.stringify(pack) + '\n';
+  const packCurrent = existsSync(packPath) && readFileSync(packPath,'utf8') === packed;
   if (process.argv.includes('--check')) {
-    if (source !== output) { console.error('Update index.html with node scripts/build-market.mjs'); process.exitCode = 1; }
-  } else if (source !== output) writeFileSync(target,output);
+    if (source !== output || !packCurrent) { console.error('Update the marketplace with node scripts/build-market.mjs'); process.exitCode = 1; }
+  } else {
+    if (source !== output) writeFileSync(target,output);
+    if (!packCurrent) writeFileSync(packPath,packed);
+  }
 }

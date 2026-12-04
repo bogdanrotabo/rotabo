@@ -224,6 +224,7 @@
     const title = main.querySelector('h1') || main.querySelector('h2');
     if (title) document.title = state.view === 'home' ? 'Rotabo — ' + [translate(state.business ? 'business.idea.tagline1' : 'neighbourhood.title.0'),translate(state.business ? 'business.idea.tagline2' : 'neighbourhood.title.1')].join(' ') : title.textContent.trim() + ' · Rotabo';
     filter();
+    if (window.rotaboHasPageLanguage) document.documentElement.removeAttribute('data-nb-starting');
   }
   document.addEventListener('rotabo:language',event => refresh(event.detail));
   refresh(dictionary);
