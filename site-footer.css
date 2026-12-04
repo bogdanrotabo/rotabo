@@ -140,3 +140,19 @@ footer #mainPartnerBrands .mp-gc-tag {
 .rotabo-top-origin > span { display: inline-flex; align-items: center; gap: .45em; font: 600 .78rem/1.4 system-ui, sans-serif; white-space: nowrap; }
 .rotabo-top-origin img { display: block; width: 1em; height: 1em; }
 footer #mainPartnerBrands .mp-kissmyass img { border-radius: .25rem; }
+
+.family-visit-meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+  margin: 0.65rem auto;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: inherit;
+}
+.family-visit-meter > span { display: inline-flex; align-items: center; gap: 0.35em; }
+.family-visit-meter bdi { font-weight: 700; font-variant-numeric: tabular-nums; }
+.family-visit-meter i { width: 0.5em; height: 0.5em; border-radius: 50%; background: #32bc78; }
