@@ -1,0 +1,114 @@
+.rotabo-language-header {
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+}
+.rotabo-language-header > .brand {
+  margin-inline-end: auto;
+}
+.rotabo-language-picker {
+  position: relative;
+  flex: none;
+  margin: 0;
+  color: var(--text-dark, #3a1650);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+.rotabo-language-picker summary {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .75rem;
+  border: 1px solid var(--border, #e2c3ee);
+  border-radius: 999px;
+  background: var(--hover-soft, #faf4fd);
+  color: var(--text-dark, #3a1650);
+  cursor: pointer;
+  list-style: none;
+}
+.rotabo-language-picker summary::-webkit-details-marker {
+  display: none;
+}
+.rotabo-language-picker summary::after {
+  content: "";
+  display: block;
+  width: .4rem;
+  height: .4rem;
+  margin-block-start: -.2rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
+}
+.rotabo-language-picker[open] summary::after {
+  transform: rotate(225deg);
+  margin-block-start: .2rem;
+}
+.rotabo-language-picker img {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 15px;
+  border-radius: 2px;
+  object-fit: contain;
+}
+.rotabo-language-options {
+  position: absolute;
+  z-index: 50;
+  inset-block-start: calc(100% + .375rem);
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  width: min(17rem, calc(100vw - 2rem));
+  max-height: min(24rem, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .25rem;
+  border: 1px solid var(--border, #e2c3ee);
+  border-radius: .85rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(58 22 80 / 16%);
+}
+.rotabo-language-options button {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: .5rem .65rem;
+  border: 0;
+  border-radius: .5rem;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.rotabo-language-options small {
+  color: var(--text-body, #6b5878);
+  font-size: .7rem;
+}
+.rotabo-language-options button[aria-current="true"] {
+  background: var(--bg-mid, #f3e6f8);
+  color: var(--violet-1, #7c2d9c);
+}
+.rotabo-language-options button:hover {
+  background: var(--hover-soft, #faf4fd);
+}
+.rotabo-language-picker :focus-visible {
+  outline: 2px solid var(--violet-1, #7c2d9c);
+  outline-offset: 1px;
+}
+@media (max-width: 32rem) {
+  .rotabo-language-header > .rotabo-language-picker {
+    margin-inline-start: auto;
+  }
+}
+@media print {
+  .rotabo-language-picker { display: none; }
+}

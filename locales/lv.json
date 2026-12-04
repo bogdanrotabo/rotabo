@@ -1181,5 +1181,101 @@
     "soul_p1": "Rotabo ir vieta, kur divi cilvēki atrod viens otru: tas, kuram vajag stundu, palīdzīgu roku, prasmi vai darbarīku, un tas, kuram tas ir. Nekā lielāka par to — un arī nekā mazāka, jo tieši tā lielākā daļa lietu patiešām tiek izdarītas.",
     "soul_p2": "Šis ir pirmais žetons, kas nes Rotabo vārdu. Tas nevienu nesavieno; to dara cilvēki. Tas nes vārdu, un aiz vārda stāv tirgus, kas pastāv, trīsdesmit astoņās valodās, ko lieto cilvēki, kuri vārdu „žetons” nekad neizrunās.",
     "soul_p3": "Tas arī viss. Bez nekāda solījuma — tikai tā vienīgā lieta, kuras lielākajai daļai monētu nav: kaut kas īsts, uz ko norādīt."
+  },
+  "neighbourhood": {
+    "title": [
+      "Pajautā",
+      "kaimiņam."
+    ],
+    "intro": "Urbjmašīna vienai pēcpusdienai. Palīgs pārvākšanās dienā. Rotabo vari pastāstīt, kas tev vajadzīgs vai ko vari piedāvāt, un sazināties tieši ar cilvēkiem tuvumā.",
+    "origin": "Radīts Šveicē",
+    "caption": "Urbjmašīna vienai pēcpusdienai.",
+    "alt": "Pie darbnīcas viens kaimiņš aizdod otram akumulatora urbjmašīnu.",
+    "ask": "Man vajag palīdzību",
+    "give": "Varu palīdzēt",
+    "askText": "Uzraksti, kas tev vajadzīgs, kur un kad.",
+    "giveText": "Piedāvā savu laiku vai prasmes vai aizdod kaut ko noderīgu.",
+    "writeNeed": "Uzraksti lūgumu",
+    "writeOffer": "Uzraksti piedāvājumu",
+    "explore": "Iepazīsti kategorijas",
+    "categories": "Kategorijas",
+    "featured": "Pārlūko pēc kategorijas",
+    "all": "Visas 12 kategorijas",
+    "examples": "Kā var izskatīties sludinājums?",
+    "sampleNeed": "Lūguma piemērs",
+    "sampleOffer": "Piedāvājuma piemērs",
+    "useExample": "Izmanto šo piemēru",
+    "search": "Meklē kategoriju",
+    "home": "Sākums",
+    "sponsors": "Sponsori",
+    "privateContact": "Kontaktinformāciju var redzēt tikai cilvēki, kuriem piešķirtas piekļuves tiesības.",
+    "names": [
+      "Darbarīki",
+      "Pārvākšanās",
+      "Tulkošana",
+      "Mājdzīvnieki",
+      "Vadītājs tavam auto",
+      "Būvtehnika",
+      "Mājokļa remonts",
+      "Auto apkope",
+      "Paaudzes kopā",
+      "Privātstundas",
+      "Mājokļu apmaiņa brīvdienās",
+      "Cits"
+    ],
+    "samples": [
+      [
+        "Vēlos aizņemties urbjmašīnu, lai piestiprinātu divus plauktus.",
+        "Varu uz nedēļas nogali aizdot slīpmašīnu."
+      ],
+      [
+        "Meklēju furgonu, lai pārvestu atzveltnes krēslu.",
+        "Varu palīdzēt nest kastes pārvākšanās dienā."
+      ],
+      [
+        "Meklēju tulku, kas varētu doties man līdzi uz tikšanos.",
+        "Varu palīdzēt saprast saņemtu vēstuli."
+      ],
+      [
+        "Stacijas tuvumā pazudis mans kaķis. Vai kāds viņu ir redzējis?",
+        "Pie parka atradu suni ar kaklasiksnu."
+      ],
+      [
+        "Meklēju vadītāju, kas mani ar manu auto aizvestu mājās.",
+        "Nedēļas nogalē varu vadīt tavu auto."
+      ],
+      [
+        "Dārza darbiem vajadzīgs miniekskavators ar operatoru.",
+        "Strādāju ar miniekskavatoru un varu palīdzēt rakšanas darbos."
+      ],
+      [
+        "Virtuvē pil krāns. Meklēju kādu, kas to salabotu.",
+        "Varu palīdzēt piestiprināt plauktus."
+      ],
+      [
+        "Mans auto neiedarbojas. Meklēju mehāniķi, kas var atbraukt uz vietas.",
+        "Varu palīdzēt nomainīt riteni, ja pārdurta riepa."
+      ],
+      [
+        "Mūsu ģimene labprāt iepazītos ar kādu pensijā esošu kaimiņu, lai kopā ar bērniem lasītu stāstus.",
+        "Esmu pensijā un labprāt lasītu stāstus kopā ar bērniem un viņu ģimeni."
+      ],
+      [
+        "Meklēju kādu, ar ko sarunāties vāciski un vingrināties valodā.",
+        "Varu iemācīt izklājlapu lietošanas pamatus."
+      ],
+      [
+        "Vēlos kādā vasaras nedēļas nogalē samainīties ar kādu dzīvokļiem.",
+        "Man ir brīva istaba. Labprāt vienotos par ciemošanos citam pie cita."
+      ],
+      [
+        "Nodarbībai meklējam dažas tīras kastes.",
+        "Varu atdot auduma atgriezumus rokdarbu pulciņam."
+      ]
+    ],
+    "installCard": "Instalēt lietotni",
+    "installText": "Atver Rotabo tieši no sākuma ekrāna.",
+    "posterText": "Bezmaksas plakāti drukāšanai vai kopīgošanai PDF formātā.",
+    "installed": "Rotabo ir instalēta."
   }
 }

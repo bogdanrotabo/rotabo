@@ -1192,5 +1192,101 @@
     "soul_p1": "Rotabo ist ein Ort, an dem sich zwei Menschen finden: einer, der eine Stunde, eine helfende Hand, eine Fertigkeit oder ein Werkzeug braucht, und einer, der das hat. Nichts Größeres als das — und nichts Kleineres, denn so werden die meisten Dinge tatsächlich erledigt.",
     "soul_p2": "Dies ist der erste Token, der den Namen Rotabo trägt. Er verbindet niemanden; das tun Menschen. Was er trägt, ist der Name, und hinter dem Namen steht ein Marktplatz, den es gibt, in achtunddreißig Sprachen, benutzt von Leuten, die das Wort „Token“ nie in den Mund nehmen werden.",
     "soul_p3": "Das ist alles. Kein Versprechen dabei — nur das eine, was die meisten Coins nicht haben: etwas Wirkliches, auf das man zeigen kann."
+  },
+  "neighbourhood": {
+    "title": [
+      "Frag in der",
+      "Nachbarschaft."
+    ],
+    "intro": "Eine Bohrmaschine für einen Nachmittag. Zwei helfende Hände beim Umzug. Auf Rotabo sagst du, was du suchst oder anbieten kannst, und kommst direkt mit Menschen in deiner Nähe in Kontakt.",
+    "origin": "In der Schweiz entwickelt",
+    "caption": "Eine Bohrmaschine für einen Nachmittag.",
+    "alt": "Vor einer Werkstatt reicht ein Nachbar seiner Nachbarin einen Akkubohrer.",
+    "ask": "Ich brauche Hilfe",
+    "give": "Ich kann helfen",
+    "askText": "Sag, was du brauchst, wo und wann.",
+    "giveText": "Biete deine Zeit, dein Können oder etwas zum Ausleihen an.",
+    "writeNeed": "Gesuch schreiben",
+    "writeOffer": "Angebot schreiben",
+    "explore": "Kategorien entdecken",
+    "categories": "Kategorien",
+    "featured": "Nach Kategorien stöbern",
+    "all": "Alle 12 Kategorien",
+    "examples": "So kann ein Inserat aussehen",
+    "sampleNeed": "Beispiel für ein Gesuch",
+    "sampleOffer": "Beispiel für ein Angebot",
+    "useExample": "Dieses Beispiel verwenden",
+    "search": "Kategorien durchsuchen",
+    "home": "Startseite",
+    "sponsors": "Sponsoren",
+    "privateContact": "Kontaktdaten sind nur für Personen mit Zugriffsberechtigung sichtbar.",
+    "names": [
+      "Werkzeuge",
+      "Umzug",
+      "Übersetzen und Dolmetschen",
+      "Haustiere",
+      "Fahrdienst im eigenen Auto",
+      "Baumaschinen",
+      "Reparaturen zu Hause",
+      "Hilfe rund ums Auto",
+      "Leihgrosseltern",
+      "Nachhilfe und Kurse",
+      "Ferien und Wohnungstausch",
+      "Sonstiges"
+    ],
+    "samples": [
+      [
+        "Ich suche eine Bohrmaschine, um zwei Regale anzubringen.",
+        "Ich kann am Wochenende mein Schleifgerät verleihen."
+      ],
+      [
+        "Ich suche einen Transporter, um einen Sessel abzuholen.",
+        "Ich helfe beim Tragen von Umzugskartons."
+      ],
+      [
+        "Ich brauche jemanden, der bei einem Termin dolmetscht.",
+        "Ich kann dir einen fremdsprachigen Brief erklären."
+      ],
+      [
+        "Meine Katze wird in der Nähe des Bahnhofs vermisst.",
+        "Ich habe einen Hund mit Halsband gefunden."
+      ],
+      [
+        "Ich suche jemanden, der mich in meinem eigenen Auto nach Hause fährt.",
+        "Ich kann dich am Wochenende in deinem Auto fahren."
+      ],
+      [
+        "Ich suche für den Garten einen Minibagger mit Bedienperson.",
+        "Ich kann Arbeiten mit meinem Minibagger übernehmen."
+      ],
+      [
+        "Unser Wasserhahn in der Küche tropft, wer kann helfen?",
+        "Ich kann Regale an der Wand befestigen."
+      ],
+      [
+        "Mein Auto springt nicht an, ich suche einen mobilen Pannendienst.",
+        "Ich kann dir bei einer Reifenpanne helfen."
+      ],
+      [
+        "Wir suchen jemanden im Ruhestand aus der Nachbarschaft, der mit unserer Familie Geschichten liest.",
+        "Ich bin im Ruhestand und lese Kindern gerne zusammen mit ihrer Familie vor."
+      ],
+      [
+        "Ich möchte mit jemandem Deutsch sprechen üben.",
+        "Ich kann dir die Grundlagen der Tabellenkalkulation zeigen."
+      ],
+      [
+        "Ich würde meine Wohnung gerne für ein Sommerwochenende tauschen.",
+        "Ich biete ein freies Zimmer für einen Besuch im Austausch an."
+      ],
+      [
+        "Wir brauchen saubere Kartons für einen Workshop.",
+        "Ich habe Stoffreste für eine Bastelgruppe übrig."
+      ]
+    ],
+    "installCard": "App installieren",
+    "installText": "Öffne Rotabo direkt über deinen Startbildschirm.",
+    "posterText": "Kostenlose Plakate zum Ausdrucken oder Teilen als PDF.",
+    "installed": "Rotabo ist installiert."
   }
 }

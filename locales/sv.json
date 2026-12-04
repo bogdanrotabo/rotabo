@@ -1181,5 +1181,101 @@
     "soul_p1": "Rotabo är en plats där två människor hittar varandra: en som behöver en timme, en hand, en färdighet eller ett verktyg, och en som har det. Inget större än så — och inget mindre heller, för det är så det mesta faktiskt blir gjort.",
     "soul_p2": "Det här är den första token som bär namnet Rotabo. Den kopplar inte ihop någon; det gör människor. Det den bär är namnet, och bakom namnet finns en marknadsplats som finns på riktigt, på trettioåtta språk, använd av folk som aldrig kommer att säga ordet ”token”.",
     "soul_p3": "Det är alltihop. Inget löfte med på köpet — bara det enda de flesta mynt saknar: något verkligt att peka på."
+  },
+  "neighbourhood": {
+    "title": [
+      "Fråga",
+      "en granne."
+    ],
+    "intro": "En borrmaskin för en eftermiddag. Ett par extra händer på flyttdagen. Berätta på Rotabo vad du behöver eller kan erbjuda och få direktkontakt med folk i närheten.",
+    "origin": "Skapat i Schweiz",
+    "caption": "En borrmaskin för en eftermiddag.",
+    "alt": "Utanför en verkstad lånar en granne ut en sladdlös borrmaskin till en annan.",
+    "ask": "Jag behöver hjälp",
+    "give": "Jag kan hjälpa till",
+    "askText": "Berätta vad du behöver, var och när.",
+    "giveText": "Erbjud din tid, något du kan eller en sak att låna ut.",
+    "writeNeed": "Skriv en förfrågan",
+    "writeOffer": "Skriv ett erbjudande",
+    "explore": "Utforska kategorierna",
+    "categories": "Kategorier",
+    "featured": "Bläddra bland kategorier",
+    "all": "Alla 12 kategorier",
+    "examples": "Så kan en annons se ut",
+    "sampleNeed": "Exempel på förfrågan",
+    "sampleOffer": "Exempel på erbjudande",
+    "useExample": "Använd exemplet",
+    "search": "Sök bland kategorier",
+    "home": "Startsidan",
+    "sponsors": "Sponsorer",
+    "privateContact": "Kontaktuppgifterna visas bara för personer med behörighet.",
+    "names": [
+      "Verktyg",
+      "Flytthjälp",
+      "Översättning och tolkning",
+      "Husdjur",
+      "Förare till din egen bil",
+      "Byggmaskiner",
+      "Reparationer hemma",
+      "Bilservice och vägassistans",
+      "Bonusmor- och farföräldrar",
+      "Läxhjälp och kurser",
+      "Semester och bostadsbyte",
+      "Övrigt"
+    ],
+    "samples": [
+      [
+        "Jag behöver låna en borrmaskin för att sätta upp två hyllor.",
+        "Jag kan låna ut min slipmaskin över helgen."
+      ],
+      [
+        "Jag söker en skåpbil för att hämta en fåtölj.",
+        "Jag kan hjälpa till att bära flyttkartonger."
+      ],
+      [
+        "Jag behöver en tolk vid ett möte.",
+        "Jag kan hjälpa dig att förstå ett brev på ett annat språk."
+      ],
+      [
+        "Min katt har försvunnit i närheten av stationen.",
+        "Jag har hittat en hund med halsband."
+      ],
+      [
+        "Jag söker någon som kan köra hem mig i min egen bil.",
+        "Jag kan köra din bil åt dig i helgen."
+      ],
+      [
+        "Jag söker en minigrävare med förare för ett trädgårdsjobb.",
+        "Jag kan hjälpa till med grävjobb med min minigrävare."
+      ],
+      [
+        "Min kökskran droppar, kan någon hjälpa mig?",
+        "Jag kan sätta upp hyllor."
+      ],
+      [
+        "Min bil startar inte och jag behöver en mekaniker som kan komma hit.",
+        "Jag kan hjälpa till om du har fått punktering."
+      ],
+      [
+        "Vår familj vill gärna träffa en pensionerad granne för att läsa sagor tillsammans.",
+        "Jag är pensionär och läser gärna sagor för barn tillsammans med deras familj."
+      ],
+      [
+        "Jag vill gärna öva på att prata tyska.",
+        "Jag kan lära dig grunderna i att arbeta med kalkylblad."
+      ],
+      [
+        "Jag vill gärna byta lägenhet med någon en helg i sommar.",
+        "Jag har ett ledigt rum och vill gärna byta boende."
+      ],
+      [
+        "Vi behöver rena kartonger till en workshop.",
+        "Jag har tygbitar över till en pysselgrupp."
+      ]
+    ],
+    "installCard": "Installera appen",
+    "installText": "Öppna Rotabo direkt från hemskärmen.",
+    "posterText": "Gratis affischer att skriva ut eller dela som PDF.",
+    "installed": "Rotabo är installerat."
   }
 }

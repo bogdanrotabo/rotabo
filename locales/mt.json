@@ -1181,5 +1181,101 @@
     "soul_p1": "Rotabo hu post fejn żewġ nies isibu lil xulxin: wieħed li għandu bżonn siegħa, id li tgħin, ħila jew għodda, u wieħed li għandu dan. Xejn akbar minn hekk — u xejn iżgħar lanqas, għax hekk fil-fatt jitlestew il-biċċa l-kbira tal-affarijiet.",
     "soul_p2": "Dan hu l-ewwel token li jġorr l-isem Rotabo. Ma jgħaqqad lil ħadd; dak jagħmluh in-nies. Dak li jġorr hu l-isem, u wara l-isem hemm suq li verament jeżisti, bi tmienja u tletin lingwa, użat minn nies li qatt mhu se jlissnu l-kelma «token».",
     "soul_p3": "Dak kollox. Bl-ebda wegħda — biss dik il-ħaġa waħda li l-biċċa l-kbira tal-muniti m'għandhomx: xi ħaġa reali x'tindika."
+  },
+  "neighbourhood": {
+    "title": [
+      "Staqsi",
+      "lil xi ġar."
+    ],
+    "intro": "Trapan għal waranofsinhar. Xi ħadd li jagħtik daqqa t’id dakinhar li tbiddel id-dar. Fuq Rotabo tista’ tgħid x’għandek bżonn jew x’tista’ toffri u tagħmel kuntatt dirett ma’ nies qrib tiegħek.",
+    "origin": "Żviluppat fl-Iżvizzera",
+    "caption": "Trapan għal waranofsinhar.",
+    "alt": "Quddiem ħanut tax-xogħol, ġar qed jislef trapan bla fili lil ġar ieħor.",
+    "ask": "Għandi bżonn daqqa t’id",
+    "give": "Nista’ ngħin",
+    "askText": "Għid x’għandek bżonn, fejn u meta.",
+    "giveText": "Offri ftit mill-ħin tiegħek, aqsam ħila jew islef xi ħaġa.",
+    "writeNeed": "Ikteb talba",
+    "writeOffer": "Ikteb offerta",
+    "explore": "Esplora l-kategoriji",
+    "categories": "Kategoriji",
+    "featured": "Fittex skont il-kategorija",
+    "all": "It-12-il kategorija kollha",
+    "examples": "Kif jista’ jkun avviż?",
+    "sampleNeed": "Eżempju ta’ talba",
+    "sampleOffer": "Eżempju ta’ offerta",
+    "useExample": "Uża dan l-eżempju",
+    "search": "Fittex kategorija",
+    "home": "Paġna ewlenija",
+    "sponsors": "Sponsors",
+    "privateContact": "Id-dettalji ta’ kuntatt jistgħu jarawhom biss dawk li għandhom permess ta’ aċċess.",
+    "names": [
+      "Għodda",
+      "Ġarr tal-għamara",
+      "Traduzzjoni",
+      "Annimali domestiċi",
+      "Xufier għall-karozza tiegħek",
+      "Makkinarju tal-bini",
+      "Tiswijiet fid-dar",
+      "Kura tal-karozzi",
+      "Il-ġenerazzjonijiet flimkien",
+      "Lezzjonijiet privati",
+      "Skambju ta’ djar għall-btajjel",
+      "Oħrajn"
+    ],
+    "samples": [
+      [
+        "Għandi bżonn nissellef trapan biex inwaħħal żewġ xkafef.",
+        "Nista’ nsellef magna tax-xkatlar għal tmiem il-ġimgħa."
+      ],
+      [
+        "Qed infittex vann biex inġorr pultruna.",
+        "Nista’ ngħin biex inġorr il-kaxxi meta tbiddel id-dar."
+      ],
+      [
+        "Għandi bżonn interpretu biex jiġi miegħi għal appuntament.",
+        "Nista’ ngħinek tifhem ittra li rċevejt."
+      ],
+      [
+        "Tlift il-qattus tiegħi ħdejn l-istazzjon. Rah xi ħadd?",
+        "Sibt kelb bil-kullar ħdejn il-park."
+      ],
+      [
+        "Qed infittex xufier biex iwassalni d-dar bil-karozza tiegħi stess.",
+        "Nista’ nsuq il-karozza tiegħek fi tmiem il-ġimgħa."
+      ],
+      [
+        "Għandi bżonn gaffa żgħira b’operatur għal xogħol fil-ġnien.",
+        "Nagħmel xogħol ta’ tħaffir bil-gaffa żgħira tiegħi."
+      ],
+      [
+        "Il-vit tal-kċina qed iqattar. Qed infittex lil xi ħadd biex isewwih.",
+        "Nista’ ngħinek twaħħal l-ixkafef."
+      ],
+      [
+        "Il-karozza tiegħi ma tistartjax. Għandi bżonn mekkanik li jista’ jiġi fuq il-post.",
+        "Nista’ ngħinek tibdel rota jekk ikollok tajer imtaqqab."
+      ],
+      [
+        "Il-familja tagħna tixtieq issir taf lil xi ġar irtirat biex naqraw l-istejjer flimkien mat-tfal tagħna.",
+        "Jien irtirat u nieħu gost naqra l-istejjer mat-tfal u l-familji tagħhom."
+      ],
+      [
+        "Qed infittex lil xi ħadd biex nipprattika l-Ġermaniż permezz tal-konverżazzjoni.",
+        "Nista’ ngħallmek kif tibda tuża l-ispreadsheets."
+      ],
+      [
+        "Nixtieq inpartat l-appartament tiegħi ma’ ta’ xi ħadd għal tmiem il-ġimgħa fis-sajf.",
+        "Għandi kamra żejda u nistgħu nilqgħu lil xulxin għandna."
+      ],
+      [
+        "Għandna bżonn xi kaxxi nodfa għal attività prattika.",
+        "Għandi biċċiet tad-drapp żejda x’nagħti lil grupp tal-artiġjanat."
+      ]
+    ],
+    "installCard": "Installa l-app",
+    "installText": "Iftaħ Rotabo direttament mill-iskrin ewlieni tiegħek.",
+    "posterText": "Posters b’xejn biex tipprintjahom jew taqsamhom bħala PDF.",
+    "installed": "Rotabo ġiet installata."
   }
 }

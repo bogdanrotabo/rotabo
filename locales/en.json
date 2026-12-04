@@ -1194,5 +1194,101 @@
     "soul_p1": "Rotabo is a place where two people find each other: one who needs an hour, a hand, a skill or a tool, and one who has it. Nothing grander than that — and nothing smaller either, because that is how most things actually get done.",
     "soul_p2": "This is the first token to carry the Rotabo name. It does not connect anybody; people do that. What it carries is the name, and behind the name there is a marketplace that exists, in thirty-eight languages, used by people who will never say the word \"token\".",
     "soul_p3": "That is the whole of it. No promise attached — only the one thing most coins do not have: somewhere real to point at."
+  },
+  "neighbourhood": {
+    "title": [
+      "Ask a",
+      "neighbour."
+    ],
+    "intro": "A drill for the afternoon. An extra pair of hands on moving day. On Rotabo, say what you need or what you can offer and connect directly with people nearby.",
+    "origin": "Made in Switzerland",
+    "caption": "A drill for the afternoon.",
+    "alt": "Two neighbours lending each other a cordless drill outside a workshop.",
+    "ask": "I need a hand",
+    "give": "I can help",
+    "askText": "Say what you need, where and when.",
+    "giveText": "Offer your time, a skill or something to lend.",
+    "writeNeed": "Write a request",
+    "writeOffer": "Write an offer",
+    "explore": "Explore categories",
+    "categories": "Categories",
+    "featured": "Browse by category",
+    "all": "All 12 categories",
+    "examples": "What a listing can look like",
+    "sampleNeed": "Sample request",
+    "sampleOffer": "Sample offer",
+    "useExample": "Start with this example",
+    "search": "Search categories",
+    "home": "Home",
+    "sponsors": "Sponsors",
+    "privateContact": "Contact details are visible only to people with authorised access.",
+    "names": [
+      "Tools",
+      "Moving",
+      "Translation",
+      "Pets",
+      "Drivers",
+      "Construction",
+      "Home repairs",
+      "Car care",
+      "Borrowed grandparents",
+      "Lessons",
+      "Holiday stays",
+      "Something else"
+    ],
+    "samples": [
+      [
+        "I want to put up two shelves on Saturday afternoon. I need a drill for a few hours and can pick it up nearby.",
+        "I can lend my sander this weekend. I can also show you how to change the sanding sheet."
+      ],
+      [
+        "I found an armchair nearby and need someone with a van to bring it home on Sunday.",
+        "I am free on Saturday morning and can spend two hours carrying light moving boxes."
+      ],
+      [
+        "I have an appointment on Thursday afternoon and need someone who can help me communicate in German and Romanian.",
+        "I can explain an everyday English letter in Romanian over the phone or in person."
+      ],
+      [
+        "My tabby went missing near the station yesterday evening. I would appreciate hearing from anyone who has seen her.",
+        "I saw a dog wearing a collar near the park. If you are looking for yours, please describe its markings."
+      ],
+      [
+        "I need a driver on Friday evening to take me home in my own car. We can agree on the time and route.",
+        "I am available to drive your car on a route agreed in advance. Send me the area, date and time."
+      ],
+      [
+        "I need to prepare part of a garden. I can send details of the ground and access.",
+        "I operate a mini excavator and can discuss local jobs. Let me know the dimensions and dates."
+      ],
+      [
+        "My kitchen tap is dripping. I would like to arrange a visit with a plumber in the area.",
+        "I can help with shelves and flat-pack furniture. Tell me what needs assembling and where."
+      ],
+      [
+        "My car will not start. I am looking for a mobile mechanic and can share where it is parked.",
+        "I offer local wheel and tyre assistance. Tell me where you are and what type of vehicle you have."
+      ],
+      [
+        "Our family would like to meet a retired neighbour to read stories and play games with the children together.",
+        "I am retired and would enjoy meeting a local family for an hour of reading during the week."
+      ],
+      [
+        "I am learning German and would like to practise everyday conversations once a week.",
+        "I can show you how to set up a table and use basic formulas in an hour together."
+      ],
+      [
+        "I would like to swap my flat for a summer weekend. We can compare dates and arrangements.",
+        "I have a spare room and would like to discuss exchanging visits with someone from a different town."
+      ],
+      [
+        "We need a few clean boxes for a community workshop on Saturday. We can collect them locally.",
+        "I have cotton offcuts left from a project and can give them to someone organising a craft workshop."
+      ]
+    ],
+    "installCard": "Install the app",
+    "installText": "Open Rotabo from your home screen.",
+    "posterText": "Free posters to print or share as PDFs.",
+    "installed": "Rotabo is installed."
   }
 }

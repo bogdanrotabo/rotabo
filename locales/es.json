@@ -1192,5 +1192,101 @@
     "soul_p1": "Rotabo es un sitio donde dos personas se encuentran: una que necesita una hora, una mano, una habilidad o una herramienta, y otra que la tiene. Nada más grande que eso — y nada más pequeño tampoco, porque así es como se hacen de verdad la mayoría de las cosas.",
     "soul_p2": "Este es el primer token que lleva el nombre Rotabo. Él no conecta a nadie; eso lo hace la gente. Lo que lleva es el nombre, y detrás del nombre hay un mercado que existe, en treinta y ocho idiomas, usado por personas que nunca dirán la palabra «token».",
     "soul_p3": "Eso es todo. Sin ninguna promesa — solo lo único que la mayoría de las monedas no tiene: algo real a lo que señalar."
+  },
+  "neighbourhood": {
+    "title": [
+      "Pregunta a",
+      "un vecino."
+    ],
+    "intro": "Un taladro para una tarde. Unas manos más el día de la mudanza. En Rotabo puedes contar qué necesitas o qué ofreces y hablar directamente con gente de tu zona.",
+    "origin": "Creado en Suiza",
+    "caption": "Un taladro para una tarde.",
+    "alt": "Delante de un taller, un vecino le presta un taladro inalámbrico a una vecina.",
+    "ask": "Necesito una mano",
+    "give": "Puedo ayudar",
+    "askText": "Cuenta qué necesitas, dónde y cuándo.",
+    "giveText": "Ofrece tu tiempo, algo que sepas hacer o un objeto que puedas prestar.",
+    "writeNeed": "Escribir una petición",
+    "writeOffer": "Escribir una oferta",
+    "explore": "Explorar las categorías",
+    "categories": "Categorías",
+    "featured": "Buscar por categoría",
+    "all": "Las 12 categorías",
+    "examples": "Así puede ser un anuncio",
+    "sampleNeed": "Ejemplo de petición",
+    "sampleOffer": "Ejemplo de oferta",
+    "useExample": "Usar este ejemplo",
+    "search": "Buscar una categoría",
+    "home": "Inicio",
+    "sponsors": "Patrocinadores",
+    "privateContact": "Solo las personas autorizadas pueden ver los datos de contacto.",
+    "names": [
+      "Herramientas",
+      "Mudanzas",
+      "Traducción e interpretación",
+      "Mascotas",
+      "Conductor para tu coche",
+      "Maquinaria de obra",
+      "Reparaciones en casa",
+      "Asistencia para el coche",
+      "Abuelos de corazón",
+      "Clases y apoyo escolar",
+      "Vacaciones e intercambio de casas",
+      "Otros"
+    ],
+    "samples": [
+      [
+        "Busco un taladro para colocar dos estantes.",
+        "Puedo prestar mi lijadora este fin de semana."
+      ],
+      [
+        "Busco una furgoneta para recoger un sillón.",
+        "Puedo ayudar a cargar cajas en una mudanza."
+      ],
+      [
+        "Necesito un intérprete para una cita.",
+        "Puedo ayudarte a entender una carta en otro idioma."
+      ],
+      [
+        "Mi gato se ha perdido cerca de la estación.",
+        "He encontrado un perro con collar."
+      ],
+      [
+        "Busco a alguien que me lleve a casa en mi propio coche.",
+        "Puedo conducir tu coche este fin de semana."
+      ],
+      [
+        "Busco una miniexcavadora con operario para trabajar en el jardín.",
+        "Puedo hacer trabajos con mi miniexcavadora."
+      ],
+      [
+        "El grifo de la cocina gotea, ¿alguien puede echarme una mano?",
+        "Puedo instalar estantes."
+      ],
+      [
+        "Mi coche no arranca y busco un mecánico que se desplace.",
+        "Puedo ayudarte si se te pincha una rueda."
+      ],
+      [
+        "A nuestra familia le gustaría conocer a una persona jubilada del barrio para leer cuentos juntos.",
+        "Me he jubilado y puedo leer cuentos a los niños en compañía de su familia."
+      ],
+      [
+        "Me gustaría practicar conversación en alemán.",
+        "Puedo enseñarte lo básico sobre hojas de cálculo."
+      ],
+      [
+        "Me gustaría intercambiar mi piso un fin de semana de verano.",
+        "Ofrezco una habitación libre para un intercambio de estancias."
+      ],
+      [
+        "Necesitamos cajas de cartón limpias para un taller.",
+        "Tengo retales de tela para un grupo de manualidades."
+      ]
+    ],
+    "installCard": "Instalar la aplicación",
+    "installText": "Abre Rotabo desde tu pantalla de inicio.",
+    "posterText": "Carteles gratuitos para imprimir o compartir en PDF.",
+    "installed": "Rotabo está instalada."
   }
 }

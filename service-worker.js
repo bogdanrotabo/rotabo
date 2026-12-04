@@ -1,7 +1,7 @@
 /* Written by scripts/build-sw.mjs from a hash of everything precached below.
    Do not edit by hand: it was a number someone had to remember to raise, and
    for many deploys nobody did. */
-const CACHE_VERSION = "vb9efb61d59";
+const CACHE_VERSION = "v869234fc20";
 const CACHE_NAME = "rotabo-cache-" + CACHE_VERSION;
 
 // Where Google tag gateway serves gtag.js and receives its measurement
@@ -23,6 +23,27 @@ const PRECACHE_URLS = [
   "/browse.html",
   "/business.html",
   "/afise.html",
+  "/market.css",
+  "/market.js",
+  "/language-menu.css",
+  "/language-menu.js",
+  "/site-footer.css",
+  "/site-footer.js",
+  "/media/neighbourhood/hero.webp",
+  "/media/neighbourhood/tools.webp",
+  "/media/neighbourhood/move.webp",
+  "/media/neighbourhood/translator.webp",
+  "/media/neighbourhood/pets.webp",
+  "/media/neighbourhood/drive.webp",
+  "/media/neighbourhood/build.webp",
+  "/media/neighbourhood/home.webp",
+  "/media/neighbourhood/auto.webp",
+  "/media/neighbourhood/care.webp",
+  "/media/neighbourhood/learn.webp",
+  "/media/neighbourhood/stay.webp",
+  "/media/neighbourhood/other.webp",
+  "/media/neighbourhood/body.ttf",
+  "/media/neighbourhood/display.ttf",
   "/lang.js",
   "/bands.css",
   "/bands.js",

@@ -47,6 +47,61 @@
     "lt","hu","mt","nl","pl","sk","sl","sv"
   ];
 
+  // The flag images are the ones used by the existing Rotabo language menu.
+  // Use the PNG for display so every operating system shows the same flag.
+  var LABELS = {
+    en: ["English", "gb"],
+    it: ["Italiano", "it"],
+    ro: ["Română", "ro"],
+    es: ["Español", "es"],
+    fr: ["Français", "fr"],
+    de: ["Deutsch", "de"],
+    pt: ["Português", "pt"],
+    zh: ["中文", "cn"],
+    ar: ["العربية", "sa"],
+    ja: ["日本語", "jp"],
+    ko: ["한국어", "kr"],
+    ru: ["Русский", "ru"],
+    ms: ["Bahasa Melayu", "my"],
+    hi: ["हिन्दी", "in"],
+    sw: ["Kiswahili", "ke"],
+    vi: ["Tiếng Việt", "vn"],
+    th: ["ไทย", "th"],
+    id: ["Bahasa Indonesia", "id"],
+    tr: ["Türkçe", "tr"],
+    bn: ["বাংলা", "bd"],
+    ur: ["اردو", "pk"],
+    bg: ["Български", "bg"],
+    cs: ["Čeština", "cz"],
+    hr: ["Hrvatski", "hr"],
+    da: ["Dansk", "dk"],
+    et: ["Eesti", "ee"],
+    fi: ["Suomi", "fi"],
+    el: ["Ελληνικά", "gr"],
+    ga: ["Gaeilge", "ie"],
+    lv: ["Latviešu", "lv"],
+    lt: ["Lietuvių", "lt"],
+    hu: ["Magyar", "hu"],
+    mt: ["Malti", "mt"],
+    nl: ["Nederlands", "nl"],
+    pl: ["Polski", "pl"],
+    sk: ["Slovenčina", "sk"],
+    sl: ["Slovenščina", "si"],
+    sv: ["Svenska", "se"]
+  };
+  var catalog = CODES.map(function (code) {
+    var info = LABELS[code];
+    var iso = info[1].toUpperCase();
+    return {
+      code: code,
+      name: info[0],
+      flag: String.fromCodePoint(127397 + iso.charCodeAt(0), 127397 + iso.charCodeAt(1)),
+      flagPath: "/flags/" + info[1] + ".png",
+      dir: code === "ar" || code === "ur" ? "rtl" : "ltr"
+    };
+  });
+
+
   // Country -> its languages, the default first. Only languages the site
   // has. A country is absent when none of its own is here (Ukraine, Serbia,
   // Norway): its browser answers better than a neighbour's language would.
@@ -97,22 +152,29 @@
     BW: ["en"], NA: ["en"], LS: ["en"], SZ: ["en"], SS: ["en"]
   };
 
-  // The key fx.js and the visit counter already share. "" means asked and
-  // unknown; absent means nobody has asked in this tab yet.
+  // Only the two-letter country is read and kept. The key is shared with
+  // fx.js and the visit counter; an empty previous result can be retried.
   var GEO_KEY = "rotabo_geo";
   var WAIT = 1500;
   var country = null;
+  var explicitChoice = null;
 
   function knownCountry() {
     if (country !== null) return country;
-    try { country = sessionStorage.getItem(GEO_KEY); } catch (e) {}
+    try {
+      var cached = global.sessionStorage.getItem(GEO_KEY);
+      if (/^[A-Z]{2}$/.test(cached)) country = cached;
+    } catch (e) {}
     return country;
   }
 
   var waiting = [];
   var asking = false;
+  var released = false;
+  var observers = [];
 
   function settle() {
+    released = true;
     var run = waiting;
     waiting = [];
     for (var i = 0; i < run.length; i++) {
@@ -123,18 +185,25 @@
   function ask() {
     if (asking) return;
     asking = true;
-    // A page is never kept in the wrong language by a slow answer: after
-    // WAIT it opens with the browser's, and the country is there next page.
-    setTimeout(settle, WAIT);
-    global.fetch("/cdn-cgi/trace", { cache: "no-store" })
+    var timer = setTimeout(settle, WAIT);
+    Promise.resolve()
+      .then(function () {
+        return global.fetch("/cdn-cgi/trace", { cache: "no-store", credentials: "omit" });
+      })
       .then(function (res) { return res.ok ? res.text() : ""; })
       .then(function (txt) {
         var m = /(?:^|\n)loc=([A-Z]{2})(?:\r?\n|$)/.exec(txt || "");
-        country = m ? m[1] : "";
-        try { sessionStorage.setItem(GEO_KEY, country); } catch (e) {}
+        if (m) {
+          country = m[1];
+          try { global.sessionStorage.setItem(GEO_KEY, country); } catch (e) {}
+        }
       })
       .catch(function () { /* the browser answers instead */ })
-      .then(settle);
+      .then(function () {
+        clearTimeout(timer);
+        settle();
+        notify();
+      });
   }
 
   function fromCountry(supported) {
@@ -145,7 +214,11 @@
   }
 
   function saved() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+    if (explicitChoice) return explicitChoice;
+    try {
+      var code = global.localStorage.getItem(STORAGE_KEY);
+      return CODES.indexOf(code) === -1 ? null : code;
+    } catch (e) { return null; }
   }
 
   // Region subtags are dropped before matching: the site carries one Chinese
@@ -154,8 +227,8 @@
   function fromBrowser(supported) {
     var tags = [];
     try {
-      if (global.navigator && navigator.languages) tags = tags.concat(navigator.languages);
-      if (global.navigator && navigator.language) tags.push(navigator.language);
+      if (global.navigator && global.navigator.languages) tags = tags.concat(global.navigator.languages);
+      if (global.navigator && global.navigator.language) tags.push(global.navigator.language);
     } catch (e) { /* no navigator: fall through to English */ }
     for (var i = 0; i < tags.length; i++) {
       var base = String(tags[i] || "").toLowerCase().split("-")[0];
@@ -164,24 +237,71 @@
     return null;
   }
 
+  function preferred(supported) {
+    var list = (supported && supported.length) ? supported : CODES;
+    var pick = saved();
+    if (pick && list.indexOf(pick) !== -1) return pick;
+    return fromCountry(list) || fromBrowser(list) || "en";
+  }
+
+  // Old callers get exactly one callback, even if the lookup arrives late.
+  function ready(fn) {
+    if (released || saved() || knownCountry() !== null || !global.fetch) { fn(); return; }
+    waiting.push(fn);
+    ask();
+  }
+
+  function deliver(observer) {
+    var code = preferred(observer.supported);
+    if (observer.active && observer.last !== code) {
+      observer.last = code;
+      observer.callback(code);
+    }
+  }
+
+  function notify() {
+    observers.slice().forEach(function (observer) {
+      try { deliver(observer); } catch (e) { if (global.console) global.console.error(e); }
+    });
+  }
+
+  // Live pages receive an initial decision, a manual selection, or a late
+  // country result if it actually changes the language being displayed.
+  function observe(callback, supported) {
+    var observer = { callback: callback, supported: supported, active: true, last: null };
+    observers.push(observer);
+    ready(function () { deliver(observer); });
+    return function () {
+      observer.active = false;
+      observers = observers.filter(function (item) { return item !== observer; });
+    };
+  }
+
+  function select(code) {
+    if (CODES.indexOf(code) === -1) return false;
+    explicitChoice = code;
+    try { global.localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
+    notify();
+    return true;
+  }
+
+  if (global.addEventListener) {
+    global.addEventListener("storage", function (event) {
+      if (event.key === STORAGE_KEY || event.key === null) {
+        explicitChoice = null;
+        ready(notify);
+      }
+    });
+  }
+
   global.RotaboLang = {
     CODES: CODES,
     STORAGE_KEY: STORAGE_KEY,
-    // supported: optional list of codes the calling page actually offers.
-    // index.html passes its own, so the page that owns the menu stays the
-    // authority on what is in it.
-    preferred: function (supported) {
-      var list = (supported && supported.length) ? supported : CODES;
-      var pick = saved();
-      if (pick && list.indexOf(pick) !== -1) return pick;
-      return fromCountry(list) || fromBrowser(list) || "en";
-    },
-    // Runs fn once preferred() can give its final answer. Straight away when
-    // there is a saved choice or the country is known.
-    ready: function (fn) {
-      if (saved() || knownCountry() !== null || !global.fetch) { fn(); return; }
-      waiting.push(fn);
-      ask();
-    }
+    catalog: catalog,
+    preferred: preferred,
+    ready: ready,
+    observe: observe,
+    select: select
   };
 })(window);
+

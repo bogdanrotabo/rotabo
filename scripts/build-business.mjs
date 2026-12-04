@@ -16,6 +16,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { renderFirstPaint } from "./build-market.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -84,6 +85,7 @@ for (const [from, to] of SWAPS) {
   out = out.replace(from, to);
 }
 
+out = renderFirstPaint(out, true);
 const target = join(root, "business.html");
 
 if (process.argv.includes("--check")) {

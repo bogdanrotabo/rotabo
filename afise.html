@@ -96,6 +96,8 @@ if (window.top !== window.self) {
   footer a{color:var(--violet-2);text-decoration:none;}
   footer a:hover{text-decoration:underline;}
 </style>
+<link rel="stylesheet" href="/language-menu.css?v=1dfd76e7">
+<link rel="stylesheet" href="/site-footer.css?v=47011806">
 </head>
 <body>
 <div class="wrap">
@@ -1051,7 +1053,9 @@ if (window.top !== window.self) {
       <!--email_off--><a href="mailto:support@rotabo.app">support@rotabo.app</a><!--email_on-->.</p>
   </div>
 
-  <script src="/lang.js?v=480faff1"></script>
+  <script src="/lang.js?v=dbead700"></script>
+  <script src="/language-menu.js?v=2deb9c4a"></script>
+  <script src="/site-footer.js?v=c3e3a0f5"></script>
   <script>
   /* This page is reached from a site the visitor is already reading in one of
      38 languages. Served, it is English: that is what a crawler indexes and
@@ -1140,6 +1144,7 @@ if (window.top !== window.self) {
     }
 
     function traduce(dict){
+      if (window.RotaboSiteFooter) window.RotaboSiteFooter.setLanguage(document.documentElement.lang, dict.footer);
       document.querySelectorAll("[data-i18n]").forEach(function(el){
         var val = getPath(dict, el.getAttribute("data-i18n"));
         if (val !== undefined) el.textContent = val;
@@ -1162,6 +1167,7 @@ if (window.top !== window.self) {
       previzualizare(code);
       if (code === "en") {
         if (engleza) traduce(engleza);        // came back to it after another
+        else if (window.RotaboSiteFooter) window.RotaboSiteFooter.setLanguage("en");
         return;
       }
       fetch("locales/" + code + ".json")
@@ -1188,6 +1194,7 @@ if (window.top !== window.self) {
       .then(function(d){ engleza = d; }).catch(function(){});
 
     /* The first pass waits for the visitor's country -- see lang.js. */
+    window.rotaboRefreshPageLanguage = reia;
     if (window.RotaboLang && window.RotaboLang.ready) window.RotaboLang.ready(reia); else reia();
 
     /* Coming back to this page after changing the language on the site: the
@@ -1207,14 +1214,22 @@ if (window.top !== window.self) {
   })();
   </script>
 
-  <footer>
-    <a href="/">rotabo.app</a>
-    <a href="/terms.html" data-i18n="footer.terms">Terms</a>
-    <a href="/privacy.html" data-i18n="footer.privacy">Privacy</a>
-    <!--email_off--><a href="mailto:support@rotabo.app" data-i18n="footer.contact">Contact</a><!--email_on-->
-    <span data-i18n="footer.copyright">© 2026 Rotabo</span>
-  </footer>
-
 </div>
+
+<footer class="rotabo-site-footer" lang="en" dir="ltr">
+  <div>
+    <p data-footer-key="legal">Rotabo is a technology platform. Drivers are independent providers, not employees of Rotabo.</p>
+    <div class="rotabo-footer-links">
+      <a href="https://rotabo.app/terms.html" data-footer-key="terms">Terms</a>
+      <a href="https://rotabo.app/privacy.html" data-footer-key="privacy">Privacy</a>
+      <a href="https://rotabo.app/#sponsor" data-footer-key="supporters">Supporters</a>
+      <a href="https://rotabo.app/afise.html" data-footer-key="posters">Posters</a>
+      <!--email_off--><a href="mailto:support@rotabo.app"><span data-footer-key="contact">Contact</span> <bdi dir="ltr">support@rotabo.app</bdi></a><!--email_on-->
+    </div>
+    <a class="rotabo-peerpush" href="https://peerpush.com/p/rotabo" target="_blank" rel="noopener"><img src="https://peerpush.com/p/rotabo/badge.png" alt="Rotabo on PeerPush" width="230" height="65" loading="lazy" decoding="async"></a>
+    <p class="rotabo-swiss-origin" lang="en" dir="ltr"><svg viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#D52B1E"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Swiss made · Available worldwide</p>
+    <p dir="ltr">© 2026 Rotabo</p>
+  </div>
+</footer>
 </body>
 </html>

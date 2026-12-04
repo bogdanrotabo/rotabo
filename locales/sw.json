@@ -1181,5 +1181,101 @@
     "soul_p1": "Rotabo ni mahali ambapo watu wawili wanapatana: mmoja anayehitaji saa moja, mkono wa msaada, ujuzi au kifaa, na mwingine aliye nacho. Hakuna kikubwa zaidi ya hicho — wala kidogo zaidi, kwa sababu ndivyo mambo mengi yanavyokamilika kwa kweli.",
     "soul_p2": "Hii ndiyo tokeni ya kwanza inayobeba jina la Rotabo. Haiunganishi mtu yeyote; watu ndio wanaofanya hivyo. Kinachobebwa ni jina, na nyuma ya jina kuna soko lililopo kweli, kwa lugha thelathini na nane, likitumiwa na watu ambao hawatalitamka neno «tokeni» kamwe.",
     "soul_p3": "Ndiyo hiyo yote. Bila ahadi yoyote — ni kile kitu kimoja tu ambacho sarafu nyingi hazina: kitu halisi cha kukielekeza."
+  },
+  "neighbourhood": {
+    "title": [
+      "Muulize",
+      "jirani."
+    ],
+    "intro": "Labda unahitaji drili kwa alasiri moja, au mtu wa kukusaidia siku ya kuhama. Kwenye Rotabo, sema unachohitaji au unachoweza kutoa, kisha wasiliana moja kwa moja na watu walio karibu nawe.",
+    "origin": "Imetengenezwa nchini Uswisi",
+    "caption": "Drili kwa alasiri moja.",
+    "alt": "Nje ya karakana, jirani mmoja anamwazima mwenzake drili inayotumia betri.",
+    "ask": "Nahitaji msaada",
+    "give": "Naweza kusaidia",
+    "askText": "Sema unachohitaji, wapi na lini.",
+    "giveText": "Toa muda wako, tumia ujuzi wako au mwazime mtu kitu.",
+    "writeNeed": "Andika unachohitaji",
+    "writeOffer": "Andika unachoweza kutoa",
+    "explore": "Gundua makundi",
+    "categories": "Makundi",
+    "featured": "Vinjari kwa kundi",
+    "all": "Makundi yote 12",
+    "examples": "Tangazo lako linaweza kuwa hivi",
+    "sampleNeed": "Mfano wa ombi",
+    "sampleOffer": "Mfano wa unachoweza kutoa",
+    "useExample": "Tumia mfano huu",
+    "search": "Tafuta kundi",
+    "home": "Mwanzo",
+    "sponsors": "Wadhamini",
+    "privateContact": "Ni watu waliopewa ruhusa pekee wanaoweza kuona maelezo ya mawasiliano.",
+    "names": [
+      "Zana",
+      "Kuhama nyumba",
+      "Tafsiri",
+      "Wanyama vipenzi",
+      "Dereva wa gari lako",
+      "Mitambo ya ujenzi",
+      "Matengenezo ya nyumbani",
+      "Matengenezo ya gari",
+      "Watoto na wazee pamoja",
+      "Masomo ya ziada",
+      "Kubadilishana nyumba za likizo",
+      "Mengineyo"
+    ],
+    "samples": [
+      [
+        "Nahitaji kuazima drili ili nifunge rafu mbili.",
+        "Naweza kukuazima mashine ya kusugua mbao mwishoni mwa juma."
+      ],
+      [
+        "Natafuta gari la mizigo la kubebea kiti cha mikono.",
+        "Naweza kusaidia kubeba masanduku unapohama."
+      ],
+      [
+        "Nahitaji mkalimani twende pamoja kwenye miadi yangu.",
+        "Naweza kukusaidia kuelewa barua uliyopokea."
+      ],
+      [
+        "Paka wangu amepotea karibu na kituo cha treni. Kuna aliyemwona?",
+        "Nimempata mbwa aliyevaa mkanda shingoni karibu na bustani."
+      ],
+      [
+        "Natafuta dereva wa kunirudisha nyumbani kwa gari langu.",
+        "Naweza kuendesha gari lako mwishoni mwa juma."
+      ],
+      [
+        "Nahitaji mashine ndogo ya kuchimba na mwendeshaji wake kwa kazi bustanini.",
+        "Ninaendesha mashine ndogo ya kuchimba na ninaweza kufanya kazi hapa karibu."
+      ],
+      [
+        "Bomba la maji la jikoni linavuja. Nahitaji msaada wa kulirekebisha.",
+        "Naweza kukusaidia kufunga rafu."
+      ],
+      [
+        "Gari langu haliwaki. Natafuta fundi anayeweza kuja lilipo.",
+        "Naweza kusaidia kubadilisha tairi lililopata pancha."
+      ],
+      [
+        "Familia yetu ingependa kukutana na jirani aliyestaafu ili tusome hadithi pamoja na watoto wetu.",
+        "Nimestaafu na ningefurahia kusoma hadithi pamoja na watoto na familia zao."
+      ],
+      [
+        "Natafuta mtu wa kufanya naye mazoezi ya kuzungumza Kijerumani.",
+        "Naweza kukufundisha jinsi ya kutumia lahajedwali."
+      ],
+      [
+        "Ningependa kubadilishana nyumba kwa wikendi moja wakati wa kiangazi.",
+        "Nina chumba cha ziada na ningependa tutembeleane kwa zamu."
+      ],
+      [
+        "Tunahitaji masanduku safi kwa ajili ya warsha.",
+        "Nina mabaki ya vitambaa kwa ajili ya kikundi cha kazi za mikono."
+      ]
+    ],
+    "installCard": "Sakinisha programu",
+    "installText": "Fungua Rotabo moja kwa moja kutoka kwenye skrini yako ya mwanzo.",
+    "posterText": "Mabango ya bure ya kuchapisha au kushiriki katika muundo wa PDF.",
+    "installed": "Rotabo imesakinishwa."
   }
 }

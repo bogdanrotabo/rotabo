@@ -1194,5 +1194,101 @@
     "soul_p1": "Rotabo e un loc unde doi oameni se găsesc: unul care are nevoie de o oră, de o mână de ajutor, de o pricepere sau de o unealtă, și unul care le are. Nimic mai măreț de atât — și nici mai mic, fiindcă așa se fac de fapt cele mai multe lucruri.",
     "soul_p2": "Ăsta e primul token care poartă numele Rotabo. Nu conectează el pe nimeni; oamenii fac asta. El poartă numele, iar în spatele numelui e o piață care există, în treizeci și opt de limbi, folosită de oameni care n-o să spună niciodată cuvântul „token”.",
     "soul_p3": "Asta e tot. Fără nicio promisiune — doar singurul lucru pe care majoritatea monedelor nu-l au: ceva real spre care să arate."
+  },
+  "neighbourhood": {
+    "title": [
+      "Întreabă",
+      "un vecin."
+    ],
+    "intro": "O bormașină pentru o după-amiază. O mână de ajutor la mutat. Pe Rotabo spui ce cauți sau ce poți oferi și intri în legătură direct cu oamenii din apropiere.",
+    "origin": "Creat în Elveția",
+    "caption": "O bormașină pentru o după-amiază.",
+    "alt": "Doi vecini își împrumută o bormașină în fața unui atelier.",
+    "ask": "Caut ajutor",
+    "give": "Pot ajuta",
+    "askText": "Spune de ce ai nevoie, unde și când.",
+    "giveText": "Oferă timp, pricepere sau ceva de împrumutat.",
+    "writeNeed": "Scrie o cerere",
+    "writeOffer": "Scrie o ofertă",
+    "explore": "Explorează categoriile",
+    "categories": "Categorii",
+    "featured": "Descoperă pe categorii",
+    "all": "Toate cele 12 categorii",
+    "examples": "Cum poate arăta un anunț",
+    "sampleNeed": "Exemplu de cerere",
+    "sampleOffer": "Exemplu de ofertă",
+    "useExample": "Pornește de la exemplu",
+    "search": "Caută o categorie",
+    "home": "Acasă",
+    "sponsors": "Sponsori",
+    "privateContact": "Datele de contact sunt vizibile doar persoanelor care au acces autorizat.",
+    "names": [
+      "Unelte",
+      "Mutări",
+      "Traduceri",
+      "Animale",
+      "Șoferi",
+      "Utilaje",
+      "Casă",
+      "Auto",
+      "Bunici de împrumut",
+      "Lecții",
+      "Cazări de vacanță",
+      "Altceva"
+    ],
+    "samples": [
+      [
+        "Sâmbătă după-amiază vreau să montez două rafturi. Caut o bormașină pentru câteva ore și o pot ridica din apropiere.",
+        "Am un șlefuitor pe care îl pot împrumuta în weekend. Pot arăta și cum se schimbă hârtia abrazivă."
+      ],
+      [
+        "Am găsit un fotoliu în apropiere și caut pe cineva cu o dubă pentru a-l aduce acasă duminică.",
+        "Sunt liber sâmbătă dimineață și pot ajuta două ore la cărat cutii ușoare."
+      ],
+      [
+        "Am o întâlnire joi după-amiază și caut pe cineva care mă poate ajuta să comunic în germană și română.",
+        "Pot explica în română sensul unei scrisori obișnuite în engleză, la telefon sau față în față."
+      ],
+      [
+        "Pisica mea tigrată a dispărut ieri seară din zona gării. Aș aprecia un mesaj de la cineva care a văzut-o.",
+        "Am văzut un câine cu zgardă lângă parc. Dacă îl cauți, îmi poți descrie semnele lui."
+      ],
+      [
+        "Vineri seară caut un șofer care să mă ducă acasă cu mașina mea. Stabilim împreună ora și traseul.",
+        "Pot conduce mașina ta pe un traseu stabilit din timp. Scrie-mi zona, data și ora."
+      ],
+      [
+        "Am de pregătit o porțiune de grădină. Pot trimite detaliile despre teren și acces.",
+        "Am un miniexcavator și pot discuta lucrări locale. Trimite-mi dimensiunile terenului și perioada."
+      ],
+      [
+        "Robinetul din bucătărie picură. Caut un instalator din zonă cu care să stabilesc o vizită.",
+        "Pot să ajut la montarea de rafturi și mobilier. Spune-mi ce ai de montat și în ce zonă."
+      ],
+      [
+        "Mașina nu pornește. Caut un mecanic mobil și pot spune unde este parcată.",
+        "Ofer asistență locală pentru roți și anvelope. Spune-mi unde ești și despre ce vehicul este vorba."
+      ],
+      [
+        "Familia noastră ar vrea să cunoască o persoană pensionară din cartier pentru lectură și jocuri împreună cu copiii.",
+        "Sunt la pensie și mi-ar plăcea să cunosc o familie din apropiere pentru o oră de lectură în timpul săptămânii."
+      ],
+      [
+        "Învăț germana și aș vrea să exersez conversații de zi cu zi o dată pe săptămână.",
+        "Pot arăta cum se face un tabel și cum se folosesc formulele de bază, într-o oră de lucru împreună."
+      ],
+      [
+        "Mi-ar plăcea să schimb apartamentul pentru un weekend de vară. Putem compara datele și condițiile.",
+        "Am o cameră disponibilă și aș vrea să discut un schimb de vizite cu cineva din alt oraș."
+      ],
+      [
+        "Căutăm câteva cutii curate pentru un atelier comunitar de sâmbătă. Le putem ridica din apropiere.",
+        "Am bucăți de bumbac rămase de la un proiect. Le pot oferi cuiva care pregătește un atelier creativ."
+      ]
+    ],
+    "installCard": "Instalează aplicația",
+    "installText": "Deschide Rotabo direct de pe ecranul principal.",
+    "posterText": "Afișe gratuite de tipărit sau de distribuit în PDF.",
+    "installed": "Rotabo este instalată."
   }
 }

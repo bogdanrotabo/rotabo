@@ -1193,5 +1193,101 @@
     "soul_p1": "Rotabo je místo, kde se najdou dva lidé: ten, kdo potřebuje hodinu, pomocnou ruku, dovednost nebo nářadí, a ten, kdo je má. Nic většího než to — a nic menšího také ne, protože takhle se většina věcí opravdu udělá.",
     "soul_p2": "Tohle je první token, který nese jméno Rotabo. Sám nikoho nespojuje; to dělají lidé. Nese jméno, a za tím jménem stojí tržiště, které existuje, v osmatřiceti jazycích, používané lidmi, kteří slovo „token“ nikdy nevysloví.",
     "soul_p3": "A to je celé. Bez jakéhokoli slibu — jen ta jedna věc, kterou většina mincí nemá: něco skutečného, na co lze ukázat."
+  },
+  "neighbourhood": {
+    "title": [
+      "Zeptejte se",
+      "souseda."
+    ],
+    "intro": "Vrtačka na odpoledne. Pár rukou navíc při stěhování. Na Rotabo napište, co potřebujete nebo co můžete nabídnout, a spojte se přímo s lidmi z okolí.",
+    "origin": "Vytvořeno ve Švýcarsku",
+    "caption": "Vrtačka na odpoledne.",
+    "alt": "Před dílnou podává jeden soused druhému akumulátorovou vrtačku.",
+    "ask": "Hledám pomoc",
+    "give": "Mohu pomoci",
+    "askText": "Napište, co potřebujete, kde a kdy.",
+    "giveText": "Nabídněte svůj čas či dovednosti nebo něco půjčte.",
+    "writeNeed": "Napsat žádost",
+    "writeOffer": "Napsat nabídku",
+    "explore": "Prozkoumat kategorie",
+    "categories": "Kategorie",
+    "featured": "Procházet podle kategorie",
+    "all": "Všech 12 kategorií",
+    "examples": "Jak může vypadat inzerát",
+    "sampleNeed": "Příklad žádosti",
+    "sampleOffer": "Příklad nabídky",
+    "useExample": "Použít tento příklad",
+    "search": "Hledat kategorii",
+    "home": "Úvod",
+    "sponsors": "Sponzoři",
+    "privateContact": "Kontaktní údaje vidí pouze osoby s příslušným oprávněním.",
+    "names": [
+      "Nářadí",
+      "Stěhování",
+      "Překlady a tlumočení",
+      "Zvířata",
+      "Řidiči",
+      "Stavební stroje",
+      "Opravy v domácnosti",
+      "Pomoc s autem",
+      "Náhradní prarodiče",
+      "Výuka a doučování",
+      "Výměna ubytování",
+      "Ostatní"
+    ],
+    "samples": [
+      [
+        "Potřebuji půjčit vrtačku, abych mohl připevnit dvě police.",
+        "Mohu na víkend půjčit brusku."
+      ],
+      [
+        "Hledám někoho s dodávkou na převoz křesla.",
+        "Mohu pomoci s nošením krabic."
+      ],
+      [
+        "Na domluvenou schůzku potřebuji tlumočníka.",
+        "Mohu vysvětlit, co se píše v dopise v angličtině."
+      ],
+      [
+        "U nádraží se mi ztratila kočka. Neviděl ji někdo?",
+        "U parku jsem našel psa s obojkem a hledám jeho majitele."
+      ],
+      [
+        "Hledám řidiče, který mě odveze domů mým autem.",
+        "O víkendu mohu řídit vaše auto."
+      ],
+      [
+        "Na práci na zahradě hledám minibagr s obsluhou.",
+        "Pracuji s minibagrem a mohu pomoci s výkopem."
+      ],
+      [
+        "V kuchyni kape kohoutek. Může se na něj někdo podívat?",
+        "Mohu pomoci s montáží polic."
+      ],
+      [
+        "Auto nestartuje. Hledám mechanika, který za mnou přijede.",
+        "Mohu pomoci s výměnou píchlé pneumatiky."
+      ],
+      [
+        "Rádi bychom poznali někoho v důchodu z okolí a společně četli dětem pohádky.",
+        "Jsem v důchodu a rád si s místní rodinou a jejími dětmi přečtu pohádku."
+      ],
+      [
+        "Hledám někoho na procvičování německé konverzace.",
+        "Mohu naučit základy práce v tabulkovém procesoru."
+      ],
+      [
+        "Rád bych si na jeden letní víkend vyměnil s někým byt.",
+        "Mám volný pokoj a nabízím vzájemné návštěvy."
+      ],
+      [
+        "Na dílnu pro sousedy potřebujeme čisté krabice.",
+        "Mám zbytky látek, které mohu věnovat tvořivému kroužku."
+      ]
+    ],
+    "installCard": "Nainstalovat aplikaci",
+    "installText": "Otevřete Rotabo přímo z plochy.",
+    "posterText": "Plakáty zdarma k vytištění nebo sdílení ve formátu PDF.",
+    "installed": "Aplikace Rotabo je nainstalovaná."
   }
 }
