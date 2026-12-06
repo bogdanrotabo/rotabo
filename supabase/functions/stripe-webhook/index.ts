@@ -91,6 +91,9 @@ const MANUAL_PRODUCTS: Record<string, string> = {
 // silently swallowed.
 const ALTE_SITURI: Record<string, string> = {
   "plink_1U8F7c2eIfG2oegb4npVFInN": "topten.one",
+  // selfish.now "promote": pays to lift a photo in its ranking. The link
+  // redirects to selfish.now/promote/return, and its own webhook credits it.
+  "plink_1Ugsx02eIfG2oegbezQYiKKZ": "selfish.now",
 };
 
 // The same four links, as the tier slug sponsors_tier_check accepts.
@@ -501,6 +504,10 @@ Deno.serve(async (req: Request) => {
   // Somebody else's sale, arriving here only because Stripe fans every
   // event on the account out to every endpoint on it. Dropped before the
   // claim, the row, and the two emails -- see ALTE_SITURI above.
+  if (paymentLink && SPONSOR_TIERS[paymentLink] && /^kma-sponsor-[a-f0-9]{32}$/.test(refId ?? "")) {
+    return new Response(JSON.stringify({ received: true, ignored: "kissmyass.online" }), { status: 200 });
+  }
+
   if (paymentLink && ALTE_SITURI[paymentLink]) {
     console.log("not ours, belongs to " + ALTE_SITURI[paymentLink], sessionId);
     return new Response(JSON.stringify({ received: true, ignored: ALTE_SITURI[paymentLink] }), { status: 200 });
