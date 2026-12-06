@@ -165,6 +165,28 @@ if (window.top !== window.self) {
     .filter-row select, .filter-row input[type=search]{flex:1 1 100%;max-width:none;}
     .stats{grid-template-columns:repeat(2,1fr);}
     td.clip{max-width:180px;}
+
+    /* Every table becomes a column of small cards on a phone. As tables they
+       showed two or three of their five to seven columns and hid the rest
+       sideways -- the contact on a listing, the Approve and Remove buttons on
+       a company. Each cell carries its column's name (set by the script
+       below), shown on the left of its own line. */
+    .table-wrap{overflow:visible;background:transparent;border:0;border-radius:0;}
+    .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td{display:block;width:100%;}
+    .table-wrap thead{display:none;}
+    .table-wrap tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;}
+    .table-wrap tbody tr:hover td{background:transparent;}
+    .table-wrap td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:4px 0;border:0;white-space:normal;text-align:right;overflow-wrap:anywhere;}
+    .table-wrap td::before{content:attr(data-label);flex:none;color:var(--text-eyebrow);font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding-top:2px;}
+    .table-wrap td[data-label=""]::before{display:none;}
+    .table-wrap td.clip{max-width:none;overflow:visible;text-overflow:clip;}
+    .table-wrap td.num{text-align:right;}
+    /* A cell with a main line and a quieter one under it keeps them stacked:
+       as a flex row the two sat side by side and squeezed each other. */
+    .table-wrap td.two{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;text-align:right;}
+    .table-wrap td.two::before{grid-row:1 / span 2;}
+    .table-wrap td.two .s{grid-column:2;}
+    .tabs{scrollbar-width:none;}
   }
 </style>
 </head>
@@ -1413,6 +1435,23 @@ if (window.top !== window.self) {
     // to be pressed again.
     loginError.textContent = "Couldn't reach the server. Check your connection and try again.";
     loginError.classList.add("show");
+  });
+
+  // Each cell gets its column's name, which the phone layout shows as the
+  // label of its line. Watched rather than called from every renderer, so a
+  // table added later is labelled without anyone remembering to.
+  function labelRows(tbody){
+    var heads = tbody.closest("table").querySelectorAll("thead th");
+    [].forEach.call(tbody.rows, function(tr){
+      [].forEach.call(tr.cells, function(td, i){
+        if (td.colSpan > 1) { td.setAttribute("data-label", ""); return; }
+        if (!td.hasAttribute("data-label")) td.setAttribute("data-label", heads[i] ? heads[i].textContent.trim() : "");
+      });
+    });
+  }
+  [].forEach.call(document.querySelectorAll(".table-wrap tbody"), function(tbody){
+    labelRows(tbody);
+    new MutationObserver(function(){ labelRows(tbody); }).observe(tbody, { childList: true });
   });
 })();
 </script>
