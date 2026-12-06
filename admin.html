@@ -28,123 +28,143 @@ if (window.top !== window.self) {
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <style>
+  /* A working page, not a showcase: one neutral surface, one accent, and
+     tables that stay one line per row. The old layout gave every field its
+     own column, so twelve columns shared the page width and each cell broke
+     word by word -- a single listing stood a screen tall. Related fields now
+     share a cell, long text is cut to one line with the whole of it on
+     hover, and dates are short. */
   :root{
-    --bg-top:#f6ecf9;
-    --bg-mid:#f3e6f8;
-    --bg-card:#f7edfa;
-    --border:#e2c3ee;
-    --violet-1:#7c2d9c;
-    --violet-2:#9b3fc0;
-    --text-dark:#3a1650;
-    --text-body:#6b5878;
-    --text-eyebrow:#8a7a94;
-    --green:#3ecb7e;
-    --red:#c0392b;
+    --bg:#f6f5f8;
+    --surface:#fff;
+    --line:#e7e3ec;
+    --line-soft:#f1eef4;
+    --violet-1:#6d28a8;
+    --violet-2:#8b3fc4;
+    --text-dark:#1f1a24;
+    --text-body:#4b4553;
+    --text-eyebrow:#8a8392;
+    --red:#b42318;
+    --green:#11713c;
   }
   *{box-sizing:border-box;}
   body{
-    margin:0;min-height:100vh;
-    font-family:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-    background:linear-gradient(180deg,var(--bg-top) 0%, var(--bg-mid) 40%, var(--bg-mid) 100%);
-    color:var(--text-body);
+    margin:0;min-height:100vh;background:var(--bg);color:var(--text-body);
+    font-family:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;font-size:14px;
   }
-  header{border-bottom:1px solid var(--border);background:linear-gradient(180deg,#f8eefb,#f4e8f8);}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;max-width:1200px;margin:0 auto;}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.6rem;color:var(--violet-1);text-decoration:none;}
-  .brand svg{width:24px;height:31px;filter:drop-shadow(0 4px 10px rgba(124,37,150,.25));}
+  header{background:var(--surface);border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;max-width:1280px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--violet-1);text-decoration:none;}
+  .brand svg{width:16px;height:21px;}
   /* The pair is one mark, so the two sit closer to each other than the mark
-     does to the word: a full 12px of flex gap between a logo and its own
-     second half reads as two logos standing side by side. */
+     does to the word. */
   .brand svg + svg{margin-inline-start:-6px;}
-  .brand svg.mark-gold{filter:drop-shadow(0 4px 10px rgba(196,140,0,.28));}
+  .brand .admin-word{color:var(--text-eyebrow);font-weight:600;font-size:.95rem;padding-left:10px;border-left:1px solid var(--line);}
 
-  .wrap{max-width:1200px;margin:0 auto;padding:48px 24px 80px;}
-  h1{color:var(--text-dark);font-size:1.6rem;margin:0 0 8px;}
-  .sub{color:var(--text-body);font-size:.98rem;margin:0 0 32px;}
+  .wrap{max-width:1280px;margin:0 auto;padding:20px 24px 60px;}
+  h1{color:var(--text-dark);font-size:1.15rem;font-weight:700;margin:0 0 2px;}
+  .sub{color:var(--text-eyebrow);font-size:.85rem;margin:0 0 16px;max-width:780px;line-height:1.45;}
 
   .login-card{
-    max-width:360px;margin:60px auto;background:var(--bg-card);
-    border:1px solid var(--border);border-radius:20px;padding:32px;text-align:center;
+    max-width:340px;margin:80px auto;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;padding:28px;text-align:center;
+    box-shadow:0 1px 2px rgba(20,10,30,.04);
   }
   .login-card button{
-    width:100%;padding:13px 20px;border-radius:12px;border:none;
-    background:linear-gradient(135deg,#9b2fbf,#7c2596);color:#fff;
-    font-weight:800;font-size:1rem;font-family:inherit;cursor:pointer;
+    width:100%;padding:11px 16px;border-radius:8px;border:none;
+    background:var(--violet-1);color:#fff;
+    font-weight:700;font-size:.95rem;font-family:inherit;cursor:pointer;
   }
   .login-card button:disabled{opacity:.5;cursor:default;}
-  .login-note{
-    color:var(--text-eyebrow);font-size:.85rem;margin:14px 0 0;line-height:1.5;
-  }
+  .login-note{color:var(--text-eyebrow);font-size:.82rem;margin:14px 0 0;line-height:1.5;}
   .login-note a{color:var(--violet-1);}
-  .login-error{color:var(--red);font-size:.9rem;margin-top:12px;display:none;}
+  .login-error{color:var(--red);font-size:.88rem;margin-top:12px;display:none;}
   .login-error.show{display:block;}
 
-  .stats{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px;}
-  .stat-tile{
-    background:var(--bg-card);border:1px solid var(--border);border-radius:14px;
-    padding:16px 20px;min-width:120px;
-  }
-  .stat-tile .n{font-size:1.5rem;font-weight:800;color:var(--text-dark);}
-  .stat-tile .l{font-size:.82rem;color:var(--text-eyebrow);letter-spacing:.04em;}
+  .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px;}
+  .stat-tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .stat-tile .n{font-size:1.25rem;font-weight:700;color:var(--text-dark);font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere;}
+  .stat-tile .l{font-size:.7rem;color:var(--text-eyebrow);letter-spacing:.05em;margin-top:2px;}
 
-  .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
-  .filter-row select, .filter-row input{
-    padding:10px 12px;border-radius:10px;border:1px solid var(--border);
-    background:#fff;color:var(--text-dark);font-size:.92rem;font-family:inherit;
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+  .filter-row select, .filter-row input[type=search]{
+    height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);
+    background:var(--surface);color:var(--text-dark);font-size:.86rem;font-family:inherit;
     /* type=search, so Safari doesn't hand it its own rounded chrome */
     -webkit-appearance:none;appearance:none;
   }
+  .filter-row select{padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,#8a8392 50%),linear-gradient(135deg,#8a8392 50%,transparent 50%);background-position:calc(100% - 14px) 15px,calc(100% - 10px) 15px;background-size:4px 4px;background-repeat:no-repeat;}
+  .filter-row input[type=search]{flex:1 1 220px;max-width:320px;}
+  .filter-row select:focus, .filter-row input:focus{outline:2px solid #d9c6ec;outline-offset:0;border-color:var(--violet-2);}
 
-  table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.88rem;}
+  .table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;}
+  table{width:100%;border-collapse:collapse;font-size:.84rem;}
   thead th{
-    text-align:left;background:var(--bg-card);color:var(--text-eyebrow);
-    font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;
-    padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;
+    position:sticky;top:0;text-align:left;background:#faf9fb;color:var(--text-eyebrow);
+    font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+    padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
   }
-  tbody td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+  tbody td{padding:9px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap;color:var(--text-dark);}
   tbody tr:last-child td{border-bottom:none;}
-  .badge{
-    display:inline-block;padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:700;
-  }
-  .badge.paid{background:#e3f9ec;color:#1d8348;}
-  .badge.unpaid{background:#fdecea;color:var(--red);}
-  .dim{color:var(--text-eyebrow);font-size:.82rem;}
-  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;}
-  .empty-note{color:var(--text-eyebrow);text-align:center;padding:40px 0;}
+  tbody tr:hover td{background:#fbfaff;}
+  /* Free text: one line, cut, the whole of it in the title. */
+  td.clip{max-width:260px;overflow:hidden;text-overflow:ellipsis;}
+  td.clip.narrow{max-width:180px;}
+  td.clip .s{overflow:hidden;text-overflow:ellipsis;}
+  /* Two facts in one cell: the main one, and a quieter one under it. */
+  .two{line-height:1.3;}
+  .two .s{display:block;color:var(--text-eyebrow);font-size:.78rem;}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600;}
+  .badge.paid{background:#e7f6ec;color:var(--green);}
+  .badge.unpaid{background:#fdeceb;color:var(--red);}
+  .badge.off{background:#f1eef4;color:var(--text-eyebrow);}
+  .dim{color:var(--text-eyebrow);font-size:.8rem;}
+  .empty-note{color:var(--text-eyebrow);text-align:center;padding:36px 0;}
 
   /* The decision buttons. Small, because a table row is not a form, and
      two colours because approving and deleting should not look alike at
      a glance -- one of them cannot be undone. */
   .mini{
-    font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
-    padding:6px 11px;border-radius:8px;border:1px solid var(--border);
-    background:#fff;color:var(--text-dark);
+    font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;
+    padding:5px 10px;border-radius:6px;border:1px solid var(--line);
+    background:var(--surface);color:var(--text-dark);
   }
-  .mini.ok{background:#116a3a;border-color:#116a3a;color:#fff;}
-  .mini.no{background:#fff;border-color:#c0392b;color:#c0392b;}
+  .mini.ok{background:var(--green);border-color:var(--green);color:#fff;}
+  .mini.no{background:var(--surface);border-color:#e4a59f;color:var(--red);}
   .mini:disabled{opacity:.5;cursor:default;}
-  .muted{color:var(--text-eyebrow);font-size:.85rem;}
-  .chk{display:inline-flex;align-items:center;gap:7px;font-size:.9rem;color:var(--text-eyebrow);}
+  .muted{color:var(--text-eyebrow);font-size:.82rem;}
+  .chk{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;color:var(--text-body);}
 
-  .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px;border-bottom:1px solid var(--border);}
+  .tabs{display:flex;align-items:center;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
   .tab-btn{
-    padding:10px 18px;border:none;background:none;cursor:pointer;
-    font-family:inherit;font-size:.94rem;font-weight:700;color:var(--text-eyebrow);
+    padding:10px 14px;border:none;background:none;cursor:pointer;white-space:nowrap;
+    font-family:inherit;font-size:.88rem;font-weight:600;color:var(--text-eyebrow);
     border-bottom:2px solid transparent;margin-bottom:-1px;
   }
-  .tab-btn.active{color:var(--violet-1);border-bottom-color:var(--violet-2);}
+  .tab-btn:hover{color:var(--text-dark);}
+  .tab-btn.active{color:var(--violet-1);border-bottom-color:var(--violet-1);}
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
-  .tabs-actions{margin-left:auto;display:flex;gap:8px;align-items:center;padding-bottom:8px;}
+  .nav-actions{display:flex;gap:8px;align-items:center;}
   .ghost-btn{
-    padding:7px 14px;border-radius:999px;border:1px solid var(--border);
-    background:#fff;color:var(--violet-1);cursor:pointer;
-    font-family:inherit;font-size:.86rem;font-weight:700;
+    height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);
+    background:var(--surface);color:var(--text-dark);cursor:pointer;
+    font-family:inherit;font-size:.84rem;font-weight:600;
   }
+  .ghost-btn:hover{border-color:#cfc6d8;}
   .ghost-btn:disabled{opacity:.55;cursor:default;}
-  .tag-off{
-    display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;
-    background:#f1e7f6;color:var(--text-eyebrow);font-size:.72rem;font-weight:700;
+  .tag-off{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#f1eef4;color:var(--text-eyebrow);font-size:.7rem;font-weight:600;}
+  .logo-img{width:36px;height:36px;object-fit:contain;background:#fff;border:1px solid var(--line-soft);border-radius:6px;display:block;}
+
+  @media (max-width:640px){
+    .nav-inner{padding:10px 14px;}
+    .wrap{padding:14px 14px 48px;}
+    .brand .admin-word{display:none;}
+    .filter-row select, .filter-row input[type=search]{flex:1 1 100%;max-width:none;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    td.clip{max-width:180px;}
   }
 </style>
 </head>
@@ -181,13 +201,21 @@ if (window.top !== window.self) {
       <svg viewBox="0 0 200 260"><use xlink:href="#diamondShape" href="#diamondShape" fill="url(#diamondGrad)"/></svg>
       <svg class="mark-gold" viewBox="0 0 200 260"><use xlink:href="#diamondShape" href="#diamondShape" fill="url(#diamondGold)"/></svg>
       Rotabo
+      <span class="admin-word">Admin</span>
     </a>
+    <!-- Kept up here rather than at the end of the tab row: on a phone the
+         tab row scrolls sideways, and the way out should never scroll out of
+         reach with it. Hidden until the dashboard opens. -->
+    <div class="nav-actions" id="navActions" style="display:none;">
+      <button type="button" class="ghost-btn" id="refreshBtn">Refresh</button>
+      <button type="button" class="ghost-btn" id="logoutBtn">Log out</button>
+    </div>
   </div>
 </header>
 
 <div class="wrap">
   <div id="loginView" class="login-card">
-    <h1 style="margin-bottom:18px;">Admin</h1>
+    <h1 style="margin-bottom:18px;">Sign in</h1>
     <!-- One way in, and it cannot be typed.
 
          This card held an email and a password, and before that a single
@@ -216,10 +244,6 @@ if (window.top !== window.self) {
       <button type="button" class="tab-btn" id="tabBtnAccess">Paid access</button>
       <button type="button" class="tab-btn" id="tabBtnPayments">Payments</button>
       <button type="button" class="tab-btn" id="tabBtnCompanies">Companies</button>
-      <div class="tabs-actions">
-        <button type="button" class="ghost-btn" id="refreshBtn">Refresh</button>
-        <button type="button" class="ghost-btn" id="logoutBtn">Log out</button>
-      </div>
     </div>
 
     <div class="tab-panel active" id="panelListings">
@@ -266,15 +290,10 @@ if (window.top !== window.self) {
           <thead>
             <tr>
               <th>Created</th>
-              <th>Category</th>
-              <th>Role</th>
+              <th>Listing</th>
               <th>Status</th>
-              <th>Name</th>
-              <th>Phone</th>
-              <th>Email</th>
-              <th>City</th>
-              <th>Country</th>
-              <th>Address</th>
+              <th>Contact</th>
+              <th>Place</th>
               <th>Note</th>
               <th>Visible until</th>
             </tr>
@@ -334,8 +353,8 @@ if (window.top !== window.self) {
             <tr>
               <th>Campaign</th>
               <th>Country</th>
-              <th>Clicks</th>
-              <th>Visitors</th>
+              <th style="text-align:right">Clicks</th>
+              <th style="text-align:right">Visitors</th>
               <th>Left after one page</th>
               <th>First</th>
               <th>Last</th>
@@ -419,15 +438,11 @@ if (window.top !== window.self) {
           <thead>
             <tr>
               <th>When</th>
-              <th>Amount</th>
+              <th style="text-align:right">Amount</th>
               <th>For</th>
               <th>Paid by</th>
-              <th>Name</th>
-              <th>Phone</th>
-              <th>Email on listing</th>
-              <th>City</th>
-              <th>Country</th>
-              <th>Address</th>
+              <th>On the listing</th>
+              <th>Place</th>
               <th>Note</th>
             </tr>
           </thead>
@@ -624,6 +639,7 @@ if (window.top !== window.self) {
     TABS[0].loaded = true;
     loginView.style.display = "none";
     dashboardView.style.display = "block";
+    document.getElementById("navActions").style.display = "flex";
     selectTab(TABS[0]);
     render();
   }
@@ -634,6 +650,37 @@ if (window.top !== window.self) {
   function esc(s){
     if (s == null) return "";
     return String(s).replace(/[&<>"']/g, function(c){ return ESCAPES[c]; });
+  }
+
+  // Short, same shape everywhere: "6 Dec, 13:15", the year only when it is
+  // not this one. The full timestamp stays on the cell title.
+  function fmtDate(v, withTime){
+    if (!v) return "";
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return String(v);
+    var o = { day: "numeric", month: "short" };
+    if (d.getFullYear() !== new Date().getFullYear()) o.year = "numeric";
+    if (withTime !== false) { o.hour = "2-digit"; o.minute = "2-digit"; }
+    try { return d.toLocaleString(undefined, o); } catch (e) { return d.toLocaleString(); }
+  }
+  function dateCell(v, withTime){
+    if (!v) return "<td>&mdash;</td>";
+    return '<td title="' + esc(new Date(v).toLocaleString()) + '">' + esc(fmtDate(v, withTime)) + "</td>";
+  }
+  // A main line and a quieter line under it, both already plain text.
+  function twoCell(main, sub, cls){
+    if (!main && !sub) return "<td>&mdash;</td>";
+    return '<td class="two' + (cls ? " " + cls : "") + '" title="' + esc([main, sub].filter(Boolean).join(" \u00b7 ")) + '">'
+      + esc(main || sub) + (main && sub ? '<span class="s">' + esc(sub) + "</span>" : "") + "</td>";
+  }
+  // Free text cut to one line, the whole of it on hover.
+  function clipCell(v, extraTitle){
+    if (!v) return "<td>&mdash;</td>";
+    var full = [v, extraTitle].filter(Boolean).join("\n");
+    return '<td class="clip" title="' + esc(full) + '">' + esc(v) + "</td>";
+  }
+  function place(city, country){
+    return [city, country].filter(Boolean).join(", ");
   }
 
   // A paid click lands as "/?gad_source=5&gad_campaignid=...&gclid=" plus
@@ -746,30 +793,17 @@ if (window.top !== window.self) {
       var statusBadge = isLive(r)
         ? '<span class="badge paid">Live</span>'
         : (neverPublished(r)
-          ? '<span class="badge unpaid">Never published</span>'
+          ? '<span class="badge off">Never published</span>'
           : '<span class="badge unpaid">Expired</span>');
-      var created = r.created_at ? new Date(r.created_at).toLocaleString() : "";
-      // Already HTML -- the expired marker is appended after escaping, so
-      // this one must not be escaped again in the row below.
-      var visibleUntil = "&mdash;";
-      if (r.visible_until) {
-        var until = new Date(r.visible_until);
-        visibleUntil = esc(until.toLocaleString())
-          + (until.getTime() <= now ? ' <span class="tag-off">expired</span>' : "");
-      }
+      // The address rides on the place cell's second line: it is where, too.
       return "<tr>"
-        + "<td>" + esc(created) + "</td>"
-        + "<td>" + esc(r.category) + "</td>"
-        + "<td>" + esc(r.role) + "</td>"
+        + dateCell(r.created_at)
+        + twoCell(r.category, r.role)
         + "<td>" + statusBadge + "</td>"
-        + "<td>" + esc(r.name) + "</td>"
-        + "<td>" + esc(r.phone) + "</td>"
-        + "<td>" + esc(r.email) + "</td>"
-        + "<td>" + esc(r.city) + "</td>"
-        + "<td>" + esc(r.country) + "</td>"
-        + "<td>" + esc(r.address) + "</td>"
-        + "<td>" + esc(r.note) + "</td>"
-        + "<td>" + visibleUntil + "</td>"
+        + twoCell(r.name, [r.phone, r.email].filter(Boolean).join(" \u00b7 "), "clip")
+        + twoCell(place(r.city, r.country), r.address, "clip narrow")
+        + clipCell(r.note)
+        + (r.visible_until ? dateCell(r.visible_until, false) : "<td>&mdash;</td>")
         + "</tr>";
     }).join("");
   }
@@ -858,19 +892,18 @@ if (window.top !== window.self) {
     emptyNote.style.display = "none";
 
     tbody.innerHTML = rows.map(function(r){
-      var created = r.created_at ? new Date(r.created_at).toLocaleString() : "";
       var cc = (r.country || "").toUpperCase();
       var flag = flagFromCode(cc);
       var session = (r.session_id || "").slice(0, 8);
       // A missing value reads as a dash here like everywhere else, instead
       // of a blank cell that looks like a rendering bug.
       return "<tr>"
-        + "<td>" + (created ? esc(created) : "&mdash;") + "</td>"
+        + dateCell(r.created_at)
         + "<td title=\"" + esc(r.path) + "\">" + (r.path ? esc(shortPath(r.path)) : "&mdash;") + "</td>"
         + "<td>" + (cc ? (flag ? flag + " " : "") + esc(cc) : "&mdash;") + "</td>"
         + "<td title=\"" + esc(r.referrer) + "\">" + (r.referrer ? esc(shortRef(r.referrer)) : "&mdash;") + "</td>"
         + "<td>" + (r.language ? esc(r.language) : "&mdash;") + "</td>"
-        + "<td>" + (session ? esc(session) : "&mdash;") + "</td>"
+        + "<td class=\"dim\">" + (session ? esc(session) : "&mdash;") + "</td>"
         + "</tr>";
     }).join("");
   }
@@ -944,11 +977,11 @@ if (window.top !== window.self) {
       return "<tr>"
         + "<td>" + esc(r.campaign) + "</td>"
         + "<td>" + esc(r.country) + "</td>"
-        + "<td>" + esc(String(r.clicks)) + "</td>"
-        + "<td>" + esc(String(visitors)) + "</td>"
+        + "<td class=\"num\">" + esc(String(r.clicks)) + "</td>"
+        + "<td class=\"num\">" + esc(String(visitors)) + "</td>"
         + "<td><span" + cls + ">" + pct + "%</span> <span class=\"dim\">(" + bounced + ")</span></td>"
-        + "<td>" + (r.first_seen ? esc(new Date(r.first_seen).toLocaleDateString()) : "&mdash;") + "</td>"
-        + "<td>" + (r.last_seen ? esc(new Date(r.last_seen).toLocaleDateString()) : "&mdash;") + "</td>"
+        + dateCell(r.first_seen, false)
+        + dateCell(r.last_seen, false)
         + "</tr>";
     }).join("");
   }
@@ -990,8 +1023,8 @@ if (window.top !== window.self) {
         + "<td>" + esc(r.email) + "</td>"
         + "<td>" + cat + "</td>"
         + "<td>" + badge + "</td>"
-        + "<td>" + (until ? esc(until.toLocaleString()) : "&mdash;") + "</td>"
-        + "<td>" + (r.updated_at ? esc(new Date(r.updated_at).toLocaleString()) : "&mdash;") + "</td>"
+        + dateCell(r.access_until)
+        + dateCell(r.updated_at)
         + "</tr>";
     }).join("");
   }
@@ -1067,25 +1100,19 @@ if (window.top !== window.self) {
 
     tbody.innerHTML = rows.map(function(r){
       var l = r.listings || {};
-      var when = r.created_at ? new Date(r.created_at).toLocaleString() : "";
       // A row with no Stripe event id was reconstructed from an older
       // listing, not observed at payment time. Say so on the amount
       // itself, which is the only field that is an estimate.
       var amount = esc(money(r.amount_total, r.currency))
         + (r.stripe_event_id ? "" : ' <span class="badge unpaid">reconstructed</span>');
-      function cell(v){ return "<td>" + (v ? esc(String(v)) : "&mdash;") + "</td>"; }
       return "<tr>"
-        + cell(when)
-        + "<td>" + amount + "</td>"
-        + cell(paymentFor(r))
-        + cell(r.email)
-        + cell(l.name)
-        + cell(l.phone)
-        + cell(l.email)
-        + cell(l.city)
-        + cell(l.country)
-        + cell(l.address)
-        + cell(l.note)
+        + dateCell(r.created_at)
+        + "<td class=\"num\">" + amount + "</td>"
+        + clipCell(paymentFor(r))
+        + "<td>" + (r.email ? esc(r.email) : "&mdash;") + "</td>"
+        + twoCell(l.name, [l.phone, l.email].filter(Boolean).join(" \u00b7 "), "clip")
+        + twoCell(place(l.city, l.country), l.address, "clip narrow")
+        + clipCell(l.note)
         + "</tr>";
     }).join("");
   }
@@ -1198,7 +1225,7 @@ if (window.top !== window.self) {
       var waiting = !!(c.logo_path && !c.logo_approved);
       var pic = c.logo_path
         ? '<img src="' + esc(LOGO_BASE + String(c.logo_path).split("/").map(encodeURIComponent).join("/")) +
-          '" alt="" style="width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;">'
+          '" alt="" class="logo-img">'
         : '<span class="muted">&mdash;</span>';
 
       var decision = !c.logo_path
@@ -1211,11 +1238,11 @@ if (window.top !== window.self) {
 
       tr.innerHTML =
         "<td>" + pic + "</td>" +
-        "<td>" + esc(c.name || "") + (waiting ? ' <span class="muted">waiting</span>' : "") + "</td>" +
+        "<td>" + esc(c.name || "") + (waiting ? ' <span class="badge off">waiting</span>' : "") + "</td>" +
         "<td>" + esc(c.domain || "") + "</td>" +
-        "<td>" + esc([c.city, c.country].filter(Boolean).join(", ")) + "</td>" +
-        "<td>" + esc(c.email || "") + "<br>" + esc(c.phone || "") + "</td>" +
-        "<td>" + esc(String(c.created_at || "").slice(0, 10)) + "</td>" +
+        "<td>" + esc(place(c.city, c.country)) + "</td>" +
+        twoCell(c.email, c.phone) +
+        dateCell(c.created_at, false) +
         "<td>" + decision + "</td>";
 
       body.appendChild(tr);
@@ -1353,6 +1380,7 @@ if (window.top !== window.self) {
     clearSearchBoxes();
     selectTab(TABS[0]);
     dashboardView.style.display = "none";
+    document.getElementById("navActions").style.display = "none";
     loginView.style.display = "block";
     loginError.classList.remove("show");
   });
