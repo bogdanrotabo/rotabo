@@ -397,6 +397,78 @@ Deno.serve(async (req: Request) => {
     });
   }
 
+  /* Accounts: everyone who signed in, whether or not they went on to publish
+     anything. A Google sign-in creates an account and sends the owner an
+     email, but leaves no row in listings or companies -- so before this tab
+     such a person existed only in that email (owner's report, 2026-12-06).
+     Each account says what it has: listings (by user_id, or by the same
+     email for listings made before the account) and a company. */
+  if (resource === "accounts") {
+    const users: any[] = [];
+    for (let page = 1; ; page++) {
+      const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+      if (error) return fail(error.message);
+      const batch = data?.users ?? [];
+      users.push(...batch);
+      if (batch.length < 1000) break;
+    }
+
+    // Who owns what, read in pages for the same db.max_rows reason as below.
+    async function owners(table: string): Promise<{ ids: Map<string, number>; emails: Map<string, number> } | string> {
+      const ids = new Map<string, number>();
+      const emails = new Map<string, number>();
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await supabase
+          .from(table)
+          .select("id, user_id, email")
+          .order("id", { ascending: true })
+          .range(from, from + 999);
+        if (error) return error.message;
+        for (const r of (data ?? []) as any[]) {
+          if (r.user_id) ids.set(r.user_id, (ids.get(r.user_id) ?? 0) + 1);
+          if (r.email) {
+            const e = String(r.email).trim().toLowerCase();
+            emails.set(e, (emails.get(e) ?? 0) + 1);
+          }
+        }
+        if (!data || data.length < 1000) break;
+      }
+      return { ids, emails };
+    }
+
+    const listingOwners = await owners("listings");
+    if (typeof listingOwners === "string") return fail(listingOwners);
+    const companyOwners = await owners("companies");
+    if (typeof companyOwners === "string") return fail(companyOwners);
+
+    const rows = users.map((u) => {
+      const email = String(u.email ?? "").trim().toLowerCase();
+      const meta = u.user_metadata ?? {};
+      const providers = (u.app_metadata?.providers ?? [u.app_metadata?.provider].filter(Boolean)) as string[];
+      return {
+        id: u.id,
+        email: u.email ?? null,
+        name: meta.full_name ?? meta.name ?? null,
+        providers,
+        created_at: u.created_at ?? null,
+        last_sign_in_at: u.last_sign_in_at ?? null,
+        listings: Math.max(listingOwners.ids.get(u.id) ?? 0, email ? listingOwners.emails.get(email) ?? 0 : 0),
+        companies: Math.max(companyOwners.ids.get(u.id) ?? 0, email ? companyOwners.emails.get(email) ?? 0 : 0),
+      };
+    }).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+
+    const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
+    return ok({
+      data: rows,
+      stats: {
+        total: rows.length,
+        nothing_yet: rows.filter((r) => !r.listings && !r.companies).length,
+        with_listing: rows.filter((r) => r.listings > 0).length,
+        last_7_days: rows.filter((r) => r.created_at && new Date(r.created_at).getTime() > weekAgo).length,
+      },
+    });
+  }
+
   // Unlike visits, the listings table IS the whole record and its counters
   // (TOTAL SUBMISSIONS / LIVE NOW / EXPIRED / NEVER PUBLISHED) are derived
   // from these rows, so it cannot live with the same db.max_rows clamp that

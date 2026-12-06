@@ -286,6 +286,7 @@ if (window.top !== window.self) {
       <button type="button" class="tab-btn" id="tabBtnAccess">Paid access</button>
       <button type="button" class="tab-btn" id="tabBtnPayments">Payments</button>
       <button type="button" class="tab-btn" id="tabBtnCompanies">Companies</button>
+      <button type="button" class="tab-btn" id="tabBtnAccounts">Accounts</button>
     </div>
 
     <div class="tab-panel active" id="panelListings">
@@ -465,6 +466,35 @@ if (window.top !== window.self) {
       <p class="empty-note" id="companiesEmptyNote" style="display:none;">No companies match this filter.</p>
     </div>
 
+    <div class="tab-panel" id="panelAccounts">
+      <h1>Accounts</h1>
+      <p class="sub">Everyone who signed in, with or without a listing. Signing in with Google creates an account and sends you an email, but nothing shows under Listings until the person publishes one &mdash; those are here.</p>
+
+      <div class="stats" id="accountsStats"></div>
+
+      <div class="filter-row">
+        <input type="search" id="accountsSearchInput" autocomplete="off" placeholder="Search name, email…">
+        <label class="chk"><input type="checkbox" id="accountsNothingOnly"> No listing or company yet</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Signed up</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Sign-in</th>
+              <th>Last seen</th>
+              <th>Has</th>
+            </tr>
+          </thead>
+          <tbody id="accountsTableBody"></tbody>
+        </table>
+      </div>
+      <p class="empty-note" id="accountsEmptyNote" style="display:none;">No accounts match this filter.</p>
+    </div>
+
     <div class="tab-panel" id="panelPayments">
       <h1>Payments</h1>
       <p class="sub">Every completed checkout: who paid, what for, when and how much &mdash; with everything the payer wrote on the listing it bought. Rows marked <em>reconstructed</em> predate this ledger: their tier is certain, but the amount is the list price rather than what Stripe actually captured.</p>
@@ -561,7 +591,7 @@ if (window.top !== window.self) {
   // had no listener, no autofill sweep and no clearing on logout -- an
   // admin typing a name saw the text appear over a table that had not
   // been filtered at all, and read the whole ledger as the result.
-  var SEARCH_BOXES = ["searchInput", "visitSearchInput", "adsSearchInput", "accessSearchInput", "paymentSearchInput"];
+  var SEARCH_BOXES = ["searchInput", "visitSearchInput", "adsSearchInput", "accessSearchInput", "paymentSearchInput", "accountsSearchInput"];
 
   // The tables filter on these, never on the boxes themselves. A value the
   // person did not type -- a password manager refilling a saved login, the
@@ -619,6 +649,7 @@ if (window.top !== window.self) {
     else if (resource === "access") qs = "?resource=access";
     else if (resource === "payments") qs = "?resource=payments";
     else if (resource === "companies") qs = "?resource=companies";
+    else if (resource === "accounts") qs = "?resource=accounts";
     return fetch(FUNCTION_URL + qs, {
       headers: { "Authorization": "Bearer " + token },
       cache: "no-store"
@@ -1190,7 +1221,62 @@ if (window.top !== window.self) {
       note: "companiesEmptyNote", empty: "No companies match this filter.", draw: renderCompanies,
       apply: function(res){ allCompanies = res.data; companyStats = res.stats; renderCompanies(); }
     }
+    ,{
+      btn: "tabBtnAccounts", panel: "panelAccounts", resource: "accounts",
+      note: "accountsEmptyNote", empty: "No accounts match this filter.", draw: renderAccounts,
+      apply: function(res){ allAccounts = res.data; accountStats = res.stats; renderAccounts(); }
+    }
   ];
+
+  /* Accounts: who signed in, and whether they went on to publish. Read only. */
+  var allAccounts = [];
+  var accountStats = null;
+
+  function renderAccounts(){
+    var body = document.getElementById("accountsTableBody");
+    var note = document.getElementById("accountsEmptyNote");
+    var q = (document.getElementById("accountsSearchInput").value || "").trim().toLowerCase();
+    var nothingOnly = document.getElementById("accountsNothingOnly").checked;
+
+    var rows = allAccounts.filter(function(a){
+      if (nothingOnly && (a.listings || a.companies)) return false;
+      if (!q) return true;
+      return [a.name, a.email].filter(Boolean).join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (accountStats) {
+      document.getElementById("accountsStats").innerHTML =
+        tile(accountStats.nothing_yet, "NO LISTING YET") +
+        tile(accountStats.last_7_days, "LAST 7 DAYS") +
+        tile(accountStats.with_listing, "WITH A LISTING") +
+        tile(accountStats.total, "ACCOUNTS");
+    }
+
+    body.innerHTML = rows.map(function(a){
+      var how = (a.providers || []).map(function(p){
+        return p === "google" ? "Google" : (p === "email" ? "Email" : p);
+      }).join(", ");
+      var has = [];
+      if (a.listings) has.push(a.listings === 1 ? "1 listing" : a.listings + " listings");
+      if (a.companies) has.push(a.companies === 1 ? "company" : a.companies + " companies");
+      var hasCell = has.length
+        ? "<td>" + esc(has.join(" · ")) + "</td>"
+        : '<td><span class="badge off">nothing yet</span></td>';
+      return "<tr>"
+        + dateCell(a.created_at)
+        + clipCell(a.name)
+        + clipCell(a.email)
+        + "<td>" + esc(how || "—") + "</td>"
+        + dateCell(a.last_sign_in_at)
+        + hasCell
+        + "</tr>";
+    }).join("");
+
+    note.style.display = rows.length ? "none" : "block";
+  }
+
+  document.getElementById("accountsSearchInput").addEventListener("input", renderAccounts);
+  document.getElementById("accountsNothingOnly").addEventListener("change", renderAccounts);
   /* Companies, and the one thing on this dashboard that writes.
 
      Everything else here reads. Approving a logo is a decision somebody has
