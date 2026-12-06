@@ -112,7 +112,8 @@ if (window.top !== window.self) {
     // view a translator was bounced to the page of a listing they
     // created weeks ago.
     var back = localStorage.getItem("rotabo_return_to");
-    if (back && back.charAt(0) === "/") {
+    // "/" but not "//" or "/\": those are another host, not a path here.
+    if (back && back.charAt(0) === "/" && !/^\/[\/\\]/.test(back)) {
       dest = back;
       localStorage.removeItem("rotabo_return_to");
     } else {

@@ -12,7 +12,7 @@ project and should be brought across the same way.
 | `verify-email` | not yet | sends the 6-digit code, verifies it, turns a verified address into an account |
 | `stripe-webhook` | yes | fulfils a paid checkout: a listing, viewer access, or a sponsorship |
 | `create-sponsor` | not yet | writes a sponsor row, then sends the browser to Stripe |
-| `admin-listings` | not yet | the admin page's reader |
+| `admin-listings` | yes | the admin page's reader, behind Google + `admin_emails` |
 | `claim-listings` | not yet | attaches old listings to a new account |
 | `vapid-check`, `push-test` | not yet | push notification plumbing |
 
