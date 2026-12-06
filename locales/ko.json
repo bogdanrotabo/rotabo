@@ -605,7 +605,9 @@
     "tier_bronze": "브론즈 — 100 CHF",
     "tier_silver": "실버 — 300 CHF",
     "tier_gold": "골드 — 750 CHF",
-    "tier_platinum": "플래티넘 — 10 000 CHF"
+    "tier_platinum": "플래티넘 — 10 000 CHF",
+    "box_title": "Rotabo 후원자가 되어 주세요",
+    "box_line": "서로 돕는 이웃들을 당신의 이름으로 응원하세요. 100 CHF부터, 한 번의 결제로, 결제가 완료되는 즉시 명단에 이름이 오릅니다."
   },
   "share": {
     "instagram_hint": "인스타그램 메시지나 스토리의 링크 스티커에 링크를 붙여넣으세요.",

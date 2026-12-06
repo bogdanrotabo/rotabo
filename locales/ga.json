@@ -605,7 +605,9 @@
     "tier_bronze": "Cré-umha — 100 CHF",
     "tier_silver": "Airgead — 300 CHF",
     "tier_gold": "Ór — 750 CHF",
-    "tier_platinum": "Platanam — 10 000 CHF"
+    "tier_platinum": "Platanam — 10 000 CHF",
+    "box_title": "Bí i do urraitheoir ar Rotabo",
+    "box_line": "Cuir d'ainm taobh thiar de chomharsana a chabhraíonn lena chéile. Ó 100 CHF, íocaíocht amháin, agus tá d'ainm ar an liosta a luaithe a théann sí tríd."
   },
   "share": {
     "instagram_hint": "Greamaigh an nasc i dteachtaireacht Instagram nó sa ghreamán naisc ar do scéal.",

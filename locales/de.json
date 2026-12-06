@@ -827,7 +827,9 @@
     "tier_bronze": "Bronze — 100 CHF",
     "tier_silver": "Silber — 300 CHF",
     "tier_gold": "Gold — 750 CHF",
-    "tier_platinum": "Platin — 10 000 CHF"
+    "tier_platinum": "Platin — 10 000 CHF",
+    "box_title": "Werden Sie Sponsor von Rotabo",
+    "box_line": "Stellen Sie Ihren Namen hinter Nachbarn, die einander helfen. Ab 100 CHF, eine einzige Zahlung, und Ihr Name steht auf der Liste, sobald sie durch ist."
   },
   "share": {
     "instagram_hint": "Füge den Link in eine Instagram-Nachricht oder in den Link-Sticker deiner Story ein.",

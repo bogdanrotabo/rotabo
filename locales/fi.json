@@ -612,7 +612,9 @@
     "tier_bronze": "Pronssi — 100 CHF",
     "tier_silver": "Hopea — 300 CHF",
     "tier_gold": "Kulta — 750 CHF",
-    "tier_platinum": "Platina — 10 000 CHF"
+    "tier_platinum": "Platina — 10 000 CHF",
+    "box_title": "Ryhdy Rotabon sponsoriksi",
+    "box_line": "Laita nimesi toisiaan auttavien naapurien taakse. Alkaen 100 CHF, yksi maksu, ja nimesi on listalla heti, kun maksu menee läpi."
   },
   "share": {
     "instagram_hint": "Liitä linkki Instagram-viestiin tai tarinasi linkkitarraan.",

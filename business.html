@@ -1020,6 +1020,34 @@ if (window.top !== window.self) {
   .supporters .names{color:var(--text-dark);font-weight:800;font-size:1.05rem;margin-bottom:18px;}
   .supporters a{color:var(--violet-2);font-weight:800;text-decoration:none;}
   .sponsor-tiers{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;}
+  /* ------------------------------------------------------------------
+     The big sponsor box at the foot of the page (owner's call,
+     2026-12-06): the one place a would-be sponsor cannot miss, right
+     before the footer, with the same four tiers as the Supporters
+     section above. Each button opens the sponsor form, which ends at
+     the tier's Payment Link; nothing here goes to Stripe directly. */
+  .sponsor-cta{
+    margin:40px auto 0;max-width:1100px;
+    padding:36px 28px 32px;border-radius:22px;
+    background:linear-gradient(135deg,var(--violet-1) 0%,var(--violet-2) 60%,#c05ad8 100%);
+    color:#fff;text-align:center;
+    box-shadow:0 18px 50px rgba(124,45,156,.35);
+  }
+  .sponsor-cta .cat{color:rgba(255,255,255,.78);font-weight:800;letter-spacing:.12em;font-size:.8rem;margin-bottom:10px;}
+  .sponsor-cta h2{color:#fff;font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.1;margin:0 0 10px;}
+  .sponsor-cta p{color:rgba(255,255,255,.92);font-size:1.08rem;line-height:1.5;max-width:720px;margin:0 auto 22px;}
+  .sponsor-cta .sponsor-tiers{justify-content:center;gap:14px;margin-top:0;}
+  .sponsor-cta .tier-btn{
+    min-width:170px;padding:16px 22px;font-size:1.08rem;
+    background:#fff;color:var(--violet-1);border-color:#fff;
+    box-shadow:0 10px 24px rgba(0,0,0,.18);
+  }
+  .sponsor-cta .tier-btn:hover{background:var(--bg-card);}
+  .sponsor-cta .tier-btn .tier-fx{color:var(--violet-2);}
+  @media (max-width:600px){
+    .sponsor-cta{margin:28px 12px 0;padding:28px 16px 24px;border-radius:18px;}
+    .sponsor-cta .tier-btn{min-width:calc(50% - 7px);padding:14px 10px;font-size:1rem;}
+  }
   .tier-btn{
     display:inline-block;
     padding:12px 20px;border-radius:12px;
@@ -1529,6 +1557,21 @@ if (window.top !== window.self) {
     <a class="biz" href="/" data-i18n="nav.personal">For people</a>
     <a href="?view=ideas" data-i18n="ideas.title">Ideas and problems</a>
   </nav>
+<!-- The big sponsor box, last thing before the footer: the four tiers once
+     more, where a visitor who has read the whole page lands. Same form,
+     same Payment Links, same list -- only the size is new. -->
+<section class="sponsor-cta" id="sponsor-cta" aria-labelledby="sponsorCtaTitle">
+  <div class="cat" data-i18n="supporters.cat">SUPPORTERS</div>
+  <h2 id="sponsorCtaTitle" data-i18n="supporters.box_title">Become a sponsor of Rotabo</h2>
+  <p data-i18n="supporters.box_line">Put your name behind neighbours helping neighbours. From 100 CHF, one payment, and your name is on the list the moment it goes through.</p>
+  <div class="sponsor-tiers">
+    <button type="button" class="tier-btn" onclick="openSponsorModal('bronze')"><span data-i18n="supporters.tier_bronze">Bronze — 100 CHF</span><span class="tier-fx" data-chf="100"></span></button>
+    <button type="button" class="tier-btn" onclick="openSponsorModal('silver')"><span data-i18n="supporters.tier_silver">Silver — 300 CHF</span><span class="tier-fx" data-chf="300"></span></button>
+    <button type="button" class="tier-btn" onclick="openSponsorModal('gold')"><span data-i18n="supporters.tier_gold">Gold — 750 CHF</span><span class="tier-fx" data-chf="750"></span></button>
+    <button type="button" class="tier-btn" onclick="openSponsorModal('platinum')"><span data-i18n="supporters.tier_platinum">Platinum — 10 000 CHF</span><span class="tier-fx" data-chf="10000"></span></button>
+  </div>
+</section>
+
   <footer class="nb-site-footer nb-legal-footer">
     <div class="nb-wrap">
       <p class="nb-legal-line" data-i18n="footer.legal">Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.</p>
@@ -2515,7 +2558,6 @@ if (window.top !== window.self) {
     </ol>
   </div>
 </div>
-
 
 
 <script>

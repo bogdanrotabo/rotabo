@@ -605,7 +605,9 @@
     "tier_bronze": "ブロンズ — 100 CHF",
     "tier_silver": "シルバー — 300 CHF",
     "tier_gold": "ゴールド — 750 CHF",
-    "tier_platinum": "プラチナ — 10 000 CHF"
+    "tier_platinum": "プラチナ — 10 000 CHF",
+    "box_title": "Rotabo のスポンサーになる",
+    "box_line": "助け合うご近所さんを、あなたの名前で支えてください。100 スイスフランから、お支払いは一度きり。決済が完了した瞬間にお名前がリストに載ります。"
   },
   "share": {
     "instagram_hint": "Instagram のメッセージか、ストーリーズのリンクスタンプに貼り付けてください。",

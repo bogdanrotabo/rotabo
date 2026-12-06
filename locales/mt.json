@@ -605,7 +605,9 @@
     "tier_bronze": "Bronż — 100 CHF",
     "tier_silver": "Fidda — 300 CHF",
     "tier_gold": "Deheb — 750 CHF",
-    "tier_platinum": "Platinu — 10 000 CHF"
+    "tier_platinum": "Platinu — 10 000 CHF",
+    "box_title": "Sir sponsor ta' Rotabo",
+    "box_line": "Poġġi ismek wara ġirien li jgħinu lil xulxin. Minn 100 CHF, ħlas wieħed, u ismek ikun fil-lista hekk kif il-ħlas jgħaddi."
   },
   "share": {
     "instagram_hint": "Waħħal il-link f’messaġġ fuq Instagram jew fi sticker tal-link fl-istorja tiegħek.",

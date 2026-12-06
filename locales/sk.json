@@ -605,7 +605,9 @@
     "tier_bronze": "Bronz — 100 CHF",
     "tier_silver": "Striebro — 300 CHF",
     "tier_gold": "Zlato — 750 CHF",
-    "tier_platinum": "Platina — 10 000 CHF"
+    "tier_platinum": "Platina — 10 000 CHF",
+    "box_title": "Staňte sa sponzorom Rotabo",
+    "box_line": "Postavte svoje meno za susedov, ktorí si pomáhajú. Od 100 CHF, jediná platba, a vaše meno je na zozname, len čo platba prejde."
   },
   "share": {
     "instagram_hint": "Vložte odkaz do správy na Instagrame alebo do nálepky s odkazom vo svojom príbehu.",

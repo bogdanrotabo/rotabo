@@ -612,7 +612,9 @@
     "tier_bronze": "Pronks — 100 CHF",
     "tier_silver": "Hõbe — 300 CHF",
     "tier_gold": "Kuld — 750 CHF",
-    "tier_platinum": "Plaatina — 10 000 CHF"
+    "tier_platinum": "Plaatina — 10 000 CHF",
+    "box_title": "Hakka Rotabo toetajaks",
+    "box_line": "Pane oma nimi naabrite taha, kes üksteist aitavad. Alates 100 CHF, üks makse, ja sinu nimi on nimekirjas kohe, kui makse läbi läheb."
   },
   "share": {
     "instagram_hint": "Kleebi link Instagrami sõnumisse või oma loo lingikleebisele.",

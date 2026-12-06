@@ -827,7 +827,9 @@
     "tier_bronze": "Brons — 100 CHF",
     "tier_silver": "Zilver — 300 CHF",
     "tier_gold": "Goud — 750 CHF",
-    "tier_platinum": "Platina — 10 000 CHF"
+    "tier_platinum": "Platina — 10 000 CHF",
+    "box_title": "Word sponsor van Rotabo",
+    "box_line": "Zet je naam achter buren die elkaar helpen. Vanaf 100 CHF, één betaling, en je naam staat op de lijst zodra die is verwerkt."
   },
   "share": {
     "instagram_hint": "Plak de link in een Instagram-bericht of in de linksticker van je verhaal.",
