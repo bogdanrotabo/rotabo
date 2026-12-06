@@ -587,19 +587,15 @@ if (window.top !== window.self) {
       sb.auth.signOut().then(function(){ renderAuthForms(); });
     });
 
-    sb.from("admin_emails")
-      .select("email")
-      .ilike("email", session.user.email)
-      .maybeSingle()
-      .then(function(res){
-        if (res.data) {
-          var banner = document.getElementById("adminBanner");
-          if (banner) {
-            banner.textContent = tr("admin_link");
-            banner.classList.remove("hidden");
-          }
-        }
-      });
+    // The banner used to read admin_emails straight from the browser, which
+    // RLS answers with nothing for every role, so it never appeared. It is
+    // lit by admin-key.js now, after the server says yes; this only gives it
+    // its words.
+    var adminBanner = document.getElementById("adminBanner");
+    if (adminBanner) {
+      adminBanner.textContent = tr("admin_link");
+      try { if (sessionStorage.getItem("rotabo-admin-probe") === "yes") adminBanner.classList.remove("hidden"); } catch (e) {}
+    }
 
     repaintAccount = function(){
       if (message) content.querySelector(".auth-note").textContent = tr(message);
@@ -751,5 +747,6 @@ if (window.top !== window.self) {
 <script defer src="/footer-visits.js?v=2b9c1156"></script>
   </div>
 </footer>
+<script src="/admin-key.js" defer></script>
 </body>
 </html>

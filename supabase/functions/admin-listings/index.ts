@@ -201,6 +201,10 @@ Deno.serve(async (req: Request) => {
   const url = new URL(req.url);
   const resource = url.searchParams.get("resource") || "listings";
 
+  // The cheapest question there is, for the Admin button on the public pages:
+  // reaching this line means the gate above already said yes.
+  if (resource === "whoami") return ok({ admin: true });
+
   if (resource === "visits") {
     // The rows below are only the recent slice shown in the table --
     // PostgREST clamps any select to db.max_rows (1000), so they must
