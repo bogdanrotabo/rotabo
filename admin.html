@@ -188,6 +188,26 @@ if (window.top !== window.self) {
     .table-wrap td.two .s{grid-column:2;}
     .tabs{scrollbar-width:none;}
   }
+
+  /* On a tablet the three widest tables (listings, payments, companies) still
+     hid 156 to 510px sideways. Between 641 and 1100px they use the phone's
+     labelled cards, two to a row so the width is not wasted; the narrower
+     tables (visits, ads, paid access) fit and stay tables. */
+  @media (min-width:641px) and (max-width:1100px){
+    #panelListings .table-wrap, #panelPayments .table-wrap, #panelCompanies .table-wrap{overflow:visible;background:transparent;border:0;border-radius:0;}
+    #panelListings table, #panelPayments table, #panelCompanies table{display:block;width:100%;}
+    #panelListings thead, #panelPayments thead, #panelCompanies thead{display:none;}
+    #panelListings tbody, #panelPayments tbody, #panelCompanies tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;}
+    #panelListings tr, #panelPayments tr, #panelCompanies tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;}
+    #panelListings tbody tr:hover td, #panelPayments tbody tr:hover td, #panelCompanies tbody tr:hover td{background:transparent;}
+    #panelListings td, #panelPayments td, #panelCompanies td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:4px 0;border:0;white-space:normal;text-align:right;overflow-wrap:anywhere;}
+    #panelListings td::before, #panelPayments td::before, #panelCompanies td::before{content:attr(data-label);flex:none;color:var(--text-eyebrow);font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding-top:2px;}
+    #panelListings td[data-label=""]::before, #panelPayments td[data-label=""]::before, #panelCompanies td[data-label=""]::before{display:none;}
+    #panelListings td.clip, #panelPayments td.clip, #panelCompanies td.clip{max-width:none;overflow:visible;text-overflow:clip;}
+    #panelListings td.two, #panelPayments td.two, #panelCompanies td.two{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;}
+    #panelListings td.two::before, #panelPayments td.two::before, #panelCompanies td.two::before{grid-row:1 / span 2;}
+    #panelListings td.two .s, #panelPayments td.two .s, #panelCompanies td.two .s{grid-column:2;}
+  }
 </style>
 </head>
 <body>
