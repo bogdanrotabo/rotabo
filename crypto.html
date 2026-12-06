@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rotabo Crypto — the Rotabo token on Solana</title>
-<meta name="description" content="The Rotabo token on Solana. Official contract address: 8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump. Launched on pump.fun — how to buy it, and what it is and is not.">
+<meta name="description" content="The Rotabo token on Solana. Official contract address: 8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump. Launch information, market data and the public chain record.">
 <link rel="canonical" href="https://rotabo.app/crypto.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rotabo">
@@ -17,7 +17,9 @@
 <meta name="twitter:image" content="https://rotabo.app/crypto-card.png">
 <link rel="stylesheet" href="/bands.css?v=6790e94e">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png">
-<script src="/lang.js?v=480faff1"></script>
+<script src="/lang.js?v=015ac95f"></script>
+<script src="/language-menu.js?v=2deb9c4a"></script>
+<script src="/site-footer.js?v=973265e3"></script>
 <!-- The address again, this time for a machine. A crawler that does not run
      the script still gets the one string this page exists to publish. -->
 <script type="application/ld+json">
@@ -30,7 +32,7 @@
     "@type": "Thing",
     "name": "Rotabo",
     "alternateName": "Rotabo token",
-    "url": "https://pump.fun/coin/8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump",
+    "url": "https://solscan.io/token/8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump",
     "identifier": {
       "@type": "PropertyValue",
       "propertyID": "Solana contract address",
@@ -182,9 +184,6 @@
     word-break:normal;
   }
   .addr button[hidden]{display:none;}
-  /* The same light violet as the buy button below it. It was the deeper
-     #a239c9, which left the secondary action heavier than the primary one --
-     the page read as if copying the address mattered more than buying. */
   .addr button{
     margin-top:12px;width:100%;padding:11px 14px;border:0;border-radius:11px;
     background:var(--brand-light);color:var(--text-dark);
@@ -192,31 +191,7 @@
   }
   .addr button:hover{background:var(--diamond-a);}
 
-  /* Lighter again, and the other way round: --brand-light with the page's
-     own near-black violet on it rather than white. White on a violet this
-     pale is the weaker half of the pair -- #3a1650 on #c264e0 measures 6.4:1
-     and the button stops being a slab of colour with writing on it.
-
-     It carries pump.fun's own mark, the same file the badge above uses, so
-     the button says where it goes before anybody reads it. */
-  .cta{
-    display:inline-flex;align-items:center;gap:11px;
-    margin:22px 0 0;padding:15px 28px;border-radius:14px;
-    background:var(--brand-light);color:var(--text-dark);
-    font-weight:800;font-size:1.05rem;text-decoration:none;
-  }
-  .cta img{width:24px;height:24px;display:block;flex-shrink:0;}
-  .cta:hover{background:var(--diamond-a);}
-  .cta[aria-disabled="true"]{background:#c3a7d2;pointer-events:none;}
-
-  /* Where else the coin can be reached. Four links, and they are not four
-     markets: there is one pool, the pump.fun bonding curve, and Jupiter
-     swaps straight through it. The other three are places to look at it --
-     DexScreener, GeckoTerminal and CoinMarketCap's on-chain scanner all
-     index the same pool on their own, which is why they can be linked at
-     all. Nothing here is a listing anybody applied for, and the note under
-     the row says so, because a row of famous logos reads as endorsement
-     unless it is told not to. */
+  /* Market data and the public chain record. */
   .mkt{margin:26px 0 0;}
   .mkt-k{
     font-size:.74rem;font-weight:800;letter-spacing:.08em;
@@ -235,10 +210,6 @@
   /* The marks are each site's own, at the size they stay legible: the two
      that are a face rather than a letterform go illegible below about 20px. */
   .mkt-b img{width:21px;height:21px;display:block;flex-shrink:0;border-radius:5px;}
-  .mkt-note{
-    margin:12px auto 0;max-width:52ch;
-    font-size:.86rem;line-height:1.5;color:var(--text-body);
-  }
   .mkt[hidden]{display:none;}
 
   /* The share row, in this page's lavender rather than index.html's. Same
@@ -313,10 +284,7 @@
   .warn p:last-child{margin-bottom:0;}
 
   /* ------------------------------------------------------------- footer */
-  footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid var(--border);color:var(--text-eyebrow);font-size:.88rem;}
-  footer a{color:var(--text-body);}
-  .foot-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
-  .foot-row .sp{margin-left:auto;}
+  .crypto-launch-stamp{margin:2rem 0;text-align:end;color:var(--text-body);font-size:.88rem;}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
   /* ASCUNS TEMPORAR 2026-09-11: banda Rotabo Token.
 
@@ -330,6 +298,8 @@
      this block comes after bands.css. */
   .ticker--token{display:none;}
 </style>
+<link rel="stylesheet" href="/language-menu.css?v=1dfd76e7">
+<link rel="stylesheet" href="/site-footer.css?v=bb999d5b">
 </head>
 <body>
 
@@ -368,6 +338,7 @@
   </div>
 </div>
 
+<div class="rotabo-top-origin"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span></div>
 <main class="shell">
 
   <div class="hero">
@@ -380,16 +351,10 @@
     <p class="lede" data-i18n-html="crypto.lede">The Rotabo token, launched on <strong>pump.fun</strong> on the
       Solana network. This page is where its official address lives.</p>
 
-    <!-- Each of the two carries the mark of the thing it names, taken from
-         that thing itself: Solana's is the one their own page serves as its
-         icon, pump.fun's is theirs. Both link out, because a reader who does
-         not know what either is should be one click from finding out rather
-         than from a search box. -->
     <div class="badges">
       <a class="badge" href="https://solana.com" target="_blank" rel="noopener">
         <img src="/solana-logo.svg" alt="" width="18" height="18" decoding="async">Solana</a>
-      <a class="badge" href="https://pump.fun" target="_blank" rel="noopener">
-        <img src="/pumpfun-logo.png" alt="" width="18" height="18" decoding="async">pump.fun</a>
+      <span class="badge"><img src="/pumpfun-logo.png" alt="" width="18" height="18" decoding="async">pump.fun</span>
       <span class="badge" id="stateBadge"><span class="dot"></span><span id="stateText" data-i18n="crypto.state_soon">Launching today</span></span>
     </div>
 
@@ -433,8 +398,6 @@
         <button type="button" id="copyBtn" data-i18n="crypto.copy" hidden>Copy address</button>
       </div>
 
-      <a class="cta" id="buyBtn" href="#how" aria-disabled="true"><img src="/pumpfun-logo.png" alt="" width="24" height="24" decoding="async"><span data-i18n="crypto.buy">Buy on pump.fun</span></a>
-
       <!-- The hrefs all carry the mint, so they are written by
            scripts/build-crypto.mjs like everything else on this page that
            does, and the whole block is hidden when there is no mint: before
@@ -442,8 +405,6 @@
       <div class="mkt" id="mkt">
         <div class="mkt-k" data-i18n="crypto.also_here">Also here</div>
         <div class="mkt-row" id="mktRow">
-          <a class="mkt-b" href="https://jup.ag/tokens/8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump" target="_blank" rel="noopener">
-            <img src="/jupiter-logo.png" alt="" width="21" height="21" loading="lazy" decoding="async">Jupiter</a>
           <a class="mkt-b" href="https://dexscreener.com/solana/8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump" target="_blank" rel="noopener">
             <img src="/dexscreener-logo.png" alt="" width="21" height="21" loading="lazy" decoding="async">DexScreener</a>
           <a class="mkt-b" href="https://www.geckoterminal.com/solana/tokens/8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump" target="_blank" rel="noopener">
@@ -458,10 +419,6 @@
           <a class="mkt-b" href="https://solscan.io/token/8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump" target="_blank" rel="noopener">
             <img src="/solscan-logo.png" alt="" width="21" height="21" loading="lazy" decoding="async">Solscan</a>
         </div>
-        <p class="mkt-note" data-i18n="crypto.mkt_note">There is one pool: the pump.fun one above. Jupiter
-          swaps straight through it, so a wallet that routes through Jupiter
-          reaches the same coin. The other three are charts — they found the
-          pool themselves, and none of this is a listing anyone applied for.</p>
       </div>
 
       <!-- Under the markets on purpose. Somebody who has just read where the
@@ -537,38 +494,6 @@
     </div>
   </section>
 
-  <section id="how">
-    <h2 data-i18n="crypto.how_h">How to buy it</h2>
-    <p class="sub" data-i18n="crypto.how_sub">Four steps. The whole thing takes about ten minutes the first
-       time and under a minute after that.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="num">1</span>
-        <h3 data-i18n="crypto.step1_h">Get a Solana wallet</h3>
-        <p data-i18n="crypto.step1_p">Phantom or Solflare, as a phone app or a browser extension. Write the
-           recovery phrase down on paper and never type it anywhere else.</p>
-      </div>
-      <div class="card">
-        <span class="num">2</span>
-        <h3 data-i18n="crypto.step2_h">Put some SOL in it</h3>
-        <p data-i18n="crypto.step2_p">Buy SOL on any exchange and send it to your wallet address, or buy it
-           inside the wallet itself. Keep a little spare for network fees.</p>
-      </div>
-      <div class="card">
-        <span class="num">3</span>
-        <h3 data-i18n="crypto.step3_h">Open the official link</h3>
-        <p data-i18n="crypto.step3_p">Use the button above, or paste the contract address from this page
-           into pump.fun. Check it character by character.</p>
-      </div>
-      <div class="card">
-        <span class="num">4</span>
-        <h3 data-i18n="crypto.step4_h">Swap</h3>
-        <p data-i18n="crypto.step4_p">Enter how much SOL you want to spend and confirm in your wallet.
-           That is it.</p>
-      </div>
-    </div>
-  </section>
-
   <section id="safety">
     <h2 data-i18n="crypto.safe_h">Before you buy anything</h2>
 
@@ -595,17 +520,60 @@
     </div>
   </section>
 
-  <footer>
-    <div class="foot-row">
-      <span>&copy; Rotabo</span>
-      <a href="/">rotabo.app</a>
-      <a href="/terms.html" data-i18n="crypto.terms">Terms</a>
-      <a href="/privacy.html" data-i18n="crypto.privacy">Privacy</a>
-      <span class="sp"></span>
-      <span id="stamp"></span>
-    </div>
-  </footer>
+  <p class="crypto-launch-stamp" id="stamp"></p>
 </main>
+
+<footer class="rotabo-site-footer" lang="en" dir="ltr">
+  <div>
+    <p data-footer-key="legal">Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.</p>
+    <div class="rotabo-footer-links">
+      <a href="https://rotabo.app/terms.html" data-footer-key="terms">Terms</a>
+      <a href="https://rotabo.app/privacy.html" data-footer-key="privacy">Privacy</a>
+      <a href="https://rotabo.app/#sponsor" data-footer-key="supporters">Supporters</a>
+      <a href="https://rotabo.app/afise.html" data-footer-key="posters">Posters</a>
+      <!--email_off--><a href="mailto:support@rotabo.app"><span data-footer-key="contact">Contact</span> <bdi dir="ltr">support@rotabo.app</bdi></a><!--email_on-->
+    </div>
+    <a class="rotabo-peerpush" href="https://peerpush.com/p/rotabo" target="_blank" rel="noopener"><img src="https://peerpush.com/p/rotabo/badge.png" alt="Rotabo on PeerPush" width="230" height="65" loading="lazy" decoding="async"></a>
+    <p class="rotabo-swiss-origin" lang="en" dir="ltr" translate="no"><svg viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#D52B1E"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Swiss made · Available worldwide</p>
+    <p dir="ltr" translate="no">© 2026 rotabo.app</p>
+<div class="mp-brands" id="mainPartnerBrands">
+      <a class="mp-brand mp-gift" href="https://gift.ceo" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/gift-mark.svg" width="40" height="40" alt="" loading="lazy" decoding="async">gift<b>.ceo</b></span>
+        <span class="mp-gc-tag">Only CEOs give here.</span>
+      </a>
+      <a class="mp-brand mp-topten" href="https://topten.one" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/topten-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">TopTen<b>.one</b></span>
+        <span class="mp-gc-tag">Be the one.</span>
+      </a>
+      <a class="mp-brand mp-selfies" href="https://selfies.lol" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/selfies-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">selfies<b>.lol</b></span>
+        <span class="mp-gc-tag">Make your campus impossible to ignore.</span>
+      </a>
+      <a class="mp-brand mp-selfish" href="https://selfish.now" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo mp-sn-logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="" loading="lazy" decoding="async">selfish<b>.now</b></span>
+        <span class="mp-gc-tag">Am I selfish for this?</span>
+      </a>
+      <a class="mp-brand mp-kissmyass" href="https://kissmyass.online" target="_blank" rel="noopener noreferrer">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/kissmyass.png" width="40" height="40" alt="" loading="lazy" decoding="async">kissmyass<b>.online</b></span>
+      </a>
+      <a class="mp-brand mp-autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/autosportevent-logo.png" alt="AutoSport Event" width="150" height="100" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">AutoSport Event</span>
+        <span class="mp-gc-tag">Motorsport events · Sibiu</span>
+      </a>
+      <a class="mp-brand mp-gemsstuebli" href="https://www.gemsstuebli.ch" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/gemsstuebli-logo.png" alt="Restaurant Gemsstübli" width="300" height="249" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">Gemsstübli</span>
+        <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
+      </a>
+    </div>
+    <div class="family-visit-meter" data-footer-visits="">
+  <span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span>
+  <span><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span>
+</div>
+<script defer src="/footer-visits.js?v=2b9c1156"></script>
+  </div>
+</footer>
 
 <script>
 /* ---------------------------------------------------------------------
@@ -613,17 +581,15 @@
    ---------------------------------------------------------------------
    The mint address does not exist until the coin is created on pump.fun,
    so it starts empty on purpose and the page is written to be correct
-   while it is empty: the countdown runs, the buy button is dead rather
-   than pointing somewhere wrong, and no address is shown rather than a
-   placeholder somebody could mistake for the real one.
+   while it is empty: the countdown runs and the address box explains
+   when the official address will be available.
 
    After creating the coin, paste the two strings below and nothing else
    changes.  TICKER is what it is called; MINT is the contract address
-   pump.fun gives you.  PUMP_URL is built from MINT unless it is set. */
+   pump.fun gives you. */
 var TOKEN = {
   TICKER:   'Rotabo',
   MINT:     '8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump',
-  PUMP_URL: '',
   /* 21:00 Swiss time. +02:00 is CEST, which is what Switzerland is on in
      September; the offset is written out so the countdown is the same
      moment for a reader in any country. */
@@ -639,16 +605,17 @@ var TOKEN = {
    it already chosen, and one who lands straight on this page from a link
    gets their country's language rather than English by default.
 
-   There is no language menu here. The page is one screen of prose with a
-   contract address in the middle of it, and the menu is two taps away on
-   the front page, which is where the choice is remembered.
-
    Every string falls back to the English written into the markup, so a
    dictionary that fails to load, or one missing a key, leaves a correct
    English page rather than a blank one. */
 (function () {
   var RTL = ['ar', 'ur'];
   var dict = null;
+  var request = 0;
+  var english = new Map();
+  document.querySelectorAll('[data-i18n], [data-i18n-html]').forEach(function (el) {
+    english.set(el, el.hasAttribute('data-i18n-html') ? el.innerHTML : el.textContent);
+  });
 
   function caut(cale) {
     var v = dict, b = cale.split('.');
@@ -675,11 +642,11 @@ var TOKEN = {
   function aplica() {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = caut(el.getAttribute('data-i18n'));
-      if (v !== undefined) el.textContent = v;
+      if (v !== undefined || english.has(el)) el.textContent = v !== undefined ? v : english.get(el);
     });
     document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
       var v = caut(el.getAttribute('data-i18n-html'));
-      if (v !== undefined) el.innerHTML = v;
+      if (v !== undefined || english.has(el)) el.innerHTML = v !== undefined ? v : english.get(el);
     });
     /* The markup carries the before-launch wording, so the pass above would
        put "Launches in" back over "Live now". The clock repaints itself
@@ -689,23 +656,29 @@ var TOKEN = {
   }
 
   function deschide() {
-  var cod = window.RotaboLang ? window.RotaboLang.preferred() : 'en';
-  document.documentElement.setAttribute('lang', cod);
-  document.documentElement.setAttribute('dir', RTL.indexOf(cod) !== -1 ? 'rtl' : 'ltr');
-  if (cod === 'en') return;
-
-  fetch('/locales/' + cod + '.json')
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { if (!d) return; dict = d; aplica(); })
-    .catch(function () { /* English is already on the page */ });
+    var cod = window.RotaboLang ? window.RotaboLang.preferred() : 'en';
+    var version = ++request;
+    function show(next) {
+      if (version !== request) return;
+      dict = next;
+      if (window.RotaboSiteFooter) window.RotaboSiteFooter.setLanguage(cod, next && next.footer);
+      document.documentElement.setAttribute('lang', cod);
+      document.documentElement.setAttribute('dir', RTL.indexOf(cod) !== -1 ? 'rtl' : 'ltr');
+      aplica();
+    }
+    if (cod === 'en') { if (dict) show(null); return; }
+    fetch('/locales/' + cod + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) show(d); })
+      .catch(function () { /* Keep the current readable text. */ });
   }
   /* Waits for the visitor's country -- see lang.js. */
+  window.rotaboRefreshPageLanguage = deschide;
   if (window.RotaboLang && window.RotaboLang.ready) window.RotaboLang.ready(deschide); else deschide();
 })();
 
 (function () {
   var lansare = new Date(TOKEN.LAUNCH).getTime();
-  var url = TOKEN.PUMP_URL || (TOKEN.MINT ? 'https://pump.fun/coin/' + TOKEN.MINT : '');
 
   var dH = document.getElementById('dH'),
       dM = document.getElementById('dM'),
@@ -714,9 +687,7 @@ var TOKEN = {
       clockK = document.getElementById('clockK'),
       clockWhen = document.getElementById('clockWhen'),
       liveNote = document.getElementById('liveNote'),
-      buyBtn = document.getElementById('buyBtn'),
       stateText = document.getElementById('stateText'),
-      addrBox = document.getElementById('addrBox'),
       addrV = document.getElementById('addrV');
 
   /* The ticker is written into the markup as well as here, so it is right
@@ -826,15 +797,11 @@ var TOKEN = {
      carries for the state before it. */
   function dupaOra() {
     if (!ajuns) return;
-    if (url) {
+    if (TOKEN.MINT) {
       clockK.textContent = T('clock_live_k', 'Live now');
       clockWhen.textContent = T('clock_live_when', 'Launched on pump.fun, on Solana.');
       liveNote.hidden = false;
       stateText.textContent = T('state_live', 'Live');
-      buyBtn.href = url;
-      buyBtn.target = '_blank';
-      buyBtn.rel = 'noopener';
-      buyBtn.removeAttribute('aria-disabled');
     } else {
       clockK.textContent = T('clock_now_k', 'Launching now');
       clockWhen.textContent = T('clock_now_when',

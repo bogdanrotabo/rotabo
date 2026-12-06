@@ -825,6 +825,7 @@
     "box_line": "Birbirine yardım eden komşuların arkasına adınızı koyun. 100 CHF'den başlayan tek bir ödemeyle, ödeme geçtiği anda adınız listede."
   },
   "share": {
+    "instagram_hint": "Bağlantıyı bir Instagram mesajına veya hikâyendeki bağlantı çıkartmasına yapıştır.",
     "title": "Rotabo'yu paylaş",
     "copyLink": "Bağlantıyı kopyala"
   },
@@ -860,7 +861,7 @@
     "contact": "Başka bir boyut, başka bir baskı adedi veya başka bir dilde bir sürüm için şuraya yaz"
   },
   "footer": {
-    "legal": "Rotabo bir teknoloji platformudur. Sürücüler bağımsız hizmet sağlayıcılardır, Rotabo çalışanı değildir.",
+    "legal": "Rotabo insanları bir araya getirir. İlanlarda yer alan hizmetleri kendisi sunmaz ve kullanıcıların kendi aralarında yaptıkları anlaşmalardan komisyon almaz.",
     "terms": "Koşullar",
     "privacy": "Gizlilik",
     "driver_terms": "Sürücü koşulları",
@@ -1183,5 +1184,101 @@
     "soul_p1": "Rotabo, iki insanın birbirini bulduğu bir yer: bir saate, bir yardım eline, bir beceriye ya da bir alete ihtiyacı olan biri, ve buna sahip olan biri. Bundan daha büyük bir şey değil — daha küçük de değil, çünkü işlerin çoğu gerçekten böyle görülür.",
     "soul_p2": "Bu, Rotabo adını taşıyan ilk token. Kimseyi o birleştirmiyor; onu insanlar yapıyor. Taşıdığı şey isim, ve ismin arkasında gerçekten var olan bir pazar yeri duruyor, otuz sekiz dilde, „token“ kelimesini hiç ağzına almayacak insanlar tarafından kullanılan.",
     "soul_p3": "Hepsi bu. Hiçbir vaat yok — sadece çoğu coinde bulunmayan tek şey: gösterilecek gerçek bir yer."
+  },
+  "neighbourhood": {
+    "title": [
+      "Bir komşuna",
+      "sor."
+    ],
+    "intro": "Öğleden sonra lazım olan bir matkap. Taşınma günü yardıma gelen bir çift el. Rotabo’da neye ihtiyacın olduğunu veya ne sunabileceğini yaz, yakınındaki insanlarla doğrudan iletişime geç.",
+    "origin": "İsviçre’de geliştirildi",
+    "caption": "Bir öğleden sonralığına matkap.",
+    "alt": "Bir atölyenin önünde iki komşudan biri diğerine akülü matkabını ödünç veriyor.",
+    "ask": "Yardıma ihtiyacım var",
+    "give": "Yardım edebilirim",
+    "askText": "Neye, nerede ve ne zaman ihtiyacın olduğunu yaz.",
+    "giveText": "Zamanını veya bir becerini paylaş, bir eşyanı ödünç ver.",
+    "writeNeed": "Talep yaz",
+    "writeOffer": "Teklif yaz",
+    "explore": "Kategorileri keşfet",
+    "categories": "Kategoriler",
+    "featured": "Kategoriye göre göz at",
+    "all": "12 kategorinin tümü",
+    "examples": "Bir ilan nasıl görünebilir?",
+    "sampleNeed": "Örnek talep",
+    "sampleOffer": "Örnek teklif",
+    "useExample": "Bu örneği kullan",
+    "search": "Kategorilerde ara",
+    "home": "Ana sayfa",
+    "sponsors": "Sponsorlar",
+    "privateContact": "İletişim bilgilerini yalnızca erişim yetkisi olan kişiler görebilir.",
+    "names": [
+      "Aletler",
+      "Taşınma",
+      "Çeviri",
+      "Evcil hayvanlar",
+      "Aracın için sürücü",
+      "İş makineleri",
+      "Ev onarımı",
+      "Araç bakımı",
+      "Kuşaklar arası dayanışma",
+      "Özel ders",
+      "Tatil evi takası",
+      "Diğer"
+    ],
+    "samples": [
+      [
+        "İki raf takmak için ödünç matkap arıyorum.",
+        "Hafta sonu zımpara makinemi ödünç verebilirim."
+      ],
+      [
+        "Bir koltuk taşımak için kamyonet arıyorum.",
+        "Taşınırken kolileri taşımaya yardım edebilirim."
+      ],
+      [
+        "Bir randevuda bana eşlik edecek tercüman arıyorum.",
+        "Sana gelen bir mektubu anlamana yardımcı olabilirim."
+      ],
+      [
+        "Kedim istasyonun yakınında kayboldu. Gören oldu mu?",
+        "Parkın yakınında tasmalı bir köpek buldum."
+      ],
+      [
+        "Beni kendi arabamla eve götürecek bir sürücü arıyorum.",
+        "Hafta sonu arabanı kullanabilirim."
+      ],
+      [
+        "Bahçede çalışmak için operatörüyle birlikte mini ekskavatör arıyorum.",
+        "Mini ekskavatörümle yakındaki kazı işlerine gelebilirim."
+      ],
+      [
+        "Mutfak musluğu damlatıyor, tamir için yardım arıyorum.",
+        "Raf montajına yardım edebilirim."
+      ],
+      [
+        "Arabam çalışmıyor. Bulunduğum yere gelebilecek bir tamirci arıyorum.",
+        "Patlak lastiği değiştirmeye yardım edebilirim."
+      ],
+      [
+        "Ailece, çocuklarımızla birlikte öykü okuyacak emekli bir komşuyla tanışmak istiyoruz.",
+        "Emekliyim, çocuklarla ve aileleriyle birlikte öykü okumaktan mutluluk duyarım."
+      ],
+      [
+        "Almanca konuşma pratiği yapabileceğim birini arıyorum.",
+        "Elektronik tabloları kullanmanın temellerini öğretebilirim."
+      ],
+      [
+        "Yazın bir hafta sonu için dairemi başka bir evle takas etmek istiyorum.",
+        "Boş bir odam var, karşılıklı misafirlik için görüşebiliriz."
+      ],
+      [
+        "Bir atölye çalışması için birkaç temiz koli arıyoruz.",
+        "El işi grubuna verebileceğim kumaş parçaları var."
+      ]
+    ],
+    "installCard": "Uygulamayı yükle",
+    "installText": "Rotabo’yu doğrudan ana ekranınızdan açın.",
+    "posterText": "Yazdırmak veya PDF olarak paylaşmak için ücretsiz afişler.",
+    "installed": "Rotabo yüklü."
   }
 }

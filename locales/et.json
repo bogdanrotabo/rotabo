@@ -617,6 +617,7 @@
     "box_line": "Pane oma nimi naabrite taha, kes üksteist aitavad. Alates 100 CHF, üks makse, ja sinu nimi on nimekirjas kohe, kui makse läbi läheb."
   },
   "share": {
+    "instagram_hint": "Kleebi link Instagrami sõnumisse või oma loo lingikleebisele.",
     "title": "Jagage Rotabot",
     "copyLink": "Kopeeri link"
   },
@@ -652,7 +653,7 @@
     "contact": "Teise formaadi, teise tiraaži või teisekeelse versiooni jaoks kirjuta aadressil"
   },
   "footer": {
-    "legal": "Rotabo on tehnoloogiaplatvorm. Juhid on sõltumatud teenusepakkujad, mitte Rotabo töötajad.",
+    "legal": "Rotabo viib inimesi kokku. Rotabo ei osuta kuulutustes pakutavaid teenuseid ega võta kasutajatevahelistelt kokkulepetelt vahendustasu.",
     "terms": "Tingimused",
     "privacy": "Privaatsus",
     "driver_terms": "Juhi tingimused",
@@ -1194,5 +1195,101 @@
     "soul_p1": "Rotabo on koht, kus kaks inimest leiavad teineteist: üks, kes vajab tundi, abikätt, oskust või tööriista, ja teine, kellel see on. Ei midagi suuremat sellest — ja midagi väiksemat ka mitte, sest just nii enamik asju tegelikult ära tehakse.",
     "soul_p2": "See on esimene token, mis kannab Rotabo nime. See ei ühenda kedagi; seda teevad inimesed. Ta kannab nime, ja nime taga on turg, mis on päriselt olemas, kolmekümne kaheksas keeles, kasutatuna inimeste poolt, kes sõna „token“ kunagi välja ei ütle.",
     "soul_p3": "See ongi kõik. Ilma ühegi lubaduseta — ainult see üks asi, mida enamikul müntidel ei ole: midagi tõelist, millele osutada."
+  },
+  "neighbourhood": {
+    "title": [
+      "Küsi",
+      "naabrilt."
+    ],
+    "intro": "Trell üheks pärastlõunaks. Abikäsi kolimispäevaks. Kirjuta Rotabos, mida vajad või pakkuda saad, ja võta otse ühendust lähedal elavate inimestega.",
+    "origin": "Loodud Šveitsis",
+    "caption": "Trell üheks pärastlõunaks.",
+    "alt": "Töökoja ees laenab üks naaber teisele akutrelli.",
+    "ask": "Vajan abi",
+    "give": "Saan aidata",
+    "askText": "Kirjuta, mida, kus ja millal vajad.",
+    "giveText": "Paku oma aega või oskusi või laena kellelegi midagi.",
+    "writeNeed": "Kirjuta abipalve",
+    "writeOffer": "Kirjuta pakkumine",
+    "explore": "Tutvu kategooriatega",
+    "categories": "Kategooriad",
+    "featured": "Sirvi kategooriate kaupa",
+    "all": "Kõik 12 kategooriat",
+    "examples": "Milline võiks kuulutus välja näha?",
+    "sampleNeed": "Abipalve näide",
+    "sampleOffer": "Pakkumise näide",
+    "useExample": "Kasuta seda näidet",
+    "search": "Otsi kategooriaid",
+    "home": "Avaleht",
+    "sponsors": "Sponsorid",
+    "privateContact": "Kontaktandmeid näevad ainult vastava juurdepääsuõigusega inimesed.",
+    "names": [
+      "Tööriistad",
+      "Kolimine",
+      "Tõlkimine",
+      "Lemmikloomad",
+      "Juht sinu autole",
+      "Ehitusmasinad",
+      "Koduremont",
+      "Autohooldus",
+      "Põlvkonnad koos",
+      "Eraõpe",
+      "Puhkuseaegne koduvahetus",
+      "Muu"
+    ],
+    "samples": [
+      [
+        "Soovin kahe riiuli paigaldamiseks trelli laenata.",
+        "Võin nädalavahetuseks lihvmasinat laenata."
+      ],
+      [
+        "Otsin tugitooli vedamiseks kaubikut.",
+        "Saan kolimisel kaste kanda aidata."
+      ],
+      [
+        "Vajan kohtumisele kaasa tõlki.",
+        "Võin aidata sul saabunud kirjast aru saada."
+      ],
+      [
+        "Mu kass läks raudteejaama lähedal kaduma. Kas keegi on teda näinud?",
+        "Leidsin pargi lähedalt kaelarihmaga koera."
+      ],
+      [
+        "Otsin juhti, kes viiks mind mu enda autoga koju.",
+        "Võin nädalavahetusel sinu autot juhtida."
+      ],
+      [
+        "Vajan aeda miniekskavaatorit koos juhiga.",
+        "Teen oma miniekskavaatoriga lähikonnas kaevetöid."
+      ],
+      [
+        "Köögikraan tilgub. Otsin kedagi seda parandama.",
+        "Saan aidata riiuleid paigaldada."
+      ],
+      [
+        "Mu auto ei käivitu. Otsin kohale tulevat mehaanikut.",
+        "Saan aidata katkise rehviga ratast vahetada."
+      ],
+      [
+        "Meie pere soovib tutvuda pensionil naabriga, kes loeks koos meiega lastele lugusid.",
+        "Olen pensionil ning loeksin hea meelega koos laste ja nende peredega lugusid."
+      ],
+      [
+        "Otsin kedagi, kellega saksa keeles vestlemist harjutada.",
+        "Võin õpetada tabelarvutuse aluseid."
+      ],
+      [
+        "Soovin üheks suviseks nädalavahetuseks kellegagi korterit vahetada.",
+        "Mul on vaba tuba ja sooviksin kellegagi vastastikku külas käia."
+      ],
+      [
+        "Otsime töötoa jaoks puhtaid kaste.",
+        "Mul on käsitööringile anda kangajääke."
+      ]
+    ],
+    "installCard": "Paigalda rakendus",
+    "installText": "Ava Rotabo otse avaekraanilt.",
+    "posterText": "Tasuta plakatid printimiseks või PDF-ina jagamiseks.",
+    "installed": "Rotabo on paigaldatud."
   }
 }

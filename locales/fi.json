@@ -617,6 +617,7 @@
     "box_line": "Laita nimesi toisiaan auttavien naapurien taakse. Alkaen 100 CHF, yksi maksu, ja nimesi on listalla heti, kun maksu menee läpi."
   },
   "share": {
+    "instagram_hint": "Liitä linkki Instagram-viestiin tai tarinasi linkkitarraan.",
     "title": "Jaa Rotabo",
     "copyLink": "Kopioi linkki"
   },
@@ -652,7 +653,7 @@
     "contact": "Toista kokoa, toista painosta tai toisenkielistä versiota varten kirjoita osoitteeseen"
   },
   "footer": {
-    "legal": "Rotabo on teknologia-alusta. Kuljettajat ovat itsenäisiä palveluntarjoajia, eivät Rotabon työntekijöitä.",
+    "legal": "Rotabo auttaa ihmisiä löytämään toisensa. Rotabo ei tarjoa ilmoituksissa mainostettuja palveluja eikä peri välityspalkkiota käyttäjien keskinäisistä sopimuksista.",
     "terms": "Käyttöehdot",
     "privacy": "Tietosuoja",
     "driver_terms": "Kuljettajan ehdot",
@@ -1194,5 +1195,101 @@
     "soul_p1": "Rotabo on paikka, jossa kaksi ihmistä löytää toisensa: se joka tarvitsee tunnin, kätevän käden, taidon tai työkalun, ja se jolla se on. Ei mitään suurempaa kuin tuo — eikä pienempääkään, sillä juuri noin useimmat asiat oikeasti tulevat tehdyiksi.",
     "soul_p2": "Tämä on ensimmäinen token, joka kantaa Rotabon nimeä. Se ei yhdistä ketään; sen tekevät ihmiset. Se kantaa nimen, ja nimen takana on kauppapaikka joka on olemassa, kolmellakymmenelläkahdeksalla kielellä, ihmisten käytössä jotka eivät koskaan lausu sanaa ”token”.",
     "soul_p3": "Siinä kaikki. Ei lupauksia mukana — vain se yksi asia, jota useimmilla kolikoilla ei ole: jotain todellista mihin osoittaa."
+  },
+  "neighbourhood": {
+    "title": [
+      "Kysy",
+      "naapurilta."
+    ],
+    "intro": "Porakone lainaksi iltapäiväksi. Pari lisäkättä muuttopäiväksi. Kerro Rotabossa, mitä tarvitset tai voit tarjota, ja ota suoraan yhteyttä lähiseudun ihmisiin.",
+    "origin": "Kehitetty Sveitsissä",
+    "caption": "Porakone lainaksi iltapäiväksi.",
+    "alt": "Naapuri lainaa toiselle akkuporakonetta työpajan edustalla.",
+    "ask": "Tarvitsen apua",
+    "give": "Voin auttaa",
+    "askText": "Kerro, mitä tarvitset, missä ja milloin.",
+    "giveText": "Tarjoa aikaasi, osaamistasi tai jotakin lainaksi.",
+    "writeNeed": "Kirjoita pyyntö",
+    "writeOffer": "Kirjoita tarjous",
+    "explore": "Tutustu kategorioihin",
+    "categories": "Kategoriat",
+    "featured": "Selaa kategorioita",
+    "all": "Kaikki 12 kategoriaa",
+    "examples": "Tältä ilmoitus voi näyttää",
+    "sampleNeed": "Esimerkkipyyntö",
+    "sampleOffer": "Esimerkkitarjous",
+    "useExample": "Käytä tätä esimerkkiä",
+    "search": "Hae kategoriaa",
+    "home": "Etusivu",
+    "sponsors": "Sponsorit",
+    "privateContact": "Yhteystiedot näkyvät vain henkilöille, joilla on niihin käyttöoikeus.",
+    "names": [
+      "Työkalut",
+      "Muuttoapu",
+      "Kääntäminen ja tulkkaus",
+      "Lemmikit",
+      "Kuljettaja omaan autoon",
+      "Työkoneet",
+      "Kodin korjaukset",
+      "Autoapu ja huolto",
+      "Varaisovanhemmat",
+      "Opetus ja tukiopetus",
+      "Lomailu ja kodinvaihto",
+      "Muut"
+    ],
+    "samples": [
+      [
+        "Tarvitsisin porakoneen lainaksi kahden hyllyn kiinnittämistä varten.",
+        "Voin lainata hiomakonettani viikonlopuksi."
+      ],
+      [
+        "Etsin pakettiautoa nojatuolin noutamiseen.",
+        "Voin auttaa muuttolaatikoiden kantamisessa."
+      ],
+      [
+        "Tarvitsen tulkin tapaamiseen.",
+        "Voin auttaa sinua ymmärtämään vieraskielisen kirjeen."
+      ],
+      [
+        "Kissani katosi aseman lähellä.",
+        "Löysin koiran, jolla on kaulapanta."
+      ],
+      [
+        "Etsin kuljettajaa, joka ajaisi minut kotiin omalla autollani.",
+        "Voin ajaa autoasi puolestasi viikonloppuna."
+      ],
+      [
+        "Etsin pihatyöhön minikaivinkonetta ja sen kuljettajaa.",
+        "Voin tehdä kaivutöitä minikaivinkoneellani."
+      ],
+      [
+        "Keittiön hanani tiputtaa, voisiko joku auttaa?",
+        "Voin asentaa seinähyllyjä."
+      ],
+      [
+        "Autoni ei käynnisty, joten etsin paikalle tulevaa mekaanikkoa.",
+        "Voin auttaa, jos autosi rengas on puhjennut."
+      ],
+      [
+        "Perheemme etsii naapurustosta eläkeläistä, jonka kanssa voisimme lukea yhdessä satuja.",
+        "Olen eläkkeellä ja voin lukea lapsille satuja yhdessä heidän perheensä kanssa."
+      ],
+      [
+        "Haluaisin harjoitella saksan puhumista.",
+        "Voin opettaa taulukkolaskennan perusteita."
+      ],
+      [
+        "Haluaisin vaihtaa asuntoa jonkun kanssa viikonlopuksi kesällä.",
+        "Minulla on vapaa huone, jota voin tarjota vastavuoroiseen majoitukseen."
+      ],
+      [
+        "Tarvitsemme puhtaita pahvilaatikoita työpajaa varten.",
+        "Minulla on tilkkuja lahjoitettavaksi käsityöryhmälle."
+      ]
+    ],
+    "installCard": "Asenna sovellus",
+    "installText": "Avaa Rotabo suoraan aloitusnäytöltä.",
+    "posterText": "Maksuttomia julisteita tulostettavaksi tai jaettavaksi PDF-muodossa.",
+    "installed": "Rotabo on asennettu."
   }
 }

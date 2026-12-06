@@ -168,6 +168,8 @@ if (window.top !== window.self) {
   }
   @keyframes spin{to{transform:rotate(360deg);}}
 </style>
+<link rel="stylesheet" href="/language-menu.css?v=1dfd76e7">
+<link rel="stylesheet" href="/site-footer.css?v=bb999d5b">
 </head>
 <body>
 
@@ -205,6 +207,7 @@ if (window.top !== window.self) {
     </a>
   </div>
 </header>
+<div class="rotabo-top-origin"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span></div>
 
 <div class="wrap">
   <p class="eyebrow" id="pageEyebrow">My account</p>
@@ -216,23 +219,15 @@ if (window.top !== window.self) {
   </div>
 </div>
 
-<script src="/lang.js?v=480faff1"></script>
+<script src="/lang.js?v=015ac95f"></script>
+<script src="/language-menu.js?v=2deb9c4a"></script>
+<script src="/site-footer.js?v=973265e3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/viewer.js?v=49afc0dd"></script>
 <script>
 (function(){
-  var SUPABASE_URL = "https://auth.rotabo.app";
-  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhcWZicHp3ZGdud2pvYWVkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMDkwMzgsImV4cCI6MjEwMTc4NTAzOH0.nds6gT2P32WT0wKoeCFAWuGLX3oipGKtvuU2mwdxi3w";
-  // The Supabase CDN script is the one dependency this page cannot open
-  // without, and it comes from jsdelivr -- which fails on an offline PWA
-  // launch, on networks that block the CDN, and behind some content
-  // blockers. browse.html, index.html and viewer.js all guard this
-  // already; this page did not, and threw a TypeError on the next line
-  // instead. Everything here renders into one spinner, so the failure was
-  // not a missing feature: the page sat spinning forever with nothing on
-  // screen to say why. Same wording as browse.html, and deliberately not
-  // translated -- the dictionary is loaded further down and is not
-  // reachable from here.
-  if (!window.supabase) {
+  var sb = window.__rotaboSupabaseClient;
+  if (!sb) {
     var boot = document.getElementById("content");
     if (boot) {
       boot.innerHTML = '<div class="card"><div class="auth-note"></div></div>';
@@ -241,7 +236,6 @@ if (window.top !== window.self) {
     return;
   }
 
-  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   // Google's own four-colour G, inline so the sign-in button never waits
   // on a network fetch to draw, and so nothing has to load from Google's
@@ -254,7 +248,6 @@ if (window.top !== window.self) {
     '<path fill="#FBBC05" d="M11.5 28.4c-.5-1.4-.7-2.9-.7-4.4s.3-3 .7-4.4v-.3l-6.8-5.3-.2.1C2.9 17 2 20.4 2 24s.9 7 2.5 9.9l7-5.5z"/>' +
     '<path fill="#EB4335" d="M24 9.5c4.1 0 6.9 1.8 8.5 3.3l6.2-6C34.9 3.4 29.9 1 24 1 15.4 1 8 6.2 4.5 14.1l7 5.5C13.3 14.3 18.2 9.5 24 9.5z"/>' +
     '</svg>';
-  var CLAIM_URL = SUPABASE_URL + "/functions/v1/claim-listings";
 
   // Must stay in sync with browse.html's list -- "translator" was once
   // missing here, and the filter below silently hid paying customers'
@@ -281,6 +274,9 @@ if (window.top !== window.self) {
   }
   pickLang();
   var T = {
+    google_btn: "Continue with Google",
+    google_or: "or",
+    google_error: "Google sign-in did not go through. Use your email instead.",
     title: "My account",
     subtitle: "Log in to see everything you've listed, from any device.",
     email_label: "Email",
@@ -309,7 +305,9 @@ if (window.top !== window.self) {
   };
   function tr(key){ return T[key]; }
 
+  var languageRequest = 0;
   function loadTranslations(){
+    var request = ++languageRequest;
     // ready() is where the visitor's country lands, and with it the language.
     return new Promise(function(resolve){
       if (window.RotaboLang && window.RotaboLang.ready) window.RotaboLang.ready(resolve);
@@ -321,15 +319,25 @@ if (window.top !== window.self) {
       })
       .then(function(res){ return res.ok ? res.json() : null; })
       .then(function(dict){
+        if (!dict || request !== languageRequest) return false;
         window.__dict = dict; // let viewer.js localize its unlock modal, as browse.html does
-        if (dict && dict.account_page) Object.assign(T, dict.account_page);
+        if (window.RotaboSiteFooter) window.RotaboSiteFooter.setLanguage(LANG, dict.footer);
+        if (dict.account_page) Object.assign(T, dict.account_page);
+        VALID_CATEGORIES.forEach(function(category){
+          var item = dict.categories && dict.categories[category];
+          if (item && item.name) CATEGORY_LABELS[category] = item.name;
+        });
+        if (dict.neighbourhood) {
+          ROLE_LABELS.seeking = dict.neighbourhood.ask;
+          ROLE_LABELS.offering = dict.neighbourhood.give;
+        }
         // Same omission as browse.html had: without these an Arabic or
         // Urdu reader gets the right words in the wrong direction.
         document.documentElement.setAttribute("lang", LANG);
         document.documentElement.setAttribute("dir", ["ar", "ur"].indexOf(LANG) !== -1 ? "rtl" : "ltr");
-        // The static header above #content is not rendered through tr(),
-        // so translate it here once the dictionary is in.
+        // The header sits outside the active account form.
         document.getElementById("pageTitle").textContent = T.title;
+        document.title = T.title + " - Rotabo";
         document.getElementById("pageSub").textContent = T.subtitle;
         // The eyebrow above them was the one word on this page that stayed
         // English in all 38 languages. nav.account is the same phrase the
@@ -347,11 +355,17 @@ if (window.top !== window.self) {
           eyebrow.hidden = nav.toUpperCase() === nav.toLowerCase()
                         && nav.trim() === String(T.title || "").trim();
         }
+        return true;
       })
-      .catch(function(){});
+      .catch(function(){ return false; });
   }
 
   var content = document.getElementById("content");
+  var repaintAccount = function(){};
+  var dashboardRows = new WeakMap();
+  window.rotaboRefreshPageLanguage = function(){
+    loadTranslations().then(function(applied){ if (applied) repaintAccount(); });
+  };
 
   function renderAuthForms(message){
     var loginMode = true;
@@ -375,14 +389,17 @@ if (window.top !== window.self) {
       '<a href="#" class="forgot-link" id="forgotLink"></a>' +
       '</div>';
 
-    if (message) content.querySelector(".auth-note").textContent = message;
-    document.getElementById("emailLabel").textContent = tr("email_label");
-    document.getElementById("passwordLabel").textContent = tr("password_label");
-    document.getElementById("authSubmitBtn").textContent = tr("login_btn");
-    document.getElementById("switchModeBtn").textContent = tr("switch_to_signup");
-    document.getElementById("forgotLink").textContent = tr("forgot_link");
-    document.querySelector("#googleBtn span").textContent = tr("google_btn");
-    content.querySelector(".auth-or span").textContent = tr("google_or");
+    repaintAccount = function(){
+      if (message) content.querySelector(".auth-note").textContent = tr(message);
+      document.getElementById("emailLabel").textContent = tr("email_label");
+      document.getElementById("passwordLabel").textContent = tr("password_label");
+      document.getElementById("authSubmitBtn").textContent = tr(loginMode ? "login_btn" : "signup_btn");
+      document.getElementById("switchModeBtn").textContent = tr(loginMode ? "switch_to_signup" : "switch_to_login");
+      document.getElementById("forgotLink").textContent = tr("forgot_link");
+      document.querySelector("#googleBtn span").textContent = tr("google_btn");
+      content.querySelector(".auth-or span").textContent = tr("google_or");
+    };
+    repaintAccount();
 
     var form = document.getElementById("authForm");
     var emailInput = document.getElementById("authEmail");
@@ -412,8 +429,7 @@ if (window.top !== window.self) {
     document.getElementById("switchModeBtn").addEventListener("click", function(){
       loginMode = !loginMode;
       passwordInput.autocomplete = loginMode ? "current-password" : "new-password";
-      submitBtn.textContent = loginMode ? tr("login_btn") : tr("signup_btn");
-      document.getElementById("switchModeBtn").textContent = loginMode ? tr("switch_to_signup") : tr("switch_to_login");
+      repaintAccount();
       errorBox.classList.add("hidden");
     });
 
@@ -439,7 +455,7 @@ if (window.top !== window.self) {
             errorBox.classList.remove("hidden");
             return;
           }
-          renderAuthForms(tr("reset_sent"));
+          renderAuthForms("reset_sent");
         }, function(){
           resetting = false;
           errorBox.textContent = tr("load_error");
@@ -467,7 +483,7 @@ if (window.top !== window.self) {
           return;
         }
         if (!loginMode && !res.data.session) {
-          renderAuthForms(tr("confirm_email_note"));
+          renderAuthForms("confirm_email_note");
           return;
         }
         // Stays disabled: the form is replaced by the dashboard, and a
@@ -494,8 +510,11 @@ if (window.top !== window.self) {
         '<button type="submit" class="submit-btn" id="pwSubmitBtn"></button>' +
       '</form>' +
       '</div>';
-    document.getElementById("pwLabel").textContent = tr("new_password_label");
-    document.getElementById("pwSubmitBtn").textContent = tr("set_password_btn");
+    repaintAccount = function(){
+      document.getElementById("pwLabel").textContent = tr("new_password_label");
+      document.getElementById("pwSubmitBtn").textContent = tr("set_password_btn");
+    };
+    repaintAccount();
     var form = document.getElementById("pwForm");
     var input = document.getElementById("pwInput");
     var btn = document.getElementById("pwSubmitBtn");
@@ -514,7 +533,7 @@ if (window.top !== window.self) {
           return;
         }
         recoveryPending = false;
-        onAuthed(tr("password_updated"));
+        onAuthed("password_updated");
       }, function(){
         btn.disabled = false;
         errorBox.textContent = tr("load_error");
@@ -533,13 +552,8 @@ if (window.top !== window.self) {
   });
 
   function claimPastListings(session){
-    return fetch(CLAIM_URL, {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + session.access_token,
-        "apikey": SUPABASE_ANON_KEY,
-        "Content-Type": "application/json"
-      }
+    return sb.functions.invoke("claim-listings", {
+      headers: { Authorization: "Bearer " + session.access_token }
     }).catch(function(){});
   }
 
@@ -547,6 +561,14 @@ if (window.top !== window.self) {
     if (!row.visible_until) return { key: "pending", label: tr("status_pending") };
     if (new Date(row.visible_until).getTime() > Date.now()) return { key: "active", label: tr("status_active") };
     return { key: "expired", label: tr("status_expired") };
+  }
+
+  function paintListing(card, row){
+    var status = statusOf(row);
+    card.querySelector(".cat").textContent = (CATEGORY_LABELS[row.category] || row.category) + " · " + (ROLE_LABELS[row.role] || row.role);
+    card.querySelector(".status").className = "status " + status.key;
+    card.querySelector(".status").textContent = status.label;
+    card.querySelector(".browse-btn").textContent = tr("browse_btn");
   }
 
   function renderDashboard(session, message){
@@ -558,7 +580,7 @@ if (window.top !== window.self) {
       '<a href="/admin.html" class="admin-banner hidden" id="adminBanner"></a>' +
       '<div id="listingsBox"><div class="spinner"></div></div>' +
       '</div>';
-    if (message) content.querySelector(".auth-note").textContent = message;
+    if (message) content.querySelector(".auth-note").textContent = tr(message);
     content.querySelector(".account-email").textContent = session.user.email;
     document.getElementById("logoutBtn").textContent = tr("logout_btn");
     document.getElementById("logoutBtn").addEventListener("click", function(){
@@ -579,6 +601,22 @@ if (window.top !== window.self) {
         }
       });
 
+    repaintAccount = function(){
+      if (message) content.querySelector(".auth-note").textContent = tr(message);
+      document.getElementById("logoutBtn").textContent = tr("logout_btn");
+      document.getElementById("adminBanner").textContent = tr("admin_link");
+      var box = document.getElementById("listingsBox");
+      var title = box.querySelector(".eyebrow");
+      if (title) title.textContent = tr("my_listings_title");
+      box.querySelectorAll(".listing-card").forEach(function(card){ paintListing(card, dashboardRows.get(card)); });
+      var note = box.querySelector(".empty-note");
+      if (note) {
+        var retry = box.querySelector("button");
+        note.textContent = tr(retry ? "load_error" : "empty_note");
+        if (retry) retry.textContent = tr("retry_btn");
+        else box.querySelector("a").textContent = tr("home_link");
+      }
+    };
     loadListings(session);
   }
 
@@ -614,7 +652,6 @@ if (window.top !== window.self) {
         box.querySelector(".eyebrow").textContent = tr("my_listings_title");
         var list = box.querySelector(".listing-list");
         rows.forEach(function(row){
-          var st = statusOf(row);
           var card = document.createElement("div");
           card.className = "listing-card";
           var location = [row.city, row.country].filter(Boolean).join(", ");
@@ -622,13 +659,12 @@ if (window.top !== window.self) {
             '<div class="listing-info">' +
             '<div class="cat"></div>' +
             '<div class="loc"></div>' +
-            '<div class="status ' + st.key + '"></div>' +
+            '<div class="status"></div>' +
             '</div>' +
             '<a class="browse-btn" href="/browse.html?category=' + encodeURIComponent(row.category) + '&role=' + encodeURIComponent(row.role) + '"></a>';
-          card.querySelector(".cat").textContent = (CATEGORY_LABELS[row.category] || row.category) + " · " + (ROLE_LABELS[row.role] || row.role);
           card.querySelector(".loc").textContent = location;
-          card.querySelector(".status").textContent = st.label;
-          card.querySelector(".browse-btn").textContent = tr("browse_btn");
+          dashboardRows.set(card, row);
+          paintListing(card, row);
           list.appendChild(card);
         });
       }, function(){
@@ -662,60 +698,58 @@ if (window.top !== window.self) {
 })();
 </script>
 
-<script>
-(function(){
-  try {
-    var sid = localStorage.getItem("rotabo_sid");
-    if (!sid) { sid = (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + "-" + Math.random().toString(16).slice(2))); localStorage.setItem("rotabo_sid", sid); }
-    // Visitor country, read from Cloudflare's own trace endpoint on this
-    // origin -- no third-party geo service and no IP kept. Anything that
-    // is not a plain two-letter code (Tor reports "T1", a dev server has
-    // no Cloudflare in front of it) is stored as unknown. Cached for the
-    // session so only the first page load pays for the extra request.
-    function visitorCountry(){
-      var cached = null;
-      try { cached = sessionStorage.getItem("rotabo_geo"); } catch (e) {}
-      if (cached !== null) return Promise.resolve(cached || null);
-      return fetch("/cdn-cgi/trace", { cache: "no-store" })
-        .then(function(res){ return res.ok ? res.text() : ""; })
-        .then(function(txt){
-          var m = /(?:^|\n)loc=([A-Z]{2})(?:\r?\n|$)/.exec(txt || "");
-          var code = m ? m[1] : "";
-          try { sessionStorage.setItem("rotabo_geo", code); } catch (e) {}
-          return code || null;
-        })
-        .catch(function(){ return null; });
-    }
 
-    // The visits table stores the query string, and account.html is where
-    // a password-recovery link lands with its token in that query string.
-    // Analytics is not a place to write down credentials, so anything
-    // that looks like one is dropped before the row is sent. gclid stays:
-    // the paid/organic split is derived from it.
-    function safePath(){
-      try {
-        var u = new URL(location.href);
-        ["code","token","token_hash","access_token","refresh_token","otp","secret","password","email_otp"].forEach(function(k){ u.searchParams.delete(k); });
-        return u.pathname + (u.search || "");
-      } catch (e) { return location.pathname; }
-    }
 
-    visitorCountry().then(function(country){
-      fetch("https://auth.rotabo.app/rest/v1/site_visits", {
-        method: "POST",
-        headers: {
-          "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhcWZicHp3ZGdud2pvYWVkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMDkwMzgsImV4cCI6MjEwMTc4NTAzOH0.nds6gT2P32WT0wKoeCFAWuGLX3oipGKtvuU2mwdxi3w",
-          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhcWZicHp3ZGdud2pvYWVkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMDkwMzgsImV4cCI6MjEwMTc4NTAzOH0.nds6gT2P32WT0wKoeCFAWuGLX3oipGKtvuU2mwdxi3w",
-          "Content-Type": "application/json",
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({ path: safePath(), referrer: document.referrer || null, language: navigator.language || null, session_id: sid, country: country }),
-        keepalive: true
-      }).catch(function(){});
-    });
-  } catch (e) {}
-})();
-</script>
-
+<footer class="rotabo-site-footer" lang="en" dir="ltr">
+  <div>
+    <p data-footer-key="legal">Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.</p>
+    <div class="rotabo-footer-links">
+      <a href="https://rotabo.app/terms.html" data-footer-key="terms">Terms</a>
+      <a href="https://rotabo.app/privacy.html" data-footer-key="privacy">Privacy</a>
+      <a href="https://rotabo.app/#sponsor" data-footer-key="supporters">Supporters</a>
+      <a href="https://rotabo.app/afise.html" data-footer-key="posters">Posters</a>
+      <!--email_off--><a href="mailto:support@rotabo.app"><span data-footer-key="contact">Contact</span> <bdi dir="ltr">support@rotabo.app</bdi></a><!--email_on-->
+    </div>
+    <a class="rotabo-peerpush" href="https://peerpush.com/p/rotabo" target="_blank" rel="noopener"><img src="https://peerpush.com/p/rotabo/badge.png" alt="Rotabo on PeerPush" width="230" height="65" loading="lazy" decoding="async"></a>
+    <p class="rotabo-swiss-origin" lang="en" dir="ltr" translate="no"><svg viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#D52B1E"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Swiss made · Available worldwide</p>
+    <p dir="ltr" translate="no">© 2026 rotabo.app</p>
+<div class="mp-brands" id="mainPartnerBrands">
+      <a class="mp-brand mp-gift" href="https://gift.ceo" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/gift-mark.svg" width="40" height="40" alt="" loading="lazy" decoding="async">gift<b>.ceo</b></span>
+        <span class="mp-gc-tag">Only CEOs give here.</span>
+      </a>
+      <a class="mp-brand mp-topten" href="https://topten.one" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/topten-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">TopTen<b>.one</b></span>
+        <span class="mp-gc-tag">Be the one.</span>
+      </a>
+      <a class="mp-brand mp-selfies" href="https://selfies.lol" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/selfies-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">selfies<b>.lol</b></span>
+        <span class="mp-gc-tag">Make your campus impossible to ignore.</span>
+      </a>
+      <a class="mp-brand mp-selfish" href="https://selfish.now" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo mp-sn-logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="" loading="lazy" decoding="async">selfish<b>.now</b></span>
+        <span class="mp-gc-tag">Am I selfish for this?</span>
+      </a>
+      <a class="mp-brand mp-kissmyass" href="https://kissmyass.online" target="_blank" rel="noopener noreferrer">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/kissmyass.png" width="40" height="40" alt="" loading="lazy" decoding="async">kissmyass<b>.online</b></span>
+      </a>
+      <a class="mp-brand mp-autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/autosportevent-logo.png" alt="AutoSport Event" width="150" height="100" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">AutoSport Event</span>
+        <span class="mp-gc-tag">Motorsport events · Sibiu</span>
+      </a>
+      <a class="mp-brand mp-gemsstuebli" href="https://www.gemsstuebli.ch" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/gemsstuebli-logo.png" alt="Restaurant Gemsstübli" width="300" height="249" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">Gemsstübli</span>
+        <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
+      </a>
+    </div>
+    <div class="family-visit-meter" data-footer-visits="">
+  <span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span>
+  <span><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span>
+</div>
+<script defer src="/footer-visits.js?v=2b9c1156"></script>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Written by scripts/build-sw.mjs from a hash of everything precached below.
    Do not edit by hand: it was a number someone had to remember to raise, and
    for many deploys nobody did. */
-const CACHE_VERSION = "vb9efb61d59";
+const CACHE_VERSION = "vf2429759f2";
 const CACHE_NAME = "rotabo-cache-" + CACHE_VERSION;
 
 // Where Google tag gateway serves gtag.js and receives its measurement
@@ -23,6 +23,28 @@ const PRECACHE_URLS = [
   "/browse.html",
   "/business.html",
   "/afise.html",
+  "/market.css",
+  "/market.js",
+  "/language-menu.css",
+  "/language-menu.js",
+  "/site-footer.css",
+  "/footer-visits.js",
+  "/site-footer.js",
+  "/media/neighbourhood/hero.webp",
+  "/media/neighbourhood/tools.webp",
+  "/media/neighbourhood/move.webp",
+  "/media/neighbourhood/translator.webp",
+  "/media/neighbourhood/pets.webp",
+  "/media/neighbourhood/drive.webp",
+  "/media/neighbourhood/build.webp",
+  "/media/neighbourhood/home.webp",
+  "/media/neighbourhood/auto.webp",
+  "/media/neighbourhood/care.webp",
+  "/media/neighbourhood/learn.webp",
+  "/media/neighbourhood/stay.webp",
+  "/media/neighbourhood/other.webp",
+  "/media/neighbourhood/body.ttf",
+  "/media/neighbourhood/display.ttf",
   "/lang.js",
   "/bands.css",
   "/bands.js",
@@ -42,7 +64,8 @@ const PRECACHE_URLS = [
   "/icons/gift-mark.svg",
   "/icons/topten-mark.png",
   "/icons/selfies-mark.png",
-  "/icons/selfish-now-wordmark.png"
+  "/icons/selfish-now-wordmark.png",
+  "/icons/kissmyass.png"
 ].concat(LOCALE_CODES.map(function (code) {
   return "/locales/" + code + ".json";
 }));
@@ -194,7 +217,7 @@ self.addEventListener("fetch", function (event) {
   // and a half seconds, and offline it is served immediately, which is what
   // the cache was put there for. The fresh copy is stored either way, so the
   // slow path is still correct next time.
-  if (event.request.mode === "navigate") {
+  if (event.request.mode === "navigate" || /^\/legal\/(?:privacy|terms)-[a-z]{2}\.html$/.test(url.pathname)) {
     event.respondWith(retea_intai(event.request, url));
     return;
   }

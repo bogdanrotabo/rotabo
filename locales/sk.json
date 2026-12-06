@@ -610,6 +610,7 @@
     "box_line": "Postavte svoje meno za susedov, ktorí si pomáhajú. Od 100 CHF, jediná platba, a vaše meno je na zozname, len čo platba prejde."
   },
   "share": {
+    "instagram_hint": "Vložte odkaz do správy na Instagrame alebo do nálepky s odkazom vo svojom príbehu.",
     "title": "Zdieľať Rotabo",
     "copyLink": "Skopírovať odkaz"
   },
@@ -645,7 +646,7 @@
     "contact": "Pre iný formát, iný náklad alebo verziu v inom jazyku píšte na"
   },
   "footer": {
-    "legal": "Rotabo je technologická platforma. Vodiči sú nezávislí poskytovatelia, nie zamestnanci Rotabo.",
+    "legal": "Rotabo spája ľudí. Neposkytuje služby ponúkané v inzerátoch ani neúčtuje provízie z dohôd medzi používateľmi.",
     "terms": "Podmienky",
     "privacy": "Súkromie",
     "driver_terms": "Podmienky pre vodičov",
@@ -1183,5 +1184,101 @@
     "soul_p1": "Rotabo je miesto, kde sa nájdu dvaja ľudia: ten, kto potrebuje hodinu, pomocnú ruku, zručnosť alebo náradie, a ten, kto ich má. Nič väčšie ako to — a nič menšie ani, lebo takto sa väčšina vecí naozaj urobí.",
     "soul_p2": "Toto je prvý token, ktorý nesie meno Rotabo. Sám nikoho nespája; to robia ľudia. Nesie meno, a za tým menom stojí trhovisko, ktoré existuje, v tridsiatich ôsmich jazykoch, používané ľuďmi, ktorí slovo „token“ nikdy nevyslovia.",
     "soul_p3": "A to je všetko. Bez akéhokoľvek sľubu — len tá jedna vec, ktorú väčšina mincí nemá: niečo skutočné, na čo sa dá ukázať."
+  },
+  "neighbourhood": {
+    "title": [
+      "Opýtajte sa",
+      "suseda."
+    ],
+    "intro": "Vŕtačka na popoludnie. Pár rúk navyše pri sťahovaní. Na Rotabo napíšte, čo potrebujete alebo čo môžete ponúknuť, a spojte sa priamo s ľuďmi z okolia.",
+    "origin": "Vytvorené vo Švajčiarsku",
+    "caption": "Vŕtačka na popoludnie.",
+    "alt": "Pred dielňou podáva jeden sused druhému akumulátorovú vŕtačku.",
+    "ask": "Hľadám pomoc",
+    "give": "Môžem pomôcť",
+    "askText": "Napíšte, čo potrebujete, kde a kedy.",
+    "giveText": "Ponúknite svoj čas, podeľte sa o svoje zručnosti alebo niečo požičajte.",
+    "writeNeed": "Napísať žiadosť",
+    "writeOffer": "Napísať ponuku",
+    "explore": "Preskúmať kategórie",
+    "categories": "Kategórie",
+    "featured": "Prehľad podľa kategórií",
+    "all": "Všetkých 12 kategórií",
+    "examples": "Ako môže vyzerať inzerát",
+    "sampleNeed": "Príklad žiadosti",
+    "sampleOffer": "Príklad ponuky",
+    "useExample": "Použiť tento príklad",
+    "search": "Vyhľadať kategóriu",
+    "home": "Domov",
+    "sponsors": "Sponzori",
+    "privateContact": "Kontaktné údaje vidia iba osoby s príslušným oprávnením.",
+    "names": [
+      "Náradie",
+      "Sťahovanie",
+      "Preklady a tlmočenie",
+      "Zvieratá",
+      "Vodiči",
+      "Stavebné stroje",
+      "Opravy v domácnosti",
+      "Pomoc s autom",
+      "Náhradní starí rodičia",
+      "Výučba a doučovanie",
+      "Výmena ubytovania",
+      "Iné"
+    ],
+    "samples": [
+      [
+        "Potrebujem si požičať vŕtačku na pripevnenie dvoch políc.",
+        "Na víkend môžem požičať brúsku."
+      ],
+      [
+        "Hľadám niekoho s dodávkou na prevoz kresla.",
+        "Môžem pomôcť s prenášaním škatúľ."
+      ],
+      [
+        "Na dohodnuté stretnutie potrebujem tlmočníka.",
+        "Môžem vysvetliť obsah listu napísaného po anglicky."
+      ],
+      [
+        "Pri stanici sa mi stratila mačka. Nevidel ju niekto?",
+        "Pri parku som našiel psa s obojkom a hľadám jeho majiteľa."
+      ],
+      [
+        "Hľadám vodiča, ktorý ma odvezie domov mojím autom.",
+        "Cez víkend môžem šoférovať vaše auto."
+      ],
+      [
+        "Na práce v záhrade hľadám minibager s obsluhou.",
+        "Pracujem s minibagrom a môžem pomôcť s výkopom."
+      ],
+      [
+        "V kuchyni nám kvapká kohútik. Vie ho niekto opraviť?",
+        "Môžem pomôcť s montážou políc."
+      ],
+      [
+        "Auto neštartuje. Hľadám mechanika, ktorý príde ku mne.",
+        "Môžem pomôcť s výmenou kolesa po defekte."
+      ],
+      [
+        "Radi by sme spoznali niekoho na dôchodku, kto by si s nami a deťmi čítal rozprávky.",
+        "Som na dôchodku a rád si s deťmi a ich rodinou prečítam rozprávku."
+      ],
+      [
+        "Hľadám niekoho na precvičovanie konverzácie v nemčine.",
+        "Môžem ukázať základy práce s tabuľkovým procesorom."
+      ],
+      [
+        "Rád by som si na letný víkend s niekým vymenil byt.",
+        "Mám voľnú izbu a rád sa dohodnem na vzájomnom ubytovaní."
+      ],
+      [
+        "Na tvorivú dielňu potrebujeme čisté škatule.",
+        "Tvorivému krúžku môžem darovať zvyšky látok."
+      ]
+    ],
+    "installCard": "Nainštalovať aplikáciu",
+    "installText": "Otvorte Rotabo priamo z domovskej obrazovky.",
+    "posterText": "Bezplatné plagáty na tlač alebo zdieľanie vo formáte PDF.",
+    "installed": "Aplikácia Rotabo je nainštalovaná."
   }
 }

@@ -832,6 +832,7 @@
     "box_line": "Ponha o seu nome por trás de vizinhos que se ajudam. A partir de 100 CHF, um único pagamento, e o seu nome entra na lista assim que for confirmado."
   },
   "share": {
+    "instagram_hint": "Cole o link numa mensagem do Instagram ou no autocolante de ligação de uma história.",
     "title": "Partilhar o Rotabo",
     "copyLink": "Copiar a ligação"
   },
@@ -867,7 +868,7 @@
     "contact": "Para outro formato, outra tiragem ou uma versão noutra língua, escreve para"
   },
   "footer": {
-    "legal": "A Rotabo é uma plataforma tecnológica. Os condutores são prestadores independentes, não funcionários da Rotabo.",
+    "legal": "O Rotabo põe as pessoas em contacto. Não presta os serviços anunciados nem cobra comissões pelos acordos entre utilizadores.",
     "terms": "Termos",
     "privacy": "Privacidade",
     "driver_terms": "Termos para condutores",
@@ -1194,5 +1195,101 @@
     "soul_p1": "O Rotabo é um sítio onde duas pessoas se encontram: uma que precisa de uma hora, de uma ajuda, de um saber ou de uma ferramenta, e outra que a tem. Nada maior do que isso — e nada menor também, porque é assim que a maioria das coisas se faz de facto.",
     "soul_p2": "Este é o primeiro token a levar o nome Rotabo. Não liga ninguém; isso fazem-no as pessoas. O que ele leva é o nome, e por trás do nome há um mercado que existe, em trinta e oito línguas, usado por gente que nunca vai dizer a palavra «token».",
     "soul_p3": "É tudo. Sem promessa nenhuma — só a única coisa que a maioria das moedas não tem: algo real para apontar."
+  },
+  "neighbourhood": {
+    "title": [
+      "Pergunta a",
+      "um vizinho."
+    ],
+    "intro": "Um berbequim para uma tarde. Mais um par de mãos no dia da mudança. No Rotabo, podes dizer o que procuras ou o que tens para oferecer e falar diretamente com pessoas perto de ti.",
+    "origin": "Criado na Suíça",
+    "caption": "Um berbequim para uma tarde.",
+    "alt": "À porta de uma oficina, um vizinho empresta um berbequim sem fios a uma vizinha.",
+    "ask": "Preciso de uma mão",
+    "give": "Posso ajudar",
+    "askText": "Diz do que precisas, onde e quando.",
+    "giveText": "Oferece o teu tempo, algo que saibas fazer ou um objeto que possas emprestar.",
+    "writeNeed": "Escrever um pedido",
+    "writeOffer": "Escrever uma oferta",
+    "explore": "Explorar categorias",
+    "categories": "Categorias",
+    "featured": "Procurar por categoria",
+    "all": "As 12 categorias",
+    "examples": "Como pode ser um anúncio",
+    "sampleNeed": "Exemplo de pedido",
+    "sampleOffer": "Exemplo de oferta",
+    "useExample": "Usar este exemplo",
+    "search": "Pesquisar categorias",
+    "home": "Início",
+    "sponsors": "Patrocinadores",
+    "privateContact": "Os dados de contacto só estão visíveis para as pessoas com acesso autorizado.",
+    "names": [
+      "Ferramentas",
+      "Mudanças",
+      "Tradução e interpretação",
+      "Animais de companhia",
+      "Condutor para o teu carro",
+      "Máquinas de construção",
+      "Reparações em casa",
+      "Assistência automóvel",
+      "Avós de coração",
+      "Aulas e explicações",
+      "Férias e troca de casas",
+      "Outros"
+    ],
+    "samples": [
+      [
+        "Procuro um berbequim para montar duas prateleiras.",
+        "Posso emprestar a minha lixadora este fim de semana."
+      ],
+      [
+        "Procuro uma carrinha para ir buscar uma poltrona.",
+        "Posso ajudar a carregar caixas numa mudança."
+      ],
+      [
+        "Preciso de um intérprete para uma marcação.",
+        "Posso ajudar-te a perceber uma carta escrita noutra língua."
+      ],
+      [
+        "O meu gato desapareceu perto da estação.",
+        "Encontrei um cão com coleira."
+      ],
+      [
+        "Procuro alguém que me leve a casa no meu próprio carro.",
+        "Posso conduzir o teu carro este fim de semana."
+      ],
+      [
+        "Procuro uma miniescavadora com operador para trabalhos no jardim.",
+        "Faço trabalhos com a minha miniescavadora."
+      ],
+      [
+        "A torneira da cozinha está a pingar, alguém me pode ajudar?",
+        "Posso instalar prateleiras."
+      ],
+      [
+        "O meu carro não pega e procuro um mecânico que venha ao local.",
+        "Posso ajudar se tiveres um furo num pneu."
+      ],
+      [
+        "A nossa família procura uma pessoa reformada da vizinhança para lermos histórias em conjunto.",
+        "Estou na reforma e posso ler histórias às crianças na companhia da família."
+      ],
+      [
+        "Gostava de praticar conversação em alemão.",
+        "Posso ensinar-te o básico sobre folhas de cálculo."
+      ],
+      [
+        "Gostava de trocar de apartamento por um fim de semana no verão.",
+        "Tenho um quarto livre e proponho uma troca de estadias."
+      ],
+      [
+        "Precisamos de caixas de cartão limpas para uma oficina criativa.",
+        "Tenho retalhos de tecido para oferecer a um grupo de trabalhos manuais."
+      ]
+    ],
+    "installCard": "Instalar a aplicação",
+    "installText": "Abra o Rotabo a partir do ecrã inicial.",
+    "posterText": "Cartazes gratuitos para imprimir ou partilhar em PDF.",
+    "installed": "O Rotabo está instalado."
   }
 }

@@ -14,7 +14,7 @@
  * the coin except the address.
  *
  * So the address is also written into the markup, into three descriptions,
- * into the JSON-LD, and into the four outbound links under the buy button --
+ * into the JSON-LD, and into the chart and explorer links --
  * and because a string copied ten times is a string that goes stale in nine
  * of them, none of those are edited by hand. They are derived from
  * TOKEN.MINT, and --check fails the moment one of them disagrees.
@@ -47,9 +47,9 @@ if (MINT && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(MINT)) {
 
 const descPagina = MINT
   ? `The Rotabo token on Solana. Official contract address: ${MINT}. ` +
-    `Launched on pump.fun — how to buy it, and what it is and is not.`
+    `Launch information, market data and the public chain record.`
   : `The Rotabo token, launching on pump.fun on Solana. The official contract ` +
-    `address, how to buy it, and what it is and is not.`;
+    `address and launch information are published on this page.`;
 
 const descCard = MINT
   ? `Official contract address: ${MINT} — the Rotabo token, launched on ` +
@@ -66,7 +66,7 @@ const despre = MINT
     "@type": "Thing",
     "name": "Rotabo",
     "alternateName": "Rotabo token",
-    "url": "https://pump.fun/coin/${MINT}",
+    "url": "https://solscan.io/token/${MINT}",
     "identifier": {
       "@type": "PropertyValue",
       "propertyID": "Solana contract address",
@@ -98,13 +98,10 @@ const REGULI = [
   ["addrV",
    /<div class="v" id="addrV">[^<]*<\/div>/g,
    `<div class="v" id="addrV">${MINT}</div>`],
-  /* The four links under the buy button. Each one is the mint again, in a
+  /* Each chart or explorer link includes the mint in a
      URL shape somebody else decided, which is exactly the kind of string
      that gets copied once and then goes stale. The block is hidden without
      a mint: before a coin exists there is nothing on the other end. */
-  ["Jupiter link",
-   /href="https:\/\/jup\.ag\/tokens\/[^"]*"/g,
-   `href="https://jup.ag/tokens/${MINT}"`],
   ["DexScreener link",
    /href="https:\/\/dexscreener\.com\/solana\/[^"]*"/g,
    `href="https://dexscreener.com/solana/${MINT}"`],

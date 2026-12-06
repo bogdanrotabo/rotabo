@@ -1,37 +1,17 @@
 /*
- * Rotabo viewer access: shared "unlock full access" flow used by the
- * homepage list and browse.html. Nothing about the people here is free:
- * the list itself (browse_public) and their phone / address / description
- * (get_listing_details / get_listing_details_by_id) are all SECURITY
- * DEFINER functions that answer only for a verified email holding active
- * paid access (viewer_access). browse_count -- a bare headcount, no names
- * -- is all a stranger gets. Payment reuses the SAME two Stripe Payment
- * Links as listings, told apart by client_reference_id = "viewer-<token>".
+ * The directory shows a public headcount. Its RPCs serve listing rows and
+ * contact details only to verified viewers with existing access.
  */
 (function () {
   if (!window.supabase) return;
   var SUPABASE_URL = "https://auth.rotabo.app";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhcWZicHp3ZGdud2pvYWVkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMDkwMzgsImV4cCI6MjEwMTc4NTAzOH0.nds6gT2P32WT0wKoeCFAWuGLX3oipGKtvuU2mwdxi3w";
   var FUNCTIONS_URL = SUPABASE_URL + "/functions/v1";
-  var TIER_LINKS = {
-    "1": "https://buy.stripe.com/bJedR2eZo5ANe10b8w0co0b",
-    "12": "https://buy.stripe.com/6oU6oA18y8MZ9KKgsQ0co0c"
-  };
   var sb = window.__rotaboSupabaseClient || (window.__rotaboSupabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { fetch: function (u, o) { return fetch(u, Object.assign({}, o, { cache: "no-store" })); } }
   }));
 
-  // Reuse the site's existing verified-email token (also set by the
-  // listing forms), valid ~29 min after a successful email verification.
-  // With site data blocked (Safari "Block All Cookies", Chrome's
-  // per-site block, a sandboxed iframe) every setItem throws and every
-  // getItem comes back empty, so a token that was just verified vanished
-  // between one step of the modal and the next: toPayment re-read it
-  // from storage, got null, and sent the buyer back to the email box --
-  // forever, with the Stripe buttons unreachable. Keeping the live
-  // credential in memory costs nothing when storage works and is the
-  // only thing that works when it does not. It dies with the page,
-  // which is exactly the lifetime such a browser is asking for.
+  // Keep newly verified credentials in memory when browser storage is blocked.
   var memToken = null;    // freshly verified email token
   var memSession = null;  // viewer session minted from it
 
@@ -48,6 +28,8 @@
     return null;
   }
   function storeToken(email, token) {
+    var session = getSession();
+    if (session && session.email.toLowerCase() !== email.toLowerCase()) clearSession();
     var until = Date.now() + 29 * 60000;
     memToken = { token: token, email: email, until: until };
     // Guarded: with storage denied the token simply lives only as long
@@ -84,10 +66,7 @@
   // Whichever credential is currently good: the long session first.
   function getCredential() { return getSession() || getToken(); }
 
-  // The "a checkout just started" marker, read by justPaid() and by
-  // browse.html to know not to quote a price at someone mid-payment.
-  // It has to be cleared the moment access is confirmed, on every path
-  // that confirms it.
+  // A checkout started before viewer sales were paused can still return here.
   function clearPaidStamp() {
     try { localStorage.removeItem("rotabo_viewer_paid_at"); } catch (e) {}
   }
@@ -95,7 +74,10 @@
   // Swap a fresh verified-email token for a session. Best effort -- if it
   // fails the viewer simply keeps using the short token as before.
   function startSession(tok) {
-    if (!tok || getSession()) return Promise.resolve();
+    var session = getSession();
+    if (!tok || (session && session.token === tok.token)) return Promise.resolve();
+    // A fresh verification can restore an account whose saved session has expired.
+    if (session) clearSession();
     return sb.rpc("viewer_start_session", { p_token: tok.token }).then(function (r) {
       var row = r && r.data && (Array.isArray(r.data) ? r.data[0] : r.data);
       if (!row || !row.session_token) return;
@@ -112,21 +94,17 @@
     }).catch(function () { /* keep the short token */ });
   }
 
-  function T(key, def, vars) {
-    var d = window.__dict;
-    var val = def;
-    if (d && d.viewer && d.viewer[key] != null) val = d.viewer[key];
+  function T(key, def, vars, section) {
+    var dict = window.__dict;
+    var group = dict && dict[section || "viewer"];
+    var val = (group && group[key]) || def;
     if (vars) { Object.keys(vars).forEach(function (k) { val = val.split("{" + k + "}").join(vars[k]); }); }
     return val;
   }
   var STR = {
-    title: ["title", "Unlock full access"],
-    // Cheie noua, nu textul vechi tradus: din 23 august cei 2 franci
-    // deschid tot site-ul, nu categoria rasfoita. Cele 38 de locale au
-    // inca traducerea veche, care spune "aceasta categorie" -- daca as fi
-    // pastrat cheia, fiecare neenglez ar fi citit o minciuna despre ce
-    // cumpara. Asa citeste englezeste pana traduc, ceea ce e mai putin rau.
-    intro: ["intro_all", "One payment opens the whole site: see who is here in every category, with their phone numbers and addresses, and contact anyone."],
+    title: ["title", "My account", "account_page"],
+    login: ["login_btn", "Log in", "account_page"],
+    intro: ["privateContact", "Contact details are available to people with existing access.", "neighbourhood"],
     email_ph: ["email_placeholder", "your@email.com"],
     send: ["send_btn", "Send code"],
     // Signing in with Google skips the code and the password both, and it
@@ -141,23 +119,7 @@
     code_ph: ["code_placeholder", "6-digit code"],
     verify: ["verify_btn", "Verify"],
     sent: ["code_sent", "We sent a code to {email}."],
-    choose: ["choose", "Choose your access:"],
-    // tier1 (1 CHF for a month) is no longer offered -- since 2026-08-22
-    // there is a single tier. The string stays defined, and translated in
-    // all 38 locales, so restoring the two-tier modal is one line in
-    // stepPay rather than another pass over the locale files.
-    tier1: ["tier1", "1 CHF — 1 month"],
-    tier12: ["tier12", "2 CHF — 1 year"],
-    // Shown instead of the price when the visitor has no listing of their
-    // own. Rotabo has the supply problem every marketplace starts with,
-    // and someone who wants to see the list is exactly the person who
-    // should be on it: listing is free, so this costs them a minute, not
-    // a franc.
-    need_title: ["need_listing_title", "First put yourself on the list — it is free"],
-    need_body: ["need_listing_body", "Rotabo shows you who is here once you are here too. Publishing your own listing costs nothing and takes a minute: say what you need, or what you can do. Then come back and unlock the full list."],
     need_btn: ["need_listing_btn", "Add my free listing"],
-    localcur: ["local_currency", "Charged in your local currency."],
-    paynote: ["pay_note", "After paying, come back to this page — everyone here becomes visible."],
     unlocked: ["unlocked", "Access unlocked — details are now visible."],
     err_email: ["err_email", "Please enter a valid email."],
     err_code: ["err_code", "Invalid or expired code."],
@@ -180,7 +142,7 @@
     err_pw_wrong: ["err_pw_wrong", "That password does not match this email."],
     forgot: ["forgot_pw", "Forgotten your password?"]
   };
-  function t(k, vars) { var s = STR[k]; return T(s[0], s[1], vars); }
+  function t(k, vars) { var s = STR[k]; return T(s[0], s[1], vars, s[2]); }
 
   // ----- modal -----
   var overlay, box, onUnlock;
@@ -205,7 +167,6 @@
       ".rv-btn.google[disabled]{opacity:.6;cursor:default;}" +
       ".rv-or{display:flex;align-items:center;gap:10px;margin:2px 0 12px;color:#9a86a6;font-size:.85rem;}" +
       ".rv-or::before,.rv-or::after{content:'';flex:1;height:1px;background:#eadcf2;}" +
-      ".rv-btn.tier{background:#f3e6f8;color:#7c2d9c;border:1px solid #e2c3ee;}" +
       ".rv-close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.6rem;line-height:1;color:#8a7a94;cursor:pointer;}" +
       ".rv-err{color:#b23f78;font-weight:600;font-size:.9rem;margin:0 0 10px;display:none;}" +
       ".rv-err.show{display:block;}" +
@@ -226,19 +187,28 @@
     overlay.querySelector(".rv-close").addEventListener("click", close);
     overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
   }
-  // Which category this modal is selling, since 2026-08-22: access is
-  // bought one category at a time, not for the whole site. browse.html
-  // passes the category it is showing. Null means "no category context"
-  // -- the modal then asks only whether the visitor has access to
-  // anything at all, which is all it can honestly check.
+  // Check the category when provided, including legacy category-specific access.
   var activeCategory = null;
+  var resumedSignIn = false;
+  function justSignedIn() {
+    var marker = null;
+    try {
+      marker = sessionStorage.getItem("rotabo_viewer_oauth");
+      if (marker) sessionStorage.removeItem("rotabo_viewer_oauth");
+    } catch (e) {}
+    if (marker) resumedSignIn = true;
+    return !!marker;
+  }
   function open(cb, category) {
     if (!overlay) build();
     onUnlock = cb || null;
     activeCategory = category || null;
     overlay.classList.add("open");
     var tok = getCredential();
-    if (tok) { stepAccessCheck(tok); return; }
+    // An intentional Google sign-in may have selected a different account.
+    var fromSignIn = resumedSignIn || justSignedIn();
+    resumedSignIn = false;
+    if (tok && !fromSignIn) { stepAccessCheck(tok); return; }
     // Logat, dar fara credential in browserul asta. Asta e tot rostul
     // contului: sesiunea se preschimba in token de vizionare fara sa mai
     // treaca prin email. Inainte, al doilea telefon cerea iar un cod
@@ -379,30 +349,16 @@
       }).catch(function () { btn.disabled = false; stepAccessCheck(tok); });
     });
   }
+  function accessFor(tok, category) {
+    return category
+      ? sb.rpc("viewer_has_access_for", { p_token: tok.token, p_category: category })
+      : sb.rpc("viewer_has_access", { p_token: tok.token });
+  }
   function stepAccessCheck(tok) {
     box.innerHTML = '<h3>' + esc(t("title")) + '</h3><p>…</p>';
-    // Ask the same question the list itself asks. browse_public gates on
-    // viewer_has_access_for, so that is what decides whether this modal's
-    // "unlocked" turns into rows on the page behind it -- and checkAccess()
-    // and the confirmation poll below already ask it that way.
-    //
-    // Since 23 August one payment opens every category for a year, so every
-    // access row carries '*' and the two questions answer alike. That is
-    // the reason to prefer the narrower one rather than to drop it: if a
-    // category-specific row is ever written again, the global question
-    // would announce "unlocked" and mint a session over a list that stays
-    // empty, which is the exact failure the rest of this file is built to
-    // avoid. With no category in hand there is nothing narrower to ask.
-    var accessRpc = activeCategory
-      ? sb.rpc("viewer_has_access_for", { p_token: tok.token, p_category: activeCategory })
-      : sb.rpc("viewer_has_access", { p_token: tok.token });
-    accessRpc.then(function (r) {
+    // Use the same category permission as the directory.
+    accessFor(tok, activeCategory).then(function (r) {
       if (r && r.data === true) {
-        // The webhook usually lands before the buyer gets back, and this
-        // branch forgot to clear the "just paid" stamp -- so for the next
-        // three minutes justPaid() stayed true and every browse.html load
-        // repainted the locked card, prices and all, at someone who had
-        // just paid, then flashed the modal over it.
         clearPaidStamp();
         // Access confirmed: mint the long session before showing success,
         // so the next visit needs no emailed code.
@@ -411,81 +367,27 @@
           if (onUnlock) onUnlock();
         });
       } else if (r && r.error) {
-        // A flaky network or a server hiccup is not "you have not paid".
-        // This used to fall through to toPayment(), which wiped the
-        // 30-day session and showed the Stripe tiers to someone who had
-        // already bought access -- one bad request away from a double
-        // charge. Keep the session and offer a retry instead.
         stepError(tok);
-      } else toPayment();
+      } else if (window.RotaboViewer.justPaid()) {
+        stepConfirming(tok, 0);
+      } else {
+        // A denial for one category must not discard access to another.
+        stepPrivate();
+      }
     }).catch(function () { stepError(tok); });
 
-    // No access (or it lapsed). Any session we hold is worthless now, and
-    // the checkout's client_reference_id must carry a verified-email token
-    // -- that is what the Stripe webhook looks up to know who paid. With a
-    // session token there it would find nothing and fall back to whatever
-    // address Stripe collected. So drop the session and, if there is no
-    // fresh verified token, send them back through the emailed code.
-    function toPayment() {
-      // Just back from a viewer checkout? Stripe's webhook can land a few
-      // seconds after the browser does, and in that window "no access"
-      // is really "not yet". Showing the tiers again here is how someone
-      // pays twice -- so poll for the access row first.
-      var paidAt = 0;
-      try { paidAt = parseInt(localStorage.getItem("rotabo_viewer_paid_at") || "0", 10); } catch (e) {}
-      if (paidAt && Date.now() - paidAt < 3 * 60000) { stepConfirming(tok, 0); return; }
-      clearSession();
-      // getToken() answers from memory first now, so a browser that
-      // refuses storage arrives here holding the token it just verified
-      // instead of null -- which used to bounce the buyer back to the
-      // email box on every attempt, with the Stripe buttons unreachable.
-      // `tok` is the belt to that braces: it is the credential this
-      // check was called with.
-      var verified = getToken() || tok;
-      if (!verified) { stepEmail(tok.email || ""); return; }
-      // Since 2026-08-22 the list is only sold to people who are on it.
-      // viewer_is_registered resolves the token to an email the same way
-      // viewer_email_for_token does and answers whether that address is on
-      // the site at all -- a live listing on the private side, or a live
-      // company registration on the business side.
-      //
-      // It used to ask viewer_has_listing, which only knows about listings.
-      // The moment companies got their own table that became wrong: a firm
-      // that had just registered was told to go and publish the listing it
-      // had already published, and could not reach the price at all.
-      //
-      // A network failure must not block a sale, so anything other than a
-      // clear false falls through to the price -- the gate is there to
-      // steer, not to punish.
-      sb.rpc("viewer_is_registered", { p_token: verified.token }).then(function (r) {
-        if (r && !r.error && r.data === false) stepNeedListing(verified);
-        else stepPay(verified);
-      }).catch(function () { stepPay(verified); });
-    }
-    // A checkout that Stripe has taken the money for but whose webhook is
-    // still in flight. Poll for the access row rather than quoting the
-    // price again -- the one thing that must never happen here is showing
-    // the tier buttons to somebody who has already paid, because
-    // grant_viewer_access simply stacks the months and the second
-    // payment buys nothing they wanted.
+    // A visitor can still return from a checkout started before the pause.
     var CONFIRM_TRIES = 60;   // ~3 minutes, matching the justPaid window
     function stepConfirming(tok, tries) {
       box.innerHTML = '<h3>' + esc(t("title")) + '</h3><p>' + esc(t("confirming")) + '</p>';
       setTimeout(function () {
-        var poll = activeCategory
-          ? sb.rpc("viewer_has_access_for", { p_token: tok.token, p_category: activeCategory })
-          : sb.rpc("viewer_has_access", { p_token: tok.token });
-        poll.then(function (r) {
+        accessFor(tok, activeCategory).then(function (r) {
           if (r && r.data === true) {
             clearPaidStamp();
             startSession(tok).then(function () { stepSuccess(); if (onUnlock) onUnlock(); });
           } else if (tries < CONFIRM_TRIES) {
             stepConfirming(tok, tries + 1);
           } else {
-            // Three minutes and still no access row. This used to fall
-            // through to the tiers, inviting a second payment for a
-            // checkout that had very likely succeeded; a retry button
-            // costs the buyer a tap and cannot cost them a franc.
             stepError(tok);
           }
         }).catch(function () {
@@ -494,70 +396,15 @@
       }, tries === 0 ? 0 : 3000);
     }
   }
-  // "1 CHF" is meaningless to someone who has never held a franc, so each
-  // tier carries a rough local equivalent -- USD when the local currency
-  // is unknown. Empty only for Swiss visitors; see fx.js.
-  function withApprox(label, chf) {
-    var a = window.RotaboFx ? window.RotaboFx.approx(chf) : "";
-    return a ? label + "  " + a : label;
-  }
-
-  // The dead end that is not a dead end: no listing of their own, so
-  // there is nothing to sell them yet. Sends them to the homepage forms,
-  // which since 2026-08-22 publish for free, and leaves the modal behind.
-  function stepNeedListing(tok) {
-    box.innerHTML =
-      '<h3>' + esc(t("need_title")) + '</h3>' +
-      '<p>' + esc(t("need_body")) + '</p>' +
-      // #categories, not #add: there is no #add anchor on the homepage,
-      // so that link quietly landed people at the top of the page. The
-      // category tiles are what open the listing forms.
-      '<a class="rv-btn solid" href="/#categories">' + esc(t("need_btn")) + '</a>';
-  }
-
-  var lastPayTok = null;
-  function stepPay(tok) {
-    lastPayTok = tok;
-    var q = "?client_reference_id=" + encodeURIComponent("viewer-" + tok.token) + "&prefilled_email=" + encodeURIComponent(tok.email);
+  function stepPrivate() {
     box.innerHTML =
       '<h3>' + esc(t("title")) + '</h3>' +
-      '<p>' + esc(t("choose")) + '</p>' +
-      // One tier since 2026-08-22. The 1 CHF month is still a live Stripe
-      // Payment Link and TIER_LINKS still carries it, so putting the
-      // second button back is one line.
-      '<a class="rv-btn tier" data-chf="2" href="' + TIER_LINKS["12"] + q + '">' + esc(withApprox(t("tier12"), 2)) + '</a>' +
-      // Prices are quoted in CHF, but Stripe's Adaptive Pricing is always
-      // on for Payment Links, so a buyer abroad is billed in their own
-      // currency. Saying so keeps the CHF figure honest without the site
-      // having to carry live exchange rates.
-      '<p style="font-size:.85rem;margin-top:6px;">' + esc(t("localcur")) + '</p>' +
-      '<p style="font-size:.85rem;margin-top:6px;">' + esc(t("paynote")) + '</p>';
-    // The token baked into these hrefs dies ~30 minutes after the email
-    // was verified, and the webhook resolves the buyer through it. A
-    // checkout opened from a dead link can end up credited to whatever
-    // address Stripe collects instead of the verified one -- so re-check
-    // at click time and route back through the emailed code instead.
-    Array.prototype.forEach.call(box.querySelectorAll("a.rv-btn.tier"), function (a) {
-      a.addEventListener("click", function (e) {
-        // Same reason as toPayment: with storage denied getToken() used
-        // to be null here too, so the tier link cancelled its own click
-        // and the purchase could never start. tok is the credential the
-        // pay step was rendered with, and it is what the href carries.
-        if (!getToken() && !tok) { e.preventDefault(); stepEmail(""); return; }
-        // Stripe returns every checkout to one fixed page (after-payment
-        // .html), which forwards by rotabo_last_listing -- the page of a
-        // listing this buyer may have created weeks ago. Leave a note so
-        // a viewer purchase comes back HERE instead.
-        // data-chf is what this tier costs; after-payment.html reports it
-        // as the purchase value, since Stripe's return URL carries none.
-        try { localStorage.setItem("rotabo_return_to", location.pathname + location.search); localStorage.setItem("rotabo_viewer_paid_at", String(Date.now())); localStorage.setItem("rotabo_paid_value", a.getAttribute("data-chf") || "1"); localStorage.setItem("rotabo_paid_id", "viewer-" + tok.token.slice(0, 24)); } catch (err) {}
-        // Aici se scria, inainte de checkout, categoria pentru care se
-        // plateste, si redirectul astepta scrierea. Nu mai are ce sa scrie:
-        // plata deschide toate categoriile. Link-ul navigheaza direct, si
-        // dispare si intarzierea de pana la 2,5 secunde dintre click si Stripe.
-      });
-    });
+      '<p>' + esc(t("intro")) + '</p>' +
+      '<a class="rv-btn solid" href="/#categories">' + esc(t("need_btn")) + '</a>' +
+      '<button type="button" class="rv-btn" id="rvSignIn">' + esc(t("login")) + '</button>';
+    box.querySelector("#rvSignIn").addEventListener("click", function () { stepEmail(); });
   }
+
   // The listing itself is gone -- expired or deleted after the page
   // rendered. Before this step existed, reveal() treated "access valid
   // but zero rows" as "locked" and re-opened the modal, whose access
@@ -588,16 +435,6 @@
     box.innerHTML = '<h3>' + esc(t("title")) + '</h3><p class="rv-ok">' + esc(t("unlocked")) + '</p>';
     setTimeout(close, 1400);
   }
-  // Redraw an open payment step when fx.js changes the currency or the
-  // day's rates arrive after the tiers were first drawn -- otherwise the
-  // modal can disagree with the hint visible on the page behind it.
-  if (window.RotaboFx && window.RotaboFx.onChange) {
-    window.RotaboFx.onChange(function () {
-      if (overlay && overlay.classList.contains("open") && lastPayTok && box.querySelector("a.rv-btn.tier")) {
-        stepPay(lastPayTok);
-      }
-    });
-  }
   function showErr(msg) { var e = box.querySelector("#rvErr"); if (e) { e.textContent = msg; e.classList.add("show"); } }
 
   function post(body) {
@@ -609,30 +446,16 @@
   // ----- public API -----
   window.RotaboViewer = {
     hasToken: function () { return !!getCredential(); },
-    // Does the credential on this device hold paid access right now?
-    // A transient failure answers false: the caller shows its locked
-    // state, whose button re-opens the modal, and stepAccessCheck there
-    // is the one place that tells "has not paid" from "could not tell".
-    // Pass the category the page is showing: access is sold one category
-    // at a time, so the global question would unlock a page nothing was
-    // bought for. Without one, it answers "has paid for anything".
+    // A failed check keeps the directory private and lets the viewer retry.
     checkAccess: function (category) {
       var tok = getCredential();
       if (!tok) return Promise.resolve(false);
-      var rpc = category
-        ? sb.rpc("viewer_has_access_for", { p_token: tok.token, p_category: category })
-        : sb.rpc("viewer_has_access", { p_token: tok.token });
-      return rpc
+      return accessFor(tok, category)
         .then(function (r) { return !!(r && r.data === true); })
         .catch(function () { return false; });
     },
-    // browse_public answers nothing without this -- the list of who is
-    // here is part of what the payment buys, not just the phone number.
     token: function () { var tok = getCredential(); return tok ? tok.token : null; },
-    // Just back from a viewer checkout? Stripe's webhook can land a few
-    // seconds after the browser does, and in that window "no access" is
-    // really "not yet" -- so a page finding no access should hand over
-    // to the modal, which polls, rather than quoting the price again.
+    // Resume a previously initiated payment while the webhook confirms access.
     justPaid: function () {
       var at = 0;
       try { at = parseInt(localStorage.getItem("rotabo_viewer_paid_at") || "0", 10); } catch (e) {}
@@ -643,25 +466,16 @@
     // at the locked card again, signed in, wondering what happened. The
     // marker is read once and cleared: re-opening on a later reload would
     // be worse than not re-opening at all.
-    justSignedIn: function () {
-      var v = null;
-      try {
-        v = sessionStorage.getItem("rotabo_viewer_oauth");
-        if (v) sessionStorage.removeItem("rotabo_viewer_oauth");
-      } catch (e) {}
-      return !!v;
-    },
+    justSignedIn: justSignedIn,
     open: open,
     // Reveal what is behind the gate. opts: {id} or {number} for a listing,
-    // {company: id} for a company; onDetails(rows), onLocked().
-    //
-    // One path for both, because it is one gate: registered, then paid for
-    // the category, then the details. A second copy of this would be a
-    // second place for the two to drift apart, and the thing that must not
-    // drift is which side of a paywall somebody is on.
+    // {company: id} for a company; optional category, onDetails(rows), onLocked().
     reveal: function (opts) {
       var tok = getCredential();
-      if (!tok) { open(function () { window.RotaboViewer.reveal(opts); }); return; }
+      if (!tok || resumedSignIn || justSignedIn()) {
+        open(function () { window.RotaboViewer.reveal(opts); }, opts.category);
+        return;
+      }
       var call = opts.company
         ? sb.rpc("company_details_by_id", { p_id: opts.company, p_token: tok.token })
         : opts.id
@@ -683,12 +497,14 @@
         // modal for the second case used to loop forever -- the access
         // check succeeded, onUnlock re-ran reveal, zero rows again. Ask
         // which case it is, once, and only re-open for the first.
-        sb.rpc("viewer_has_access", { p_token: tok.token }).then(function (a) {
-          if (a && a.data === true) stepGone();
-          else open(function () { window.RotaboViewer.reveal(opts); });
+        accessFor(tok, opts.category).then(function (a) {
+          if (a && a.error) stepError(tok);
+          else if (a && a.data === true) stepGone();
+          else open(function () { window.RotaboViewer.reveal(opts); }, opts.category);
           if (opts.onLocked) opts.onLocked();
         }).catch(function () { if (opts.onLocked) opts.onLocked(); });
       }).catch(function () { if (opts.onLocked) opts.onLocked(); });
     }
   };
 })();
+

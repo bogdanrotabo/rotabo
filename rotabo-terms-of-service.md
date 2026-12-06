@@ -1,107 +1,83 @@
-# Rotabo — Terms of Service (Draft)
+# Terms of Service
 
-**Last updated: August 2026**
+4 December 2026
 
-Welcome to Rotabo. Please read these Terms carefully before using the platform. By creating an account, making a contribution, or using Rotabo in any way, you agree to these Terms.
-
----
+These terms apply to people and businesses using Rotabo to post requests or offers, contact one another or sponsor the platform.
 
 ## 1. What Rotabo Is — and What It Is Not
 
-Rotabo is a **technology platform** operated from Switzerland that connects people who should not drive (because of alcohol or other impairing substances) with independent drivers willing to drive the client's own car.
+Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.
 
-Rotabo is **not**:
-- a transport company, taxi service, or ride-hailing operator;
-- an employer, agent, or representative of any driver;
-- a party to any agreement between a client and a driver;
-- a guarantor that any ride will take place, be completed, or be carried out in any particular way.
+## 2. Definitions
 
-Rotabo's role ends at the moment of connection. Everything that happens after two users are connected — pickup, route, fare, payment, and the ride itself — is arranged and carried out **exclusively between the client and the driver**, at their own responsibility.
+A listing is a request or an offer. A Rotabo number identifies a member. A sponsor is a person or business that chooses to support the platform.
 
-## 2. The Cause
+## 3. How the Platform Works
 
-Rotabo exists to support one cause: **no one should drive under the influence of alcohol or other impairing substances when a safer way home exists.** All contributions made through the platform are voluntary donations in support of this cause.
+Choose a category and say what you need or offer. Verify your email to publish your listing for free. Listings currently run for 12 months. Users agree directly on price, payment and how to carry out their arrangement.
 
-## 3. Definitions
+Public listings may show a first name, Rotabo number, category, role, city and country. Phone numbers, email addresses, street addresses and private notes are shown only to people with authorized access.
 
-- **Client ("A")** — a person requesting a driver through the platform.
-- **Driver ("B")** — an independent person offering to drive a client's car.
-- **Sponsor ("C")** — a person or business making a voluntary sponsorship donation to support the cause.
-- **Contribution** — a voluntary, one-time platform support donation of 10% of the estimated ride value (for clients and drivers) or a fixed sponsorship amount (for sponsors).
+**Listings are published exactly as their author writes them, at that author's sole responsibility.** The one-time code sent to your email address confirms only that the address works and that whoever submitted the listing can read mail sent to it. It confirms nothing else. Rotabo does not check, approve, moderate before publication, or vouch for any name, phone number, address, qualification, price, claim, or intention in any listing, and it never becomes Rotabo's statement by being displayed.
 
-## 4. Contributions Are Voluntary Donations — No Refunds
+Rotabo makes the connection and nothing more. Everyone using it is expected to **use their own judgement** — to ask questions, to verify what matters to them before agreeing to anything, and to walk away from anything that does not look right — and to **obey the law that applies to them**, in their own country and in whatever they are offering or asking for. Nobody is exempt from either of those because a listing appeared on Rotabo.
 
-All contributions made through Rotabo are **voluntary donations to the cause** described in Section 2. They are **not** payments for a guaranteed service.
+If you see a listing that is false, unlawful, or harmful, write to [support@rotabo.app](mailto:support@rotabo.app). Rotabo reads such reports and may remove a listing or block a user (see Section 9), but it has no duty to detect such a listing on its own, and its ability to act is limited to what is on the platform.
 
-**No contribution is refundable, under any circumstances.** This includes, without limitation:
-- a client whose request is not accepted by any driver;
-- a client who cancels a request;
-- a ride that does not take place, is interrupted, or is not completed after connection;
-- any disagreement between client and driver after connection.
+## 4. Free listings and commissions
 
-By contributing, you acknowledge that you are supporting the cause regardless of the outcome of your individual request.
+Posting requests and offers is free. Rotabo charges no commission and does not collect or forward money between users. New paid contact-access plans are currently unavailable. Previously granted access continues under its original terms.
 
-## 5. How the Platform Works
+## 5. Driver Self-Declaration
 
-**For clients (A):**
-1. A client submits a ride request and makes a contribution to activate the search.
-2. The request becomes visible to available drivers.
-3. When a driver accepts (by making their own contribution), the two are connected and exchange contact details.
-4. The remaining fare (approximately 90% of the ride value) is agreed and settled **directly between client and driver**, in cash or by card, outside the platform.
+Rotabo does **not** verify driving licences, driving records, insurance coverage, or the identity of anyone offering to drive under the Drive category.
 
-**For drivers (B):**
-1. Browsing open requests is free.
-2. To accept a request, a driver makes a contribution of 10% of the ride value. The first driver to contribute secures the ride exclusively.
-3. After connection, the driver arranges pickup and all ride details directly with the client.
+Every user listing themselves as a driver declares, on their own sole responsibility, that they:
 
-**After connection:** Rotabo does not monitor, verify, or supervise whether or how the ride takes place. The platform's involvement ends at connection.
-
-## 6. Driver Self-Declaration
-
-Rotabo does **not** verify driving licences, driving records, insurance coverage, or the identity of drivers beyond basic account information.
-
-Every driver declares, on their own sole responsibility, that they:
 - hold a valid driving licence for the relevant vehicle categories;
 - are legally permitted to drive in the country where they offer rides;
 - will never accept or perform a ride while impaired by alcohol, drugs, or any other substance;
-- understand that they drive entirely at their own responsibility and that of the client.
+- understand that they drive entirely at their own responsibility and that of the person whose car it is.
 
-Clients acknowledge that any information displayed about a driver (including "driving since" year) is **self-declared and unverified**.
+Anyone browsing acknowledges that any information shown about a driver, or about any other listing, is **self-declared by the user and unverified by Rotabo**.
+
+## 6. Categories Involving Children or Vulnerable People
+
+Some categories (for example Care and Learn) may involve arrangements where children, elderly people, or other vulnerable people are present or directly involved, even though only adults may hold a Rotabo listing (see Section 12). Rotabo does not vet, screen, or background-check any user for suitability around children or vulnerable people. Anyone arranging such help is solely responsible for deciding whether, and how, to proceed, and for any supervision or safeguards they consider necessary.
 
 ## 7. Insurance and Legal Compliance
 
-Clients and drivers are solely responsible for:
-- ensuring that the client's vehicle insurance covers a third-party driver, where required;
-- complying with all traffic laws, licensing requirements, and local regulations applicable to them;
+Users are solely responsible for:
+
+- ensuring adequate insurance for anything arranged (for example, that a vehicle's insurance covers a third-party driver, where required);
+- complying with all licensing, safety, and local regulations applicable to what they are offering or requesting;
 - any taxes or declarations arising from amounts settled directly between them.
 
 Rotabo provides no insurance of any kind.
 
 ## 8. Sponsors
 
-Sponsorships (Bronze, Silver, Gold, Platinum) are **one-time voluntary donations** to the cause. In gratitude, Rotabo may display the sponsor's name (and, for businesses, address and map location) on the supporters list. This display is a gesture of thanks, not a purchased advertising service, and Rotabo may reasonably format, position, or update it. Sponsorship donations are non-refundable.
-
-Sponsors choose how they appear: as a business (name, address, map pin), as a private supporter (name, country, city), or anonymously.
+Sponsorship is voluntary. The only new payments Rotabo offers are one-time sponsorships. Sponsors choose a tier, review the amount in Swiss francs and confirm payment with Stripe. The chosen display name and optional website may appear publicly. Payment questions, including duplicate charges, can be sent to [support@rotabo.app](mailto:support@rotabo.app). Mandatory consumer rights apply.
 
 ## 9. Acceptable Use
 
 You agree not to:
-- use the platform while providing false information (including licence declarations);
+
+- submit false information in a listing, including self-declarations;
 - harass, threaten, or endanger other users;
 - use the platform for any unlawful purpose;
-- attempt to circumvent, copy, or interfere with the platform's operation.
+- attempt to circumvent, scrape, copy, or interfere with the platform's operation.
 
-Rotabo may suspend or remove any account at its discretion to protect users or the platform.
+Rotabo may remove any listing or block any user at its discretion to protect users or the platform.
 
 ## 10. Limitation of Liability
 
 To the maximum extent permitted by applicable law, Rotabo, its operator, and its affiliates are **not liable** for any damage, loss, injury, accident, dispute, or claim arising from or related to:
-- any ride, attempted ride, or interaction between users;
-- the conduct, competence, or declarations of any user;
-- the condition of any vehicle;
-- the failure of any request to result in a connection.
 
-Rotabo's total liability for any claim shall in no event exceed the amount of the contribution made by the claimant in the transaction giving rise to the claim.
+- any listing, contact, or interaction between users;
+- the conduct, competence, or declarations of any user;
+- the condition of any vehicle, tool, equipment, or property involved;
+- the failure of any listing to result in a connection, or of any connection to result in a completed arrangement.
 
 Nothing in these Terms excludes liability that cannot be excluded under mandatory applicable law.
 
@@ -109,20 +85,28 @@ Nothing in these Terms excludes liability that cannot be excluded under mandator
 
 Rotabo is not an emergency service. In case of accident, danger, or medical emergency, contact local emergency services immediately.
 
-## 12. Data Protection
+## 12. Age Requirement
 
-Rotabo processes personal data in accordance with its Privacy Policy and applicable data protection law, including the Swiss Federal Act on Data Protection (FADP) and, where applicable, the EU GDPR. See the separate Privacy Policy for details.
+You must be at least 18 years old to submit a listing on Rotabo. See Section 6 for categories where the help arranged may involve people of any age.
 
-## 13. Changes to These Terms
+## 13. Data Protection
 
-Rotabo may update these Terms from time to time. The current version is always available on the platform. Continued use after an update constitutes acceptance of the revised Terms.
+Rotabo processes personal data in accordance with its [Privacy Policy](/privacy.html) and applicable data protection law, including the Swiss Federal Act on Data Protection (FADP) and, where applicable, the EU GDPR.
 
-## 14. Governing Law and Jurisdiction
+## 14. Changes to These Terms
+
+Rotabo publishes changes to these terms here with their effective date. Changes do not retroactively alter confirmed sponsorships or access already granted. Mandatory rights remain in force.
+
+## 15. Governing Law and Jurisdiction
 
 These Terms are governed by **Swiss law**. The exclusive place of jurisdiction is the registered seat of the platform operator in Switzerland, subject to any mandatory consumer protection rules granting you a different forum.
 
----
+## 16. Rotabo number
 
-**Contact:** support@rotabo.app
+When your listing goes live, Rotabo assigns you a permanent Rotabo number (for example, **rotabo2244**), reserved to you and matched by your verified email. A listing stays visible for twelve months. If that period lapses, the number stays reserved to you, and listing again from the same verified email brings the same number back.
 
-*Rotabo is a technology platform connecting independent users. It is not a transport provider and is not a party to any arrangement between clients and drivers.*
+**Contact:** [support@rotabo.app](mailto:support@rotabo.app)
+
+Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.
+
+[Rotabo.app](https://rotabo.app/terms.html?lang=en)

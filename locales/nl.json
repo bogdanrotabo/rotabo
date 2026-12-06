@@ -832,6 +832,7 @@
     "box_line": "Zet je naam achter buren die elkaar helpen. Vanaf 100 CHF, één betaling, en je naam staat op de lijst zodra die is verwerkt."
   },
   "share": {
+    "instagram_hint": "Plak de link in een Instagram-bericht of in de linksticker van je verhaal.",
     "title": "Rotabo delen",
     "copyLink": "Link kopiëren"
   },
@@ -867,7 +868,7 @@
     "contact": "Voor een ander formaat, een andere oplage of een versie in een andere taal, schrijf naar"
   },
   "footer": {
-    "legal": "Rotabo is een technologieplatform. Chauffeurs zijn zelfstandige aanbieders, geen werknemers van Rotabo.",
+    "legal": "Rotabo brengt mensen met elkaar in contact. Rotabo levert de diensten uit de advertenties niet zelf en rekent geen commissie over afspraken tussen gebruikers.",
     "terms": "Voorwaarden",
     "privacy": "Privacy",
     "driver_terms": "Voorwaarden voor chauffeurs",
@@ -1194,5 +1195,101 @@
     "soul_p1": "Rotabo is een plek waar twee mensen elkaar vinden: iemand die een uur, een handje, een vaardigheid of gereedschap nodig heeft, en iemand die het heeft. Niets groters dan dat — en niets kleiners ook, want zo komen de meeste dingen werkelijk voor elkaar.",
     "soul_p2": "Dit is de eerste token die de naam Rotabo draagt. Hij verbindt niemand; dat doen mensen. Wat hij draagt is de naam, en achter die naam staat een marktplaats die bestaat, in achtendertig talen, gebruikt door mensen die het woord „token” nooit zullen uitspreken.",
     "soul_p3": "Dat is het hele verhaal. Geen belofte erbij — alleen het ene wat de meeste munten niet hebben: iets echts om naar te wijzen."
+  },
+  "neighbourhood": {
+    "title": [
+      "Vraag het",
+      "aan een buur."
+    ],
+    "intro": "Een boormachine voor een middag. Een paar extra handen op de verhuisdag. Vertel op Rotabo wat je zoekt of te bieden hebt en kom rechtstreeks in contact met mensen uit de buurt.",
+    "origin": "Gemaakt in Zwitserland",
+    "caption": "Een boormachine voor een middag.",
+    "alt": "Voor een werkplaats leent een buurman een accuboormachine uit aan zijn buurvrouw.",
+    "ask": "Ik zoek hulp",
+    "give": "Ik kan helpen",
+    "askText": "Vertel wat je nodig hebt, waar en wanneer.",
+    "giveText": "Bied je tijd, een vaardigheid of iets te leen aan.",
+    "writeNeed": "Schrijf een hulpvraag",
+    "writeOffer": "Schrijf een aanbod",
+    "explore": "Ontdek de categorieën",
+    "categories": "Categorieën",
+    "featured": "Blader door de categorieën",
+    "all": "Alle 12 categorieën",
+    "examples": "Zo kan een oproep eruitzien",
+    "sampleNeed": "Voorbeeld van een hulpvraag",
+    "sampleOffer": "Voorbeeld van een aanbod",
+    "useExample": "Gebruik dit voorbeeld",
+    "search": "Zoek een categorie",
+    "home": "Startpagina",
+    "sponsors": "Sponsors",
+    "privateContact": "Alleen mensen met de juiste toegangsrechten kunnen contactgegevens zien.",
+    "names": [
+      "Gereedschap",
+      "Verhuizen",
+      "Vertalen en tolken",
+      "Huisdieren",
+      "Chauffeur voor je eigen auto",
+      "Bouwmachines",
+      "Klussen in huis",
+      "Autopech en onderhoud",
+      "Leenopa’s en -oma’s",
+      "Bijles en cursussen",
+      "Vakantie en woningruil",
+      "Overig"
+    ],
+    "samples": [
+      [
+        "Ik zoek een boormachine om twee planken op te hangen.",
+        "Ik kan dit weekend mijn schuurmachine uitlenen."
+      ],
+      [
+        "Ik zoek een bestelbusje om een fauteuil op te halen.",
+        "Ik kan helpen met het sjouwen van verhuisdozen."
+      ],
+      [
+        "Ik heb een tolk nodig voor een afspraak.",
+        "Ik kan je helpen een brief in een andere taal te begrijpen."
+      ],
+      [
+        "Mijn kat is vermist in de buurt van het station.",
+        "Ik heb een hond met een halsband gevonden."
+      ],
+      [
+        "Ik zoek iemand die me in mijn eigen auto naar huis kan rijden.",
+        "Ik kan dit weekend voor je rijden in jouw auto."
+      ],
+      [
+        "Ik zoek een minigraver met machinist voor werk in de tuin.",
+        "Ik kan graafwerk doen met mijn minigraver."
+      ],
+      [
+        "Mijn keukenkraan lekt, wie kan me helpen?",
+        "Ik kan planken aan de muur bevestigen."
+      ],
+      [
+        "Mijn auto start niet en ik zoek een monteur die naar me toe kan komen.",
+        "Ik kan helpen bij een lekke band."
+      ],
+      [
+        "Ons gezin wil graag samen met een gepensioneerde buurtgenoot verhalen lezen.",
+        "Ik ben met pensioen en lees kinderen graag samen met hun familie voor."
+      ],
+      [
+        "Ik wil graag oefenen met Duits spreken.",
+        "Ik kan je de basis van het werken met spreadsheets leren."
+      ],
+      [
+        "Ik wil mijn appartement graag een zomerweekend ruilen.",
+        "Ik heb een logeerkamer beschikbaar voor een logeerruil."
+      ],
+      [
+        "We zoeken schone kartonnen dozen voor een workshop.",
+        "Ik heb restjes stof over voor een knutselgroep."
+      ]
+    ],
+    "installCard": "App installeren",
+    "installText": "Open Rotabo rechtstreeks vanaf je beginscherm.",
+    "posterText": "Gratis posters om af te drukken of als PDF te delen.",
+    "installed": "Rotabo is geïnstalleerd."
   }
 }

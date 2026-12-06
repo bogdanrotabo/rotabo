@@ -610,6 +610,7 @@
     "box_line": "Paremkite savo vardu kaimynus, kurie padeda vieni kitiems. Nuo 100 CHF, vienas mokėjimas, ir jūsų vardas sąraše vos tik mokėjimas praeina."
   },
   "share": {
+    "instagram_hint": "Įklijuokite nuorodą į „Instagram“ žinutę arba į savo istorijos nuorodos lipduką.",
     "title": "Bendrinti Rotabo",
     "copyLink": "Kopijuoti nuorodą"
   },
@@ -645,7 +646,7 @@
     "contact": "Dėl kito formato, kito tiražo ar versijos kita kalba rašyk adresu"
   },
   "footer": {
-    "legal": "Rotabo yra technologijų platforma. Vairuotojai yra nepriklausomi paslaugų teikėjai, o ne Rotabo darbuotojai.",
+    "legal": "„Rotabo“ padeda žmonėms susisiekti. Platforma pati neteikia skelbimuose siūlomų paslaugų ir neima komisinių už naudotojų tarpusavio susitarimus.",
     "terms": "Sąlygos",
     "privacy": "Privatumas",
     "driver_terms": "Vairuotojų sąlygos",
@@ -1183,5 +1184,101 @@
     "soul_p1": "Rotabo yra vieta, kur du žmonės randa vienas kitą: tas, kuriam reikia valandos, pagalbos rankos, įgūdžio ar įrankio, ir tas, kuris tai turi. Nieko didesnio už tai — ir nieko mažesnio, nes būtent taip dauguma dalykų iš tikrųjų ir padaroma.",
     "soul_p2": "Tai pirmas žetonas, nešantis Rotabo vardą. Jis nieko nesujungia; tai daro žmonės. Jis neša vardą, o už vardo stovi turgus, kuris egzistuoja, trisdešimt aštuoniomis kalbomis, kuriuo naudojasi žmonės, niekada neištarsiantys žodžio „žetonas“.",
     "soul_p3": "Tai ir viskas. Be jokio pažado — tik tas vienas dalykas, kurio dauguma monetų neturi: kažkas tikro, į ką galima parodyti."
+  },
+  "neighbourhood": {
+    "title": [
+      "Paklausk",
+      "kaimyno."
+    ],
+    "intro": "Gręžtuvas vienai popietei. Pagalbininkas kraustymosi dieną. Rotabo parašyk, ko tau reikia ar ką gali pasiūlyti, ir bendrauk tiesiogiai su netoliese gyvenančiais žmonėmis.",
+    "origin": "Sukurta Šveicarijoje",
+    "caption": "Gręžtuvas vienai popietei.",
+    "alt": "Prie dirbtuvių vienas kaimynas skolina kitam akumuliatorinį gręžtuvą.",
+    "ask": "Man reikia pagalbos",
+    "give": "Galiu padėti",
+    "askText": "Parašyk, ko tau reikia, kur ir kada.",
+    "giveText": "Skirk laiko, pasidalyk tuo, ką moki, ar paskolink daiktą.",
+    "writeNeed": "Parašyk prašymą",
+    "writeOffer": "Parašyk pasiūlymą",
+    "explore": "Peržiūrėk kategorijas",
+    "categories": "Kategorijos",
+    "featured": "Naršyk pagal kategoriją",
+    "all": "Visos 12 kategorijų",
+    "examples": "Kaip galėtų atrodyti skelbimas?",
+    "sampleNeed": "Prašymo pavyzdys",
+    "sampleOffer": "Pasiūlymo pavyzdys",
+    "useExample": "Naudok šį pavyzdį",
+    "search": "Ieškok kategorijos",
+    "home": "Pradžia",
+    "sponsors": "Rėmėjai",
+    "privateContact": "Kontaktinius duomenis mato tik prieigos teisę turintys žmonės.",
+    "names": [
+      "Įrankiai",
+      "Kraustymasis",
+      "Vertimas",
+      "Augintiniai",
+      "Vairuotojas tavo automobiliui",
+      "Statybinė technika",
+      "Namų remontas",
+      "Automobilių priežiūra",
+      "Kartų bendrystė",
+      "Papildomos pamokos",
+      "Atostogų būsto mainai",
+      "Kita"
+    ],
+    "samples": [
+      [
+        "Noriu pasiskolinti gręžtuvą dviem lentynoms pritvirtinti.",
+        "Galiu savaitgaliui paskolinti šlifuoklį."
+      ],
+      [
+        "Ieškau krovininio mikroautobuso foteliui parvežti.",
+        "Galiu padėti nešti dėžes kraustymosi dieną."
+      ],
+      [
+        "Ieškau vertėjo, galinčio mane palydėti į susitikimą.",
+        "Galiu padėti suprasti gautą laišką."
+      ],
+      [
+        "Prie stoties dingo mano katė. Gal kas ją matėte?",
+        "Šalia parko radau šunį su antkakliu."
+      ],
+      [
+        "Ieškau vairuotojo, kuris parvežtų mane namo mano automobiliu.",
+        "Savaitgalį galiu vairuoti tavo automobilį."
+      ],
+      [
+        "Darbams sode reikia mini ekskavatoriaus su operatoriumi.",
+        "Savo mini ekskavatoriumi galiu atlikti kasimo darbus."
+      ],
+      [
+        "Virtuvėje laša čiaupas. Ieškau, kas jį pataisytų.",
+        "Galiu padėti pritvirtinti lentynas."
+      ],
+      [
+        "Automobilis neužsiveda. Ieškau mechaniko, galinčio atvykti į vietą.",
+        "Galiu padėti pakeisti ratą, jei prakiuro padanga."
+      ],
+      [
+        "Mūsų šeima norėtų susipažinti su pensinio amžiaus kaimynu ar kaimyne, kad kartu su vaikais skaitytume istorijas.",
+        "Esu pensijoje ir mielai skaityčiau pasakas kartu su vaikais ir jų šeima."
+      ],
+      [
+        "Ieškau žmogaus, su kuriuo galėčiau pasipraktikuoti kalbėti vokiškai.",
+        "Galiu pamokyti darbo su skaičiuoklėmis pagrindų."
+      ],
+      [
+        "Norėčiau vienam vasaros savaitgaliui su kuo nors apsikeisti butais.",
+        "Turiu laisvą kambarį ir norėčiau susitarti dėl viešnagių vieni pas kitus."
+      ],
+      [
+        "Dirbtuvėms ieškome kelių švarių dėžių.",
+        "Galiu atiduoti audinių atraižas rankdarbių būreliui."
+      ]
+    ],
+    "installCard": "Įdiegti programėlę",
+    "installText": "Atverkite „Rotabo“ tiesiai iš pradžios ekrano.",
+    "posterText": "Nemokami plakatai, kuriuos galima spausdinti arba bendrinti PDF formatu.",
+    "installed": "„Rotabo“ įdiegta."
   }
 }

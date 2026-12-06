@@ -838,6 +838,7 @@
     "box_line": "Metti il tuo nome dietro ai vicini che si aiutano a vicenda. Da 100 CHF, un solo pagamento, e il tuo nome è in lista appena il pagamento va a buon fine."
   },
   "share": {
+    "instagram_hint": "Incolla il link in un messaggio su Instagram o nell’adesivo link di una storia.",
     "title": "Condividi Rotabo",
     "copyLink": "Copia il link"
   },
@@ -873,7 +874,7 @@
     "contact": "Per un altro formato, un'altra tiratura o una versione in un'altra lingua, scrivi a"
   },
   "footer": {
-    "legal": "Rotabo è una piattaforma tecnologica. Gli autisti sono fornitori indipendenti, non dipendenti di Rotabo.",
+    "legal": "Rotabo mette in contatto le persone. Non fornisce i servizi proposti negli annunci e non applica commissioni sugli accordi tra utenti.",
     "terms": "Termini",
     "privacy": "Privacy",
     "driver_terms": "Termini per gli autisti",
@@ -1192,5 +1193,101 @@
     "soul_p1": "Rotabo è un posto dove due persone si trovano: una che ha bisogno di un'ora, di una mano, di una competenza o di un attrezzo, e una che ce l'ha. Niente di più grande di così — e niente di più piccolo, perché è così che la maggior parte delle cose si fa davvero.",
     "soul_p2": "Questo è il primo token a portare il nome Rotabo. Non collega nessuno; lo fanno le persone. Quello che porta è il nome, e dietro il nome c'è un mercato che esiste, in trentotto lingue, usato da gente che non dirà mai la parola «token».",
     "soul_p3": "È tutto qui. Nessuna promessa allegata — soltanto l'unica cosa che la maggior parte delle monete non ha: qualcosa di reale da indicare."
+  },
+  "neighbourhood": {
+    "title": [
+      "Chiedi a",
+      "un vicino."
+    ],
+    "intro": "Un trapano per un pomeriggio. Due braccia in più il giorno del trasloco. Su Rotabo puoi dire cosa cerchi o cosa puoi offrire e metterti in contatto direttamente con le persone della tua zona.",
+    "origin": "Nato in Svizzera",
+    "caption": "Un trapano per un pomeriggio.",
+    "alt": "Davanti a un laboratorio, un vicino presta un trapano a batteria a una vicina.",
+    "ask": "Mi serve una mano",
+    "give": "Posso aiutare",
+    "askText": "Spiega cosa ti serve, dove e quando.",
+    "giveText": "Offri il tuo tempo, una competenza o qualcosa da prestare.",
+    "writeNeed": "Scrivi una richiesta",
+    "writeOffer": "Scrivi un’offerta",
+    "explore": "Esplora le categorie",
+    "categories": "Categorie",
+    "featured": "Sfoglia per categoria",
+    "all": "Tutte le 12 categorie",
+    "examples": "Come può essere un annuncio",
+    "sampleNeed": "Esempio di richiesta",
+    "sampleOffer": "Esempio di offerta",
+    "useExample": "Usa questo esempio",
+    "search": "Cerca una categoria",
+    "home": "Pagina iniziale",
+    "sponsors": "Sponsor",
+    "privateContact": "I recapiti sono visibili solo a chi è autorizzato ad accedervi.",
+    "names": [
+      "Attrezzi",
+      "Traslochi",
+      "Traduzione e interpretariato",
+      "Animali",
+      "Autista per la tua auto",
+      "Macchine da cantiere",
+      "Riparazioni in casa",
+      "Assistenza auto",
+      "Nonni di quartiere",
+      "Lezioni e ripetizioni",
+      "Vacanze e scambio casa",
+      "Altro"
+    ],
+    "samples": [
+      [
+        "Cerco un trapano per montare due mensole.",
+        "Posso prestare la mia levigatrice per il fine settimana."
+      ],
+      [
+        "Cerco un furgone per andare a prendere una poltrona.",
+        "Posso dare una mano a portare gli scatoloni."
+      ],
+      [
+        "Mi serve un interprete per un appuntamento.",
+        "Posso aiutarti a capire una lettera scritta in un’altra lingua."
+      ],
+      [
+        "Il mio gatto si è perso vicino alla stazione.",
+        "Ho trovato un cane con il collare."
+      ],
+      [
+        "Cerco qualcuno che mi riaccompagni a casa guidando la mia auto.",
+        "Questo fine settimana posso guidare la tua auto."
+      ],
+      [
+        "Cerco un miniescavatore con operatore per dei lavori in giardino.",
+        "Posso fare lavori con il mio miniescavatore."
+      ],
+      [
+        "Il rubinetto della cucina gocciola, qualcuno può aiutarmi?",
+        "Posso fissare delle mensole alla parete."
+      ],
+      [
+        "L’auto non parte e cerco un meccanico che venga sul posto.",
+        "Posso aiutarti se hai una gomma a terra."
+      ],
+      [
+        "La nostra famiglia vorrebbe trovare una persona in pensione del quartiere per leggere storie insieme.",
+        "Sono in pensione e posso leggere storie ai bambini insieme alla loro famiglia."
+      ],
+      [
+        "Vorrei fare conversazione in tedesco.",
+        "Posso insegnare le basi dei fogli di calcolo."
+      ],
+      [
+        "Vorrei scambiare il mio appartamento per un fine settimana estivo.",
+        "Ho una stanza libera da offrire per uno scambio di ospitalità."
+      ],
+      [
+        "Cerchiamo scatole di cartone pulite per un laboratorio.",
+        "Ho degli scampoli di stoffa da regalare a un gruppo creativo."
+      ]
+    ],
+    "installCard": "Installa l’app",
+    "installText": "Apri Rotabo direttamente dalla schermata iniziale.",
+    "posterText": "Manifesti gratuiti da stampare o condividere in PDF.",
+    "installed": "Rotabo è installata."
   }
 }

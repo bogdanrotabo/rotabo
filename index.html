@@ -2,6 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<style>
+  html[data-nb-starting] #nb-shell{visibility:hidden}
+  html[data-nb-starting] body.market-body::before{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;background:#fffcff url("/icons/rotabo-mark.svg") center/64px auto no-repeat}
+</style>
+<script src="/lang.js?v=015ac95f"></script>
+<script>
+(function(){
+  if (!window.RotaboLang || !window.fetch) return;
+  document.documentElement.setAttribute("data-nb-starting","");
+  setTimeout(function(){document.documentElement.removeAttribute("data-nb-starting");},4500);
+  window.RotaboLang.ready(function(){
+    var code = window.RotaboLang.preferred();
+    window.rotaboFirstLocale = { code: code, request: fetch("locales/" + code + ".json")
+      .then(function(r){return r.ok ? r.json() : null;}).catch(function(){return null;}) };
+  });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- fara cadru -->
 <script>
@@ -297,47 +314,6 @@ if (window.top !== window.self) {
     font-size:.9rem;font-weight:600;
     margin:0 0 18px;
     display:inline-flex;align-items:center;gap:7px;
-  }
-  /* Live visitor counter. A thin band under the header rather than a chip
-     inside it: the header already carries the brand, three links and the
-     language switcher, and on a 375px screen a fourth item pushed the
-     switcher off. The number comes from site_pulse() and is distinct
-     sessions ever -- real, and not padded. The band stays hidden until the
-     first answer arrives, so a visitor never sees a zero that only means
-     "not loaded yet". */
-  .pulse-bar{
-    display:none;
-    gap:18px;
-    align-items:center;justify-content:center;flex-wrap:wrap;
-    padding:9px 16px;
-    background:#fff;
-    border-bottom:1px solid var(--border);
-    font-size:.85rem;font-weight:600;
-    color:var(--text-eyebrow);
-  }
-  .pulse-bar[data-ready="1"]{display:flex;}
-  .pulse-item{display:inline-flex;align-items:center;gap:7px;}
-  .pulse-num{
-    font-weight:800;color:var(--violet-1);
-    font-variant-numeric:tabular-nums;
-  }
-  /* The dot sits on "online now", which is now the whole of that line: the
-     figure beside it is not printed, so the dot is what says the site has
-     somebody on it. It spent a while on the visitor total instead, back when
-     "online now" was out of the markup altogether, and a bar with one still
-     line on it stopped reading as live -- which is the one thing a counter is
-     for. */
-  .pulse-dot{
-    width:8px;height:8px;border-radius:50%;
-    background:#22a45d;
-    animation:pulseDot 2s ease-in-out infinite;
-  }
-  @keyframes pulseDot{
-    0%,100%{opacity:1;transform:scale(1);}
-    50%{opacity:.35;transform:scale(.8);}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .pulse-dot{animation:none;}
   }
   /* The free-signup line: the first thing the page says. Sized with
      clamp() rather than the flat rem the partner label below it uses.
@@ -1231,9 +1207,7 @@ if (window.top !== window.self) {
   html[dir="rtl"] .bridge{text-align:right;}
 
   /* Request / driver forms */
-  /* Ideas board and agent form. Both sit at the foot of the page, after
-     the marketplace has made its case: they are for someone who already
-     read what Rotabo is, not for someone still deciding. */
+  /* Ideas board. */
   .board-section{
     max-width:820px;
     margin:0 auto;
@@ -1501,8 +1475,10 @@ if (window.top !== window.self) {
   .tier-option .tier-fx:empty{display:none;}
   .tier-option:has(input:checked){border-color:var(--violet-2);background:var(--bg-mid);}
 </style>
+<link rel="stylesheet" href="/market.css?v=b4aa58ca">
+<link rel="stylesheet" href="/site-footer.css?v=bb999d5b">
 </head>
-<body>
+<body class="market-body">
 
 <svg width="0" height="0" style="position:absolute" xmlns:xlink="http://www.w3.org/1999/xlink">
   <defs>
@@ -1529,6 +1505,124 @@ if (window.top !== window.self) {
   </defs>
 </svg>
 
+<div class="neighbourhood" id="nb-shell">
+  <a href="#nb-main" class="nb-skip" data-i18n="viewer.pw_btn">Continue</a>
+  <header class="nb-top">
+    <div class="nb-wrap nb-top-inner">
+      <a data-nb-route data-route class="nb-wordmark" href="?view=home"><img src="/icons/rotabo-mark.svg" alt="" width="49" height="34"><span>Rotabo</span></a>
+      <div class="nb-audiences">
+        <a class="nb-audience nb-audience-personal" href="/" aria-current="true"><span data-i18n="nav.personal">Individuals</span></a>
+        <a class="nb-audience nb-audience-business" href="/business.html"><span data-i18n="nav.business">Businesses</span></a>
+      </div>
+      <nav class="nb-nav-main">
+          <a data-nb-route data-route href="?view=categories" data-i18n="neighbourhood.categories">Categories</a>
+          <a data-nb-route data-route href="?view=how" data-i18n="nav.how">How it works</a>
+          <a data-nb-route data-route href="?view=sponsors" data-i18n="neighbourhood.sponsors">Sponsors</a>
+          <a href="/afise.html" data-i18n="footer.posters">Posters</a>
+      </nav>
+      <div class="nb-header-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" id="langBtn" type="button" aria-controls="langPanel" aria-expanded="false">
+            <span class="nb-sr-only" data-i18n="lang_selector.label">Language</span>
+            <span id="langBtnFlag" aria-hidden="true"><img src="/flags/gb.png" alt="" width="22" height="16"></span>
+            <span id="langBtnLabel" lang="en" dir="ltr">English</span><span aria-hidden="true" id="langBtnCode">EN</span>
+          </button>
+          <div class="lang-panel" id="langPanel">
+            <button type="button" class="lang-panel-close" id="langPanelClose" aria-label="Close">&#10005;</button>
+            <label class="nb-sr-only" for="langSearch" data-i18n="lang_selector.search_placeholder">Search language</label>
+            <input class="lang-search" id="langSearch" type="search" data-i18n-placeholder="lang_selector.search_placeholder" placeholder="Search language" autocomplete="off">
+            <div class="lang-list" id="langList"></div>
+          </div>
+        </div>
+        <a href="/account.html" class="nb-account-link"><i class="nb-icon nb-i-bookmark" aria-hidden="true"></i><span class="nb-sr-only" data-i18n="nav.account">My account</span></a>
+        <details class="nb-mobile-menu">
+          <summary><i class="nb-icon nb-i-menu" aria-hidden="true"></i><span class="nb-sr-only" data-i18n="neighbourhood.explore">Explore categories</span></summary>
+          <nav class="nb-pop">
+          <a data-nb-route data-route href="?view=categories" data-i18n="neighbourhood.categories">Categories</a>
+          <a data-nb-route data-route href="?view=how" data-i18n="nav.how">How it works</a>
+          <a data-nb-route data-route href="?view=sponsors" data-i18n="neighbourhood.sponsors">Sponsors</a>
+          <a href="/afise.html" data-i18n="footer.posters">Posters</a>
+          <a href="/account.html" data-i18n="nav.account">My account</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+<div class="rotabo-top-origin"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span></div>
+  <main id="nb-main" tabindex="-1"><!-- NB_HOME_START --><section class="nb-hero"><div class="nb-wrap nb-hero-grid"><div class="nb-hero-copy"><h1><span data-nb-text="neighbourhood.title.0">Ask a</span> <em><span data-nb-text="neighbourhood.title.1">neighbour.</span></em></h1><p><span data-nb-text="neighbourhood.intro">A drill for the afternoon. An extra pair of hands on moving day. On Rotabo, say what you need or what you can offer and connect directly with people nearby.</span></p><a href="/?view=categories" class="nb-button nb-primary"><i class="nb-icon nb-i-grid" aria-hidden="true"></i><span data-nb-text="neighbourhood.explore">Explore categories</span></a></div><div class="nb-photo-stage"><a href="/?view=category&amp;category=tools" class="nb-photo-frame"><img src="/media/neighbourhood/hero.webp" width="1360" height="907" fetchpriority="high" data-nb-alt="neighbourhood.alt" alt="Two neighbours lending each other a cordless drill outside a workshop."><span class="nb-photo-tag"><strong><span data-nb-text="neighbourhood.caption">A drill for the afternoon.</span></strong><span class="nb-topic-label"><i class="nb-icon nb-i-tag" aria-hidden="true"></i><span data-nb-text="neighbourhood.names.0">Tools</span></span></span></a></div></div></section><div class="nb-wrap"><section class="nb-paths"><a href="/?view=need" class="nb-action-card nb-ask"><span class="nb-insignia" aria-hidden="true"><i class="nb-icon nb-i-search" aria-hidden="true"></i></span><h2><span data-nb-text="neighbourhood.ask">I need a hand</span></h2><p><span data-nb-text="neighbourhood.askText">Say what you need, where and when.</span></p><span class="nb-action-link"><span data-nb-text="neighbourhood.writeNeed">Write a request</span></span></a><a href="/?view=offer" class="nb-action-card nb-give"><span class="nb-insignia" aria-hidden="true"><i class="nb-icon nb-i-hand" aria-hidden="true"></i></span><h2><span data-nb-text="neighbourhood.give">I can help</span></h2><p><span data-nb-text="neighbourhood.giveText">Offer your time, a skill or something to lend.</span></p><span class="nb-action-link"><span data-nb-text="neighbourhood.writeOffer">Write an offer</span></span></a></section><section class="nb-utility-grid"><a href="/afise.html" class="nb-utility-card nb-posters"><span class="nb-utility-icon" aria-hidden="true"><i class="nb-icon nb-i-document" aria-hidden="true"></i></span><div><h2><span data-nb-text="footer.posters">Posters</span></h2><p><span data-nb-text="neighbourhood.posterText">Free posters to print or share as PDFs.</span></p></div></a><a href="/?view=install" class="nb-utility-card nb-install"><span class="nb-utility-icon" aria-hidden="true"><img src="/icons/icon-192.png" width="48" height="48" alt=""></span><div><h2><span data-nb-text="neighbourhood.installCard">Install the app</span></h2><p><span data-nb-text="neighbourhood.installText">Open Rotabo from your home screen.</span></p></div></a><a href="/?view=share" class="nb-utility-card nb-share"><span class="nb-utility-icon" aria-hidden="true"><span class="nb-share-symbol">↗</span></span><div><h2><span data-nb-text="share.title">Share Rotabo</span></h2><p><bdi>WhatsApp · Instagram · Snapchat · Pinterest</bdi></p></div></a></section><section class="nb-featured"><div class="nb-section-line"><h2><span data-nb-text="neighbourhood.featured">Browse by category</span></h2><a href="/?view=categories" class="nb-inline-link"><span data-nb-text="neighbourhood.search">Search categories</span></a></div><div class="nb-topic-grid"><a href="/?view=category&amp;category=tools" class="nb-topic-card" data-nb-topic="tools"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/tools.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.0">Tools</span></h3><p><span data-nb-text="categories.tools.desc">Power tools and machinery, ready when you need them.</span></p></div></a><a href="/?view=category&amp;category=move" class="nb-topic-card" data-nb-topic="move"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/move.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.1">Moving</span></h3><p><span data-nb-text="categories.move.desc">Furniture, boxes, or a whole home — with a van and a driver.</span></p></div></a><a href="/?view=category&amp;category=translator" class="nb-topic-card" data-nb-topic="translator"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/translator.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.2">Translation</span></h3><p><span data-nb-text="categories.translator.desc">A translator or interpreter when you need one — calls, appointments, paperwork, or in person.</span></p></div></a><a href="/?view=category&amp;category=pets" class="nb-topic-card" data-nb-topic="pets"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/pets.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.3">Pets</span></h3><p><span data-nb-text="categories.pets.desc">Lost or found a cat, a dog, or any pet? Post it here — someone nearby may have seen it. Vets and clinics belong here too, whether they are offering or looking.</span></p></div></a><a href="/?view=category&amp;category=drive" class="nb-topic-card" data-nb-topic="drive"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/drive.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.4">Drivers</span></h3><p><span data-nb-text="categories.drive.desc">A driver who comes to you and drives your own car. Me + my car both need to get home.</span></p></div></a><a href="/?view=category&amp;category=build" class="nb-topic-card" data-nb-topic="build"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/build.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.5">Construction</span></h3><p><span data-nb-text="categories.build.desc">Excavators, generators, lifts — heavy equipment with an operator.</span></p></div></a><a href="/?view=category&amp;category=home" class="nb-topic-card" data-nb-topic="home"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/home.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.6">Home repairs</span></h3><p><span data-nb-text="categories.home.desc">Electricians, plumbers, cleaners, and other home help.</span></p></div></a><a href="/?view=category&amp;category=auto" class="nb-topic-card" data-nb-topic="auto"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/auto.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.7">Car care</span></h3><p><span data-nb-text="categories.auto.desc">Roadside help — battery, tyre, tow, mobile mechanic.</span></p></div></a><a href="/?view=category&amp;category=care" class="nb-topic-card" data-nb-topic="care"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/care.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.8">Borrowed grandparents</span></h3><p><span data-nb-text="categories.care.desc">Retirees 60+ who give young families a few hours of childcare, company, and stories.</span></p></div></a><a href="/?view=category&amp;category=learn" class="nb-topic-card" data-nb-topic="learn"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/learn.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.9">Lessons</span></h3><p><span data-nb-text="categories.learn.desc">Tutors and teachers for school subjects, languages, or skills — students helping students, retirees sharing experience, or anyone teaching Excel, cooking, gardening, and more.</span></p></div></a><a href="/?view=category&amp;category=stay" class="nb-topic-card" data-nb-topic="stay"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/stay.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.10">Holiday stays</span></h3><p><span data-nb-text="categories.stay.desc">Swap vacation homes — you stay at theirs, they stay at yours — or host each other for a visit.</span></p></div></a><a href="/?view=category&amp;category=other" class="nb-topic-card" data-nb-topic="other"><div class="nb-topic-photo"><img loading="lazy" src="/media/neighbourhood/other.webp" width="480" height="480" alt=""></div><div class="nb-topic-words"><h3><span data-nb-text="neighbourhood.names.11">Something else</span></h3><p><span data-nb-text="categories.other.desc">Doesn&#39;t fit anywhere else? Tell Rotabo what happened — someone nearby might be able to help.</span></p></div></a></div></section><div id="nb-presence" class="nb-legacy-surface"></div><div id="nb-members" class="nb-legacy-surface"></div></div><!-- NB_HOME_END --></main>
+  <nav class="nb-wrap nb-secondary-nav">
+    <a class="biz" href="/business.html" data-i18n="nav.business">Business</a>
+    <a href="?view=ideas" data-i18n="ideas.title">Ideas and problems</a>
+  </nav>
+<!-- The big sponsor box, last thing before the footer: the four tiers once
+     more, where a visitor who has read the whole page lands. Same form,
+     same Payment Links, same list -- only the size is new. -->
+<section class="sponsor-cta" id="sponsor-cta" aria-labelledby="sponsorCtaTitle">
+  <div class="cat" data-i18n="supporters.cat">SUPPORTERS</div>
+  <h2 id="sponsorCtaTitle" data-i18n="supporters.box_title">Become a sponsor of Rotabo</h2>
+  <p data-i18n="supporters.box_line">Put your name behind neighbours helping neighbours. From 100 CHF, one payment, and your name is on the list the moment it goes through.</p>
+  <div class="sponsor-tiers">
+    <button type="button" class="tier-btn" onclick="openSponsorModal('bronze')"><span data-i18n="supporters.tier_bronze">Bronze — 100 CHF</span><span class="tier-fx" data-chf="100"></span></button>
+    <button type="button" class="tier-btn" onclick="openSponsorModal('silver')"><span data-i18n="supporters.tier_silver">Silver — 300 CHF</span><span class="tier-fx" data-chf="300"></span></button>
+    <button type="button" class="tier-btn" onclick="openSponsorModal('gold')"><span data-i18n="supporters.tier_gold">Gold — 750 CHF</span><span class="tier-fx" data-chf="750"></span></button>
+    <button type="button" class="tier-btn" onclick="openSponsorModal('platinum')"><span data-i18n="supporters.tier_platinum">Platinum — 10 000 CHF</span><span class="tier-fx" data-chf="10000"></span></button>
+  </div>
+</section>
+
+  <footer class="nb-site-footer nb-legal-footer">
+    <div class="nb-wrap">
+      <p class="nb-legal-line" data-i18n="footer.legal">Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.</p>
+      <nav class="nb-legal-links">
+        <a href="https://rotabo.app/terms.html" data-i18n="footer.terms">Terms</a>
+        <a href="https://rotabo.app/privacy.html" data-i18n="footer.privacy">Privacy</a>
+        <a href="https://rotabo.app/#sponsor" data-i18n="footer.supporters">Supporters</a>
+        <a href="https://rotabo.app/afise.html" data-i18n="footer.posters">Posters</a>
+      </nav>
+      <p class="nb-contact-line"><!--email_off--><a href="mailto:support@rotabo.app"><span data-i18n="footer.contact">Contact</span> <bdi>support@rotabo.app</bdi></a><!--email_on--></p>
+      <p><a class="peerpush-badge" href="https://peerpush.com/p/rotabo" target="_blank" rel="noopener"><img src="https://peerpush.com/p/rotabo/badge.png" alt="Rotabo on PeerPush" width="230" height="65" loading="lazy" decoding="async"></a></p>
+      <p class="nb-footer-origin" lang="en" dir="ltr" translate="no"><b class="nb-flag" aria-hidden="true"></b>Swiss made · Available worldwide</p>
+      <p class="nb-copyright" dir="ltr" translate="no">© 2026 rotabo.app</p>
+<div class="mp-brands" id="mainPartnerBrands">
+      <a class="mp-brand mp-gift" href="https://gift.ceo" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/gift-mark.svg" width="40" height="40" alt="" loading="lazy" decoding="async">gift<b>.ceo</b></span>
+        <span class="mp-gc-tag">Only CEOs give here.</span>
+      </a>
+      <a class="mp-brand mp-topten" href="https://topten.one" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/topten-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">TopTen<b>.one</b></span>
+        <span class="mp-gc-tag">Be the one.</span>
+      </a>
+      <a class="mp-brand mp-selfies" href="https://selfies.lol" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/selfies-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">selfies<b>.lol</b></span>
+        <span class="mp-gc-tag">Make your campus impossible to ignore.</span>
+      </a>
+      <a class="mp-brand mp-selfish" href="https://selfish.now" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo mp-sn-logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="" loading="lazy" decoding="async">selfish<b>.now</b></span>
+        <span class="mp-gc-tag">Am I selfish for this?</span>
+      </a>
+      <a class="mp-brand mp-kissmyass" href="https://kissmyass.online" target="_blank" rel="noopener noreferrer">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/kissmyass.png" width="40" height="40" alt="" loading="lazy" decoding="async">kissmyass<b>.online</b></span>
+      </a>
+      <a class="mp-brand mp-autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/autosportevent-logo.png" alt="AutoSport Event" width="150" height="100" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">AutoSport Event</span>
+        <span class="mp-gc-tag">Motorsport events · Sibiu</span>
+      </a>
+      <a class="mp-brand mp-gemsstuebli" href="https://www.gemsstuebli.ch" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/gemsstuebli-logo.png" alt="Restaurant Gemsstübli" width="300" height="249" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">Gemsstübli</span>
+        <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
+      </a>
+    </div>
+    <div class="family-visit-meter" data-footer-visits="">
+  <span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span>
+  <span><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span>
+</div>
+<script defer src="/footer-visits.js?v=2b9c1156"></script>
+    </div>
+  </footer>
+</div>
+<script>window.RotaboMarketDefaults = {"neighbourhood":{"title":["Ask a","neighbour."],"intro":"A drill for the afternoon. An extra pair of hands on moving day. On Rotabo, say what you need or what you can offer and connect directly with people nearby.","origin":"Made in Switzerland","caption":"A drill for the afternoon.","alt":"Two neighbours lending each other a cordless drill outside a workshop.","ask":"I need a hand","give":"I can help","askText":"Say what you need, where and when.","giveText":"Offer your time, a skill or something to lend.","writeNeed":"Write a request","writeOffer":"Write an offer","explore":"Explore categories","categories":"Categories","featured":"Browse by category","all":"All 12 categories","examples":"What a listing can look like","sampleNeed":"Sample request","sampleOffer":"Sample offer","useExample":"Start with this example","search":"Search categories","home":"Home","sponsors":"Sponsors","privateContact":"Contact details are visible only to people with authorised access.","names":["Tools","Moving","Translation","Pets","Drivers","Construction","Home repairs","Car care","Borrowed grandparents","Lessons","Holiday stays","Something else"],"samples":[["I want to put up two shelves on Saturday afternoon. I need a drill for a few hours and can pick it up nearby.","I can lend my sander this weekend. I can also show you how to change the sanding sheet."],["I found an armchair nearby and need someone with a van to bring it home on Sunday.","I am free on Saturday morning and can spend two hours carrying light moving boxes."],["I have an appointment on Thursday afternoon and need someone who can help me communicate in German and Romanian.","I can explain an everyday English letter in Romanian over the phone or in person."],["My tabby went missing near the station yesterday evening. I would appreciate hearing from anyone who has seen her.","I saw a dog wearing a collar near the park. If you are looking for yours, please describe its markings."],["I need a driver on Friday evening to take me home in my own car. We can agree on the time and route.","I am available to drive your car on a route agreed in advance. Send me the area, date and time."],["I need to prepare part of a garden. I can send details of the ground and access.","I operate a mini excavator and can discuss local jobs. Let me know the dimensions and dates."],["My kitchen tap is dripping. I would like to arrange a visit with a plumber in the area.","I can help with shelves and flat-pack furniture. Tell me what needs assembling and where."],["My car will not start. I am looking for a mobile mechanic and can share where it is parked.","I offer local wheel and tyre assistance. Tell me where you are and what type of vehicle you have."],["Our family would like to meet a retired neighbour to read stories and play games with the children together.","I am retired and would enjoy meeting a local family for an hour of reading during the week."],["I am learning German and would like to practise everyday conversations once a week.","I can show you how to set up a table and use basic formulas in an hour together."],["I would like to swap my flat for a summer weekend. We can compare dates and arrangements.","I have a spare room and would like to discuss exchanging visits with someone from a different town."],["We need a few clean boxes for a community workshop on Saturday. We can collect them locally.","I have cotton offcuts left from a project and can give them to someone organising a craft workshop."]],"installCard":"Install the app","installText":"Open Rotabo from your home screen.","posterText":"Free posters to print or share as PDFs.","installed":"Rotabo is installed."},"categories":{"section_eyebrow":"THE ROTABO MARKETPLACE","section_lead":"Pick what you need — or list yourself as someone who can help.","need_btn":"I need this","offer_btn":"I offer this","see_who_btn":"See who is here","drive":{"name":"Drive","desc":"A driver who comes to you and drives your own car. Me + my car both need to get home."},"translator":{"name":"Translator","desc":"A translator or interpreter when you need one — calls, appointments, paperwork, or in person.","seeking_title":"Need a translator?","seeking_lead":"Tell us which languages you need and where.","offering_title":"Offer to translate or interpret","offering_lead":"List the languages you speak so people who need them can find you."},"move":{"name":"Move","desc":"Furniture, boxes, or a whole home — with a van and a driver.","seeking_title":"Need help moving?","seeking_lead":"Tell us what needs to move and where.","offering_title":"Offer moving help","offering_lead":"List yourself so people who need a hand can find you."},"build":{"name":"Build","desc":"Excavators, generators, lifts — heavy equipment with an operator.","seeking_title":"Need equipment or an operator?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer equipment or operating","offering_lead":"List your machine or your skills so people who need them can find you."},"tools":{"name":"Tools — hire and use","desc":"Power tools and machinery, ready when you need them.","seeking_title":"Need a tool or machine?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer your tools","offering_lead":"List what you have so people who need it can find you."},"home":{"name":"Home — utilities and repairs","desc":"Electricians, plumbers, cleaners, and other home help.","seeking_title":"Need help at home?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer home help","offering_lead":"List your skills so people who need them can find you."},"auto":{"name":"Auto — hire and servicing","desc":"Roadside help — battery, tyre, tow, mobile mechanic.","seeking_title":"Need roadside help?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer roadside help","offering_lead":"List your skills so people who need them can find you."},"care":{"name":"Borrowed Grandparents — care and supervision","desc":"Retirees 60+ who give young families a few hours of childcare, company, and stories.","seeking_title":"Need a hand with the kids?","seeking_lead":"Tell us what you need and where — a few hours a week of care and company.","offering_title":"Offer to be a borrowed grandparent","offering_lead":"List yourself so families nearby who'd love your time can find you."},"learn":{"name":"Teachers","desc":"Tutors and teachers for school subjects, languages, or skills — students helping students, retirees sharing experience, or anyone teaching Excel, cooking, gardening, and more.","seeking_title":"Need a tutor or teacher?","seeking_lead":"Tell us what you want to learn and where.","offering_title":"Offer to teach","offering_lead":"List your skills so students and learners nearby can find you."},"stay":{"name":"Vacation Stays — travel agencies","desc":"Swap vacation homes — you stay at theirs, they stay at yours — or host each other for a visit.","seeking_title":"Looking for a place to stay?","seeking_lead":"Tell us where you'd like to go and when.","offering_title":"Offer your place for a swap or stay","offering_lead":"List your home so others looking to swap or visit can find you."},"pets":{"browse_offering_title":"Found a pet, or offering vet care","browse_seeking_title":"Lost a pet, or looking for a vet","name":"Pets — vets and clinics","desc":"Lost or found a cat, a dog, or any pet? Post it here — someone nearby may have seen it. Vets and clinics belong here too, whether they are offering or looking.","lost_btn":"I lost a pet, or need a vet","found_btn":"I found a pet, or I offer vet care","seeking_title":"Lost a pet?","seeking_lead":"Tell us what happened and where, so people nearby can watch out.","offering_title":"Found a pet?","offering_lead":"Post what you found and where, so the owner can reach you."},"other":{"name":"Rotabo Market","desc":"Doesn't fit anywhere else? Tell Rotabo what happened — someone nearby might be able to help.","seeking_title":"Something unexpected happen?","seeking_lead":"Tell us what you need and where.","offering_title":"Offer to help with anything","offering_lead":"List yourself so people with an unusual request can find you."}},"nav":{"how":"How it works","safety":"Safety","business":"Businesses","personal":"Individuals","drive":"Become a driver","drivers":"Drivers","account":"My account","posters":"Download Rotabo posters"},"works":{"eyebrow":"HOW ROTABO WORKS","h2":"You need something. Someone can help.","step1":"Tell us what you need.","step2":"Find someone nearby who can help.","step3":"Connect directly and agree on the details.","examples":"It could be a driver, a van, a moving service, construction equipment, a tool, a delivery or simply someone with the right skills and time.","closing":"One network. Thousands of possibilities."},"supporters":{"cat":"SUPPORTERS","h3":"People and places behind this","p":"Rotabo is kept going by the people and businesses who put their name behind it, so that finding someone nearby never depends on who you already know.","invite":"We especially welcome hotels, chambers of commerce, relocation and moving companies, residential communities, and the organisations that help people settle in somewhere new.","first":"No supporters yet — be the first name on this list.","form_title":"Become a supporter","form_sub":"After payment, the name below appears on the supporters list — with a link if you add a website.","display_name_label":"Name to show on the list","display_name_hint":"Your own name or your company's — exactly as it should appear.","type_label":"This is","type_company":"A company","type_person":"A person","email_hint":"Use a real address — we'll send a verification code here before payment. Never shown on the list.","phone_hint":"Only so we can reach you about your sponsorship. Never shown on the list.","website_label":"Website (optional)","tier_pick_label":"Sponsorship","tier_bronze":"Bronze — 100 CHF","tier_silver":"Silver — 300 CHF","tier_gold":"Gold — 750 CHF","tier_platinum":"Platinum — 10 000 CHF"},"hero":{"free_line":"Free to join, free to post — what you need, or what you offer.","origin_badge":"Made in Switzerland — for the whole world","number_intro":"Everyone on Rotabo has a number. One number. Yours forever. It says who you are, where you are, and what you can do — findable by anyone on Earth.","search_placeholder":"Find a Rotabo number — e.g. 2244","search_btn":"Search","get_number":"Get your number","tagline3":"Your car.","lede":"Pick what you need — or list yourself as someone who can help.","cta_find":"Find what you need","cta_offer":"Offer what you can","cta_find_driver":"Find a driver","cta_become_driver":"Become a driver","cta_translator":"Translator on demand","cta_login":"Log in","cta_become_sponsor":"Become a sponsor","cta_home_screen":"⬇ Add Rotabo to your home screen","fine":"Works in your browser — no app store needed.","badge_verified":"Verified users","badge_live":"Live journey sharing","badge_pay":"Google Pay / Apple Pay"},"footer":{"legal":"Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.","terms":"Terms","privacy":"Privacy","driver_terms":"Driver terms","supporters":"Supporters","contact":"Contact","copyright":"© 2026 Rotabo","posters":"Posters"},"lang_selector":{"label":"Language","search_placeholder":"Search language…","no_matches":"No matches"},"business":{"idea":{"tagline1":"People need companies.","tagline2":"People have companies."},"hero":{"free_line":"Free to list, free to be found - your company, where people are already looking."},"categories":{"section_eyebrow":"ROTABO FOR BUSINESS","section_lead":"Pick the work your company does - and be found by the people and firms that need it.","need_btn":"We need this","offer_btn":"We offer this"},"choose":{"need_title":"My company needs something","need_text":"Post what your company is looking for and get offers from suppliers nearby.","need_btn":"Post what you need","offer_title":"My company offers something","offer_text":"List what your company does and the area you cover, and be found by whoever needs it.","offer_btn":"List your company"}},"ideas":{"title":"Ideas and problems","subtitle":"What do you need that Rotabo does not do yet? What went wrong for you? Write it here — everyone can read it, and I read all of it.","locked":"Sign in to write. Reading is open to everyone.","sign_in":"Sign in","name_placeholder":"Your name","body_placeholder":"Write your idea or your problem…","submit":"Post","empty":"Nothing here yet. Be the first.","reply":"Reply","replying_to":"Replying to"},"safety":{"eyebrow":"THE PEOPLE WHO DRIVE","h2":"Drivers who drive for a reason","check1":"Every driver joins to keep someone off the road who shouldn't be on it","check2":"Identity and licence confirmed before the first journey","check3":"A shared code of conduct, agreed by everyone who drives","check4":"Share your live journey with anyone you choose","check5":"Rate every driver, report any incident"},"share":{"instagram_hint":"Paste the link into an Instagram message or a link sticker in your story.","title":"Share Rotabo","copyLink":"Copy link"},"company_form":{"name_label":"Company name","domain_label":"Your field","domain_placeholder":"Start typing what you do","domain_hint":"This is what companies are searched by. Pick the closest one.","domain_error":"Pick your field from the list.","website_label":"Website (optional)","logo_label":"Your logo (optional)","logo_hint":"PNG, JPEG or WebP, up to 512 KB. It is looked at before it appears on the site.","logo_too_big":"That picture is over 512 KB. Use a smaller one.","logo_bad_type":"That file is not a PNG, JPEG or WebP picture.","regno_label":"Company or VAT number (optional)","regno_hint":"Stored as you write it. Rotabo does not check it against any register, and does not claim to."},"main_partner":{"label":"Main Partner","invite":"This place is held for an organisation that stands behind the idea. It costs nothing, and it never will."}};</script>
+<div id="nb-native-store" hidden>
 <!-- Filled by the band script at the bottom of the page. It ships empty and
      stays hidden until there is something to run, so a database that does not
      answer leaves no violet stripe with nothing in it. -->
@@ -1549,64 +1643,6 @@ if (window.top !== window.self) {
      which is also where the launch time and the mint address live. -->
 <div class="ticker ticker--token" id="tokenBand" hidden aria-label="Rotabo Token">
   <div class="ticker__track" id="tokenTrack"></div>
-</div>
-
-<header>
-  <div class="nav-inner">
-    <div class="brand">
-      <svg viewBox="0 0 200 260"><use xlink:href="#diamondShape" href="#diamondShape" fill="url(#diamondGrad)"/></svg>
-      <svg class="mark-gold" viewBox="0 0 200 260"><use xlink:href="#diamondShape" href="#diamondShape" fill="url(#diamondGold)"/></svg>
-      Rotabo
-    </div>
-    <nav class="links">
-      <a class="biz" href="/business.html" data-i18n="nav.business">Business</a>
-      <a href="/account.html" data-i18n="nav.account">My account</a>
-      <!-- No class of its own: nav.links a already draws the frame, the radius
-           and the padding, so this is the same object as the two beside it and
-           stays that way when they change.
-
-           Shown in every language. It was briefly gated to the seven languages
-           /afise carries, on the reasoning that sending a Japanese visitor to
-           download a Romanian PDF is a dead end. That reasoning belonged to the
-           day the page held one language: it now holds seven, English among
-           them, so anyone arriving can pick one they read. The wording lives in
-           the dictionaries because all thirty-eight need it. -->
-      <a href="/afise.html" data-i18n="nav.posters">Download Rotabo posters</a>
-    </nav>
-    <div class="lang-switcher">
-      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
-        🌐 <span id="langBtnFlag">🇬🇧</span> <span id="langBtnLabel">English</span> <span class="code" id="langBtnCode">EN</span>
-      </button>
-      <div class="lang-panel" id="langPanel">
-        <button type="button" class="lang-panel-close" id="langPanelClose" aria-label="Close">✕</button>
-        <input class="lang-search" id="langSearch" type="text" data-i18n-placeholder="lang_selector.search_placeholder" placeholder="Search language…" autocomplete="off">
-        <div class="lang-list" id="langList"></div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- Live counter: how many people have ever been on the site, and a green
-     dot saying somebody is on it now. Both come back from the one
-     site_pulse() call. Hidden until it answers, see the CSS note: a zero
-     shown before the first reply reads as "nobody" when it only means "not
-     asked yet".
-
-     The online figure itself is not printed, at the owner's word on
-     2026-09-05: a small number on a quiet hour says the opposite of what the
-     visitor total says, and the dot says the same thing without putting a
-     number on it. The call still runs and the heartbeat is still written --
-     printing it again is putting one span back, and it will not restart from
-     zero when it happens. -->
-<div class="pulse-bar" id="pulseBar" role="status" aria-live="polite">
-  <span class="pulse-item">
-    <span class="pulse-dot" aria-hidden="true"></span>
-    <span data-i18n="pulse.online">online now</span>
-  </span>
-  <span class="pulse-item">
-    <span class="pulse-num" id="pulseTotal">–</span>
-    <span data-i18n="pulse.total">visitors so far</span>
-  </span>
 </div>
 
 <section class="hero">
@@ -1664,7 +1700,7 @@ if (window.top !== window.self) {
     </a>
   </div>
 
-  <p class="origin-badge"><img class="flagimg" src="/flags/ch.png" alt="Switzerland" decoding="async"><span data-i18n="hero.origin_badge">Made in Switzerland — for the whole world</span></p>
+  
   <div class="diamond-hero-pair">
     <svg class="diamond-hero" viewBox="0 0 200 260"><use xlink:href="#diamondShape" href="#diamondShape" fill="url(#diamondGrad)"/></svg>
     <svg class="diamond-hero mark-gold" viewBox="0 0 200 260"><use xlink:href="#diamondShape" href="#diamondShape" fill="url(#diamondGold)"/></svg>
@@ -1694,18 +1730,23 @@ if (window.top !== window.self) {
     </div>
   </nav>
 
-  <div class="sharebar">
+  <div class="sharebar" id="nativeShareBar">
     <span class="sb-k" data-i18n="share.title">Share Rotabo</span>
-    <button class="sb-btn" type="button" data-share-copy data-i18n="share.copyLink">Copy link</button>
-    <a class="sb-btn" href="https://x.com/intent/post?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.&url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">X</a>
-    <a class="sb-btn" href="https://wa.me/?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%20https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="sb-btn" href="https://t.me/share/url?url=https%3A%2F%2Frotabo.app%2F&text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them." target="_blank" rel="noopener">Telegram</a>
-    <a class="sb-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">Facebook</a>
-    <a class="sb-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="sb-btn" href="https://www.threads.net/intent/post?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%20https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">Threads</a>
-    <a class="sb-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Frotabo.app%2F&title=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them." target="_blank" rel="noopener">Reddit</a>
-    <!--email_off--><a class="sb-btn" href="mailto:?subject=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.&body=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%0A%0Ahttps%3A%2F%2Frotabo.app%2F">Email</a><!--email_on-->
-    <button class="sb-btn" type="button" data-share-sheet hidden>More</button>
+    <button class="sb-btn" type="button" data-share-copy data-i18n="share.copyLink" aria-live="polite">Copy link</button>
+    <a class="sb-btn" data-share-to="x" href="https://x.com/intent/post?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.&url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">X</a>
+    <a class="sb-btn" data-share-to="whatsapp" href="https://wa.me/?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%20https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="sb-btn" data-share-to="telegram" href="https://t.me/share/url?url=https%3A%2F%2Frotabo.app%2F&text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them." target="_blank" rel="noopener">Telegram</a>
+    <a class="sb-btn" data-share-to="snapchat" href="https://www.snapchat.com/scan?attachmentUrl=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener noreferrer">Snapchat</a>
+    <a class="sb-btn" data-share-to="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">Facebook</a>
+    <a class="sb-btn" data-share-to="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="sb-btn" data-share-to="threads" href="https://www.threads.com/intent/post?text=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%20https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">Threads</a>
+    <a class="sb-btn" data-share-to="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Frotabo.app%2F&title=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them." target="_blank" rel="noopener">Reddit</a>
+    <a class="sb-btn" data-share-to="pinterest" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener noreferrer">Pinterest</a>
+    <a class="sb-btn" data-share-instagram href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><bdi>Instagram</bdi> · <span data-i18n="share.copyLink">Copy link</span></a>
+    <!--email_off--><a class="sb-btn" data-share-to="email" href="mailto:?subject=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.&body=People%20need%20things.%20People%20have%20things.%20Rotabo%20connects%20them.%0A%0Ahttps%3A%2F%2Frotabo.app%2F">Email</a><!--email_on-->
+    <button class="sb-btn" type="button" data-share-sheet data-i18n="share.title" hidden>Share Rotabo</button>
+    <p data-instagram-note hidden role="status"></p>
+    <label data-share-manual hidden><span data-i18n="share.copyLink">Copy link</span> <input type="url" readonly dir="ltr" value="https://rotabo.app/"></label>
   </div>
 
   <!-- The payment line and who is on Rotabo, above the three dark boxes of
@@ -1738,53 +1779,6 @@ if (window.top !== window.self) {
        partner we do not have. -->
   <div class="main-partner">
     <div class="mp-list" id="mainPartnerList" hidden></div>
-    <!-- The other three sites hold the band until a paying partner takes it,
-         side by side and the same size: none is the main one. Each wears
-         its own ground and its own wordmark -- redrawn in this page's
-         lavender they would be different marks. The invitation below is
-         hidden while the place is occupied, and renderMainPartner() hides
-         this whole band the moment a real principal sponsor exists, so a
-         stand-in is never shown next to a real partner.
-
-         The "Main Partner" heading above them is gone. The owner's own
-         sites are not a partner, and calling them one was the band
-         claiming something it did not have. -->
-    <div class="mp-brands" id="mainPartnerBrands">
-      <a class="mp-brand mp-gift" href="https://gift.ceo" target="_blank" rel="noopener">
-        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/gift-mark.svg" width="40" height="40" alt="">gift<b>.ceo</b></span>
-        <span class="mp-gc-tag">Only CEOs give here.</span>
-      </a>
-      <a class="mp-brand mp-topten" href="https://topten.one" target="_blank" rel="noopener">
-        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/topten-mark.png" width="40" height="40" alt="">TopTen<b>.one</b></span>
-        <span class="mp-gc-tag">Be the one.</span>
-      </a>
-      <a class="mp-brand mp-selfies" href="https://selfies.lol" target="_blank" rel="noopener">
-        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/selfies-mark.png" width="40" height="40" alt="">selfies<b>.lol</b></span>
-        <span class="mp-gc-tag">Make your campus impossible to ignore.</span>
-      </a>
-      <!-- selfish.now, the fourth sister site, on the owner's instruction. It has
-           no icon of its own -- its mark is the wordmark in its masthead -- so
-           the card carries that wordmark, cropped at 2x from the live site on
-           its own dark ground (#151515), where the others carry their square marks. -->
-      <a class="mp-brand mp-selfish" href="https://selfish.now" target="_blank" rel="noopener">
-        <span class="mp-gc-mark"><img class="mp-gc-logo mp-sn-logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="">selfish<b>.now</b></span>
-        <span class="mp-gc-tag">Am I selfish for this?</span>
-      </a>
-      <!-- AutoSport Event (Sibiu), added beside the sister sites on the owner's
-           instruction. Its own logo, on a light card rather than a dark plate:
-           the mark carries the wordmark, so the card stays out of its way. -->
-      <a class="mp-brand mp-autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
-        <img class="mp-as-logo" src="/autosportevent-logo.png" alt="AutoSport Event" width="150" height="100" decoding="async">
-        <span class="mp-gc-tag">Motorsport events · Sibiu</span>
-      </a>
-      <!-- Restaurant Gemsstübli (Schaffhausen), the fifth card, on the owner's
-           instruction. Same light family panel; its round badge carries the
-           name, so it stands where the others have a mark and a name. -->
-      <a class="mp-brand mp-gemsstuebli" href="https://www.gemsstuebli.ch" target="_blank" rel="noopener">
-        <img class="mp-as-logo" src="/gemsstuebli-logo.png" alt="Restaurant Gemsstübli" width="300" height="249" decoding="async">
-        <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
-      </a>
-    </div>
     <p class="mp-invite" id="mainPartnerInvite" data-i18n="main_partner.invite" hidden>This place is held for an organisation that stands behind the idea. It costs nothing, and it never will.</p>
   </div>
 
@@ -2164,31 +2158,8 @@ if (window.top !== window.self) {
   </div>
 </section>
 
-<!-- Become a Rotabo agent. Deliberately vague on terms: what an agent
-     gets is a conversation, not a number promised by a web page. The form
-     only writes -- applications are read in the database, never listed
-     back to the site. -->
-<section class="board-section" id="agent">
-  <h2 data-i18n="agent.title">Become a Rotabo agent</h2>
-  <p class="board-sub" data-i18n="agent.subtitle">Rotabo works where someone brings it. If you want to be the person who opens your city — talking to the people who offer services, and to the organisations that meet the people who need them — write to me. Tell me where you are and what you would start with.</p>
 
-  <form class="board-form" id="agentForm" novalidate>
-    <div class="board-row">
-      <input type="text" id="agName" maxlength="120" required data-i18n-placeholder="agent.name_placeholder" placeholder="Your name" autocomplete="name">
-      <input type="email" id="agEmail" maxlength="160" required data-i18n-placeholder="agent.email_placeholder" placeholder="Email" autocomplete="email">
-    </div>
-    <div class="board-row">
-      <input type="text" id="agCountry" maxlength="80" data-i18n-placeholder="agent.country_placeholder" placeholder="Country" autocomplete="country-name" class="has-cascade">
-      <input type="text" id="agCity" maxlength="80" data-i18n-placeholder="agent.city_placeholder" placeholder="City" autocomplete="address-level2" class="has-cascade">
-    </div>
-    <textarea id="agMessage" maxlength="2000" data-i18n-placeholder="agent.message_placeholder" placeholder="What would you start with?"></textarea>
-    <div class="board-actions">
-      <button type="submit" class="form-submit" data-i18n="agent.submit">Send</button>
-      <span class="board-count" id="agentOk" hidden data-i18n="agent.sent">Thank you — I will write back.</span>
-      <span class="form-error" id="agentError" hidden data-i18n="generic_form.error">Something went wrong. Please try again.</span>
-    </div>
-  </form>
-</section>
+</div>
 
 <!-- "See who is here" used to jump straight to browse.html with no place in it,
      so a visitor in Frankfurt landed on every listing in the world and had to
@@ -2232,7 +2203,7 @@ if (window.top !== window.self) {
   <div class="modal-box">
     <button type="button" class="modal-close" onclick="closeModal('findDriverModal')" aria-label="Close">✕</button>
     <h3 data-i18n="find_form.title">Find a driver</h3>
-    <p class="modal-sub" data-i18n="find_form.subtitle">Tell us who you are and where you are. Choose how long you want to stay visible — drivers who see your listing can call you directly.</p>
+    <p class="modal-sub" data-i18n="neighbourhood.askText">Tell us what you need, where and when.</p>
     <form id="findDriverForm" novalidate>
       <div class="form-field">
         <label for="fd_name" data-i18n="find_form.name_label">Your name</label>
@@ -2254,12 +2225,11 @@ if (window.top !== window.self) {
       <div class="form-field">
         <label for="fd_phone" data-i18n="find_form.phone_label">Phone number</label>
         <input type="tel" id="fd_phone" name="client_phone" required autocomplete="tel" placeholder="+41 79 123 45 67" pattern="[0-9+\(\)\-\s]{6,20}">
-        <span class="field-hint" data-i18n="visibility.phone_hint">Include your country code. Your phone is shown only to viewers who paid for full access — not to everyone browsing.</span>
       </div>
       <div class="form-field">
         <label for="fd_address" data-i18n="find_form.address_label">Address</label>
         <input type="text" id="fd_address" name="address" required autocomplete="street-address">
-        <span class="field-hint" data-i18n="visibility.address_hint">Your address is shown only to viewers who paid for full access, same as your phone number.</span>
+        <span class="field-hint" data-i18n="neighbourhood.privateContact">Contact details are visible only to people with authorised access.</span>
       </div>
       <div class="form-field">
         <label for="fd_note" data-i18n="find_form.note_label">Tell us more (optional)</label>
@@ -2284,7 +2254,7 @@ if (window.top !== window.self) {
   <div class="modal-box">
     <button type="button" class="modal-close" onclick="closeModal('becomeDriverModal')" aria-label="Close">✕</button>
     <h3 data-i18n="drive_form.title">Become a driver</h3>
-    <p class="modal-sub" data-i18n="drive_form.subtitle">Create your driver listing. Choose how long you want to stay visible — people looking for a driver can then call you directly.</p>
+    <p class="modal-sub" data-i18n="neighbourhood.giveText">Offer your time, your skills or something to lend.</p>
     <form id="becomeDriverForm" novalidate>
       <div class="form-field">
         <label for="bd_name" data-i18n="drive_form.name_label">Your name</label>
@@ -2306,12 +2276,11 @@ if (window.top !== window.self) {
       <div class="form-field">
         <label for="bd_phone" data-i18n="drive_form.phone_label">Phone number</label>
         <input type="tel" id="bd_phone" name="phone" required autocomplete="tel" placeholder="+41 79 123 45 67" pattern="[0-9+\(\)\-\s]{6,20}">
-        <span class="field-hint" data-i18n="visibility.phone_hint">Include your country code. Your phone is shown only to viewers who paid for full access — not to everyone browsing.</span>
       </div>
       <div class="form-field">
         <label for="bd_address" data-i18n="drive_form.address_label">Address</label>
         <input type="text" id="bd_address" name="address" required autocomplete="street-address">
-        <span class="field-hint" data-i18n="visibility.address_hint">Your address is shown only to viewers who paid for full access, same as your phone number.</span>
+        <span class="field-hint" data-i18n="neighbourhood.privateContact">Contact details are visible only to people with authorised access.</span>
       </div>
       <div class="form-field">
         <label for="bd_license_year" data-i18n="drive_form.license_year_label">Year you obtained your driving licence</label>
@@ -2367,7 +2336,7 @@ if (window.top !== window.self) {
     <a class="company-site" id="companySite" target="_blank" rel="noopener" hidden></a>
 
     <div id="companyLocked">
-      <p class="company-locked-body" id="companyLockedBody" data-i18n="company_view.locked">To see what they are looking for or offering, and how to reach them, you need to be registered yourself. Registering is free. After that, 2 CHF opens this field for a year.</p>
+      <p class="company-locked-body" id="companyLockedBody" data-i18n="neighbourhood.privateContact">Contact details are visible only to people with authorised access.</p>
       <button type="button" class="form-submit" id="companyUnlock" data-i18n="company_view.unlock_btn">See what they need</button>
     </div>
 
@@ -2418,12 +2387,11 @@ if (window.top !== window.self) {
       <div class="form-field">
         <label for="gl_phone" data-i18n="generic_form.phone_label">Phone number</label>
         <input type="tel" id="gl_phone" name="phone" required autocomplete="tel" placeholder="+41 79 123 45 67" pattern="[0-9+\(\)\-\s]{6,20}">
-        <span class="field-hint" data-i18n="visibility.phone_hint">Include your country code. Your phone is shown only to viewers who paid for full access — not to everyone browsing.</span>
       </div>
       <div class="form-field">
         <label for="gl_address" data-i18n="generic_form.address_label">Address</label>
         <input type="text" id="gl_address" name="address" required autocomplete="street-address">
-        <span class="field-hint" data-i18n="visibility.address_hint">Your address is shown only to viewers who paid for full access, same as your phone number.</span>
+        <span class="field-hint" data-i18n="neighbourhood.privateContact">Contact details are visible only to people with authorised access.</span>
       </div>
       <div class="form-field biz-only">
         <label for="gl_website" data-i18n="company_form.website_label">Website (optional)</label>
@@ -2588,51 +2556,9 @@ if (window.top !== window.self) {
   </div>
 </div>
 
-<!-- The big sponsor box, last thing before the footer: the four tiers once
-     more, where a visitor who has read the whole page lands. Same form,
-     same Payment Links, same list -- only the size is new. -->
-<section class="sponsor-cta" id="sponsor-cta" aria-labelledby="sponsorCtaTitle">
-  <div class="cat" data-i18n="supporters.cat">SUPPORTERS</div>
-  <h2 id="sponsorCtaTitle" data-i18n="supporters.box_title">Become a sponsor of Rotabo</h2>
-  <p data-i18n="supporters.box_line">Put your name behind neighbours helping neighbours. From 100 CHF, one payment, and your name is on the list the moment it goes through.</p>
-  <div class="sponsor-tiers">
-    <button type="button" class="tier-btn" onclick="openSponsorModal('bronze')"><span data-i18n="supporters.tier_bronze">Bronze — 100 CHF</span><span class="tier-fx" data-chf="100"></span></button>
-    <button type="button" class="tier-btn" onclick="openSponsorModal('silver')"><span data-i18n="supporters.tier_silver">Silver — 300 CHF</span><span class="tier-fx" data-chf="300"></span></button>
-    <button type="button" class="tier-btn" onclick="openSponsorModal('gold')"><span data-i18n="supporters.tier_gold">Gold — 750 CHF</span><span class="tier-fx" data-chf="750"></span></button>
-    <button type="button" class="tier-btn" onclick="openSponsorModal('platinum')"><span data-i18n="supporters.tier_platinum">Platinum — 10 000 CHF</span><span class="tier-fx" data-chf="10000"></span></button>
-  </div>
-</section>
-
-<footer>
-  <p class="legal" data-i18n="footer.legal">Rotabo is a technology platform. Drivers are independent providers, not employees of Rotabo.</p>
-  <div class="flinks">
-    <a href="/terms.html" data-i18n="footer.terms">Terms</a>
-    <a href="/privacy.html" data-i18n="footer.privacy">Privacy</a>
-    <a href="#sponsor" data-i18n="footer.supporters">Supporters</a>
-    <a href="/afise.html" data-i18n="footer.posters">Posters</a>
-  </div>
-  <div class="flinks">
-    <!--email_off--><a href="mailto:support@rotabo.app" data-i18n="footer.contact">Contact</a><!--email_on-->
-    <a href="https://x.com/supportrotabo" target="_blank" rel="noopener" aria-label="Rotabo on X">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-    </a>
-  </div>
-  <p><a class="peerpush-badge" href="https://peerpush.com/p/rotabo" target="_blank" rel="noopener"><img src="https://peerpush.com/p/rotabo/badge.png" alt="Rotabo on PeerPush" width="230" height="65" loading="lazy" decoding="async"></a></p>
-  <p><span class="swissbadge"><svg viewBox="0 0 32 32" width="13" height="13" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#D52B1E"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Swiss made &middot; Available worldwide</span></p>
-  <p class="copyright" data-i18n="footer.copyright">© 2026 Rotabo</p>
-</footer>
 
 <script>
 (function(){
-  // Visibility tiers, reused for both the client and driver forms: 1 CHF
-  // buys 1 month, 2 CHF buys 12 months. Same two Payment Links regardless
-  // of which form is submitted -- the webhook tells the tables apart by
-  // client_reference_id, and the tier by the Stripe amount paid.
-  var TIER_LINKS = {
-    "1": "https://buy.stripe.com/bJedR2eZo5ANe10b8w0co0b",
-    "12": "https://buy.stripe.com/6oU6oA18y8MZ9KKgsQ0co0c"
-  };
-
   // Dial codes for the same 193 UN member states offered in #countryList,
   // used to auto-fill the phone field's country code once a country is
   // recognized, and to normalize a locally-formatted number (leading
@@ -2891,8 +2817,7 @@ if (window.top !== window.self) {
   }
 
   [["fd_country", "fd_city"], ["bd_country", "bd_city"],
-   ["gl_country", "gl_city"], ["sp_country", "sp_city"],
-   ["agCountry", "agCity"]].forEach(function(pair){
+   ["gl_country", "gl_city"], ["sp_country", "sp_city"]].forEach(function(pair){
     var country = document.getElementById(pair[0]);
     var city = document.getElementById(pair[1]);
     attachCascade(country, localizedCountries, true);
@@ -2925,16 +2850,27 @@ if (window.top !== window.self) {
   // silent skips the modal's cta_* GA event, for reopens the visitor did
   // not ask for (coming back from the code step, say) -- those used to
   // count as a second click on the button that opened it in the first place.
+  function isEmbedded(panel){
+    return !!panel.closest("#nb-form-slot, .neighbourhood .nb-native-form");
+  }
   function showModal(id, silent){
-    document.getElementById(id).classList.add("open");
-    document.body.style.overflow = "hidden";
+    var panel = document.getElementById(id);
+    if (!panel) return;
+    if (panel.closest("#nb-native-store")) document.body.appendChild(panel);
+    if (!isEmbedded(panel)) {
+      panel.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
     if (!silent && window.gtag && MODAL_GA_EVENTS[id]) gtag("event", MODAL_GA_EVENTS[id]);
     prefillLocation(id);
   }
   window.openModal = function(id){ showModal(id, false); };
   window.closeModal = function(id){
-    document.getElementById(id).classList.remove("open");
-    document.body.style.overflow = "";
+    var panel = document.getElementById(id);
+    if (!panel || isEmbedded(panel)) return;
+    panel.classList.remove("open");
+    var openPanel = Array.prototype.some.call(document.querySelectorAll(".modal-overlay.open"), function(el){ return !isEmbedded(el); });
+    document.body.style.overflow = openPanel ? "hidden" : "";
   };
   document.querySelectorAll(".modal-overlay").forEach(function(overlay){
     overlay.addEventListener("click", function(e){
@@ -2979,20 +2915,6 @@ if (window.top !== window.self) {
   }
   function hideError(el){
     el.classList.remove("show");
-  }
-
-  // UNUSED since 2026-08-22, kept deliberately. These two picked which of
-  // the two listing Payment Links to send the browser to, from the tier
-  // radios that the free-listing period removed from the three forms.
-  // Nothing calls them now; they are the other half of the restore path
-  // described at the forms and in create-listing, so that charging for
-  // listings again is putting markup back rather than rewriting logic.
-  function tierMonthsFor(form){
-    var checked = form.querySelector('input[name="tier"]:checked');
-    return checked ? checked.value : "1";
-  }
-  function tierLinkFor(form){
-    return TIER_LINKS[tierMonthsFor(form)];
   }
 
   // ---- Email verification gate ----
@@ -3357,8 +3279,9 @@ if (window.top !== window.self) {
   // invitation line and shows no empty list.
   function renderMainPartner(rows){
     var list = document.getElementById("mainPartnerList");
-    if (!list || !rows || !rows.length) return;
-    list.innerHTML = "";
+    if (!list) return;
+    list.textContent = "";
+    if (!rows || !rows.length) { list.hidden = true; return; }
     rows.forEach(function(row){
       var line = document.createElement("div");
       var name;
@@ -3387,10 +3310,6 @@ if (window.top !== window.self) {
     // removed: the i18n engine still rewrites it on every language switch.
     var invite = document.getElementById("mainPartnerInvite");
     if (invite) invite.hidden = true;
-    // A paying partner takes the band; the two stand-ins step out together
-    // rather than sharing it.
-    var tt = document.getElementById("mainPartnerBrands");
-    if (tt) tt.hidden = true;
   }
 
   // ---- the supporters list itself ----
@@ -3633,7 +3552,7 @@ if (window.top !== window.self) {
 
 <script>
 (function(){
-  var LANGS = [
+  var LANGS = (window.RotaboLang && window.RotaboLang.catalog) || [
     {code:"en",name:"English",flag:"🇬🇧"},{code:"it",name:"Italiano",flag:"🇮🇹"},{code:"ro",name:"Română",flag:"🇷🇴"},
     {code:"es",name:"Español",flag:"🇪🇸"},{code:"fr",name:"Français",flag:"🇫🇷"},{code:"de",name:"Deutsch",flag:"🇩🇪"},
     {code:"pt",name:"Português",flag:"🇵🇹"},{code:"zh",name:"中文",flag:"🇨🇳"},{code:"ar",name:"العربية",flag:"🇸🇦"},
@@ -3689,17 +3608,32 @@ if (window.top !== window.self) {
       if (val !== undefined) el.setAttribute("placeholder", val);
     });
     if (window.__afterTranslate) { try { window.__afterTranslate(dict); } catch (e) {} }
+    window.rotaboHasPageLanguage = !!dict.neighbourhood;
+    document.dispatchEvent(new CustomEvent("rotabo:language", { detail: dict }));
   }
 
+  function languageFlag(lang){
+    var img = document.createElement("img");
+    var country = Array.from(lang.flag).map(function(c){ return String.fromCharCode(c.codePointAt(0) - 127397); }).join("").toLowerCase();
+    img.src = lang.flagPath || ("/flags/" + country + ".png");
+    img.alt = "";
+    img.width = 22;
+    img.height = 16;
+    img.className = "flagimg";
+    return img;
+  }
   function setLangUI(code){
     var lang = LANGS.find(function(l){ return l.code === code; }) || LANGS[0];
-    var CF = window.RotaboCountries;
-    var lf = document.getElementById("langBtnFlag");
-    lf.innerHTML = (CF && CF.flagImgFor(CF.isoFromFlag(lang.flag), lang.name)) || "";
-    document.getElementById("langBtnLabel").textContent = lang.name;
+    document.getElementById("langBtnFlag").replaceChildren(languageFlag(lang));
+    var label = document.getElementById("langBtnLabel");
+    label.textContent = lang.name;
+    label.lang = lang.code;
+    label.dir = lang.dir || (RTL_LANGS.indexOf(code) !== -1 ? "rtl" : "ltr");
     document.getElementById("langBtnCode").textContent = lang.code.toUpperCase();
     document.querySelectorAll(".lang-option").forEach(function(btn){
-      btn.classList.toggle("active", btn.getAttribute("data-code") === code);
+      var active = btn.getAttribute("data-code") === code;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
     document.documentElement.setAttribute("lang", code);
     document.documentElement.setAttribute("dir", RTL_LANGS.indexOf(code) !== -1 ? "rtl" : "ltr");
@@ -3716,11 +3650,17 @@ if (window.top !== window.self) {
   // background, whenever another language is chosen (SW-precached, so
   // it costs nothing after the first visit).
   var enWarm = null;
+  function currentLocaleLabels(code,dict){
+    var service=window.RotaboLang;
+    return service && service.applyCurrentLabels ? service.applyCurrentLabels(code,dict) : dict;
+  }
   function warmEnglish(){
     if (cache.en || enWarm) return;
     enWarm = fetch("locales/en.json")
       .then(function(res){ return res.ok ? res.json() : null; })
-      .then(function(dict){ if (dict && !cache.en) cache.en = dict; })
+      .then(function(dict){
+        if (dict && (!cache.en || (!cache.en.neighbourhood && dict.neighbourhood))) cache.en = forThisSide(currentLocaleLabels("en",dict));
+      })
       .catch(function(){ enWarm = null; });
   }
   /* business.html is this same file with data-mode set, so it loads the same
@@ -3733,7 +3673,7 @@ if (window.top !== window.self) {
   function forThisSide(dict){
     if (!BIZ || !dict || !dict.business) return dict;
     var out = {};
-    Object.keys(dict).forEach(function(k){ if (k !== "business") out[k] = dict[k]; });
+    Object.keys(dict).forEach(function(k){ out[k] = dict[k]; });
     // Deep, and copying rather than writing through: the personal dictionary
     // is the same object, and overwriting a nested group in place would leave
     // the business wording on the page after switching back.
@@ -3755,10 +3695,24 @@ if (window.top !== window.self) {
     return out;
   }
 
-  function loadLang(code){
+  var requestedLanguage = null;
+  var marketCopies = null;
+  function completeMarketCopy(dict, code){
+    if (dict.neighbourhood && dict.neighbourhood.installCard) return dict;
+    // An older service worker can answer the standard dictionary URL from its
+    // cache. This distinct published path supplies the new copy on that visit.
+    if (!marketCopies) marketCopies = fetch("/market-copy.json")
+      .then(function(r){return r.ok ? r.json() : null;})
+      .catch(function(){ marketCopies = null; return null; });
+    return marketCopies.then(function(all){
+      return all && all[code] ? Object.assign({}, dict, {neighbourhood:all[code]}) : dict;
+    });
+  }
+  function loadLang(code, refresh){
+    requestedLanguage = code;
     var seq = ++loadSeq;
     if (code !== "en") warmEnglish();
-    if (cache[code]){
+    if (!refresh && cache[code] && cache[code].neighbourhood){
       // Language and direction go on the document first: applyTranslations
       // fires __afterTranslate, and a listener there (the city picker, which
       // localises country names) would otherwise read the language the
@@ -3769,11 +3723,16 @@ if (window.top !== window.self) {
       applyTranslations(cache[code]);
       return Promise.resolve();
     }
-    return fetch("locales/" + code + ".json")
-      .then(function(res){
+    var first = window.rotaboFirstLocale;
+    if (first && code === first.code) window.rotaboFirstLocale = null;
+    function fetchDictionary(){
+      return fetch("locales/" + code + ".json", refresh ? { cache: "reload" } : undefined).then(function(res){
         if (!res.ok) throw new Error("Failed to load " + code);
         return res.json();
-      })
+      });
+    }
+    var request = !refresh && first && first.code === code ? first.request.then(function(d){return d || fetchDictionary();}) : fetchDictionary();
+    return request.then(function(dict){return completeMarketCopy(currentLocaleLabels(code,dict),code);})
       .then(function(dict){
         cache[code] = forThisSide(dict);
         if (seq !== loadSeq) return;
@@ -3786,16 +3745,30 @@ if (window.top !== window.self) {
       })
       .catch(function(err){
         console.error("i18n:", err);
-        if (seq === loadSeq && code !== "en") return loadLang("en");
+        if (!refresh && seq === loadSeq && code !== "en") return loadLang("en");
       });
   }
+
+  // A pre-redesign worker can supply old dictionaries until the new one activates.
+  // Repaint the active language in place so typed form fields survive the handoff.
+  window.rotaboT.refreshIfStale = function(){
+    if (!window.__dict || window.__dict.neighbourhood) return false;
+    Object.keys(cache).forEach(function(code){ if (!cache[code].neighbourhood) delete cache[code]; });
+    enWarm = null;
+    loadLang(requestedLanguage || document.documentElement.lang || "en", true);
+    return true;
+  };
 
   function selectLang(code){
     // Storage can be denied outright (cookies blocked, private mode);
     // the choice must still apply to this page instead of throwing away
     // the whole click.
-    try { localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
-    loadLang(code);
+    var R = window.RotaboLang;
+    if (R && R.select && R.observe) R.select(code);
+    else {
+      try { localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
+      loadLang(code);
+    }
     closePanel();
     // The "≈ local price" hints follow the chosen language, not the OS
     // locale -- tell fx.js so anything showing one gets redrawn.
@@ -3844,9 +3817,17 @@ if (window.top !== window.self) {
       btn.className = "lang-option";
       btn.setAttribute("data-code", lang.code);
       btn.setAttribute("data-search", (lang.name + " " + lang.code).toLowerCase());
-      var CF = window.RotaboCountries;
-      var pic = (CF && CF.flagImgFor(CF.isoFromFlag(lang.flag), "")) || lang.flag;
-      btn.innerHTML = '<span>' + pic + ' ' + lang.name + '</span><span class="lo-code">' + lang.code.toUpperCase() + '</span>';
+      var label = document.createElement("span");
+      label.lang = lang.code;
+      label.dir = lang.dir || (RTL_LANGS.indexOf(lang.code) !== -1 ? "rtl" : "ltr");
+      label.appendChild(languageFlag(lang));
+      label.appendChild(document.createTextNode(lang.name));
+      var shortCode = document.createElement("span");
+      shortCode.className = "lo-code";
+      shortCode.setAttribute("aria-hidden", "true");
+      shortCode.textContent = lang.code.toUpperCase();
+      btn.appendChild(label);
+      btn.appendChild(shortCode);
       btn.addEventListener("click", function(){ selectLang(lang.code); });
       list.appendChild(btn);
     });
@@ -3879,20 +3860,10 @@ if (window.top !== window.self) {
       if (e.key === "Escape") closePanel();
     });
 
-    // Saved choice first, then the country, then the browser, then English. This used to fall
-    // straight from "saved" to "en", so every first-time visitor on earth was
-    // served English regardless of what their browser asked for -- and the
-    // other thirty-seven dictionaries were reachable only by finding the flag
-    // menu. lang.js holds the order of authority; LANGS is passed in because
-    // this page owns the menu and decides what is in it.
-    // ready() waits for the country; a pick from the menu made meanwhile
-    // has already raised loadSeq, and stands.
     var R = window.RotaboLang;
-    function open(){
-      if (loadSeq) return;
-      loadLang(R ? R.preferred(LANGS.map(function(l){ return l.code; })) : "en");
-    }
-    if (R && R.ready) R.ready(open); else open();
+    if (R && R.observe) R.observe(loadLang, LANGS.map(function(l){ return l.code; }));
+    else if (R && R.ready) R.ready(function(){ if (!loadSeq) loadLang(R.preferred()); });
+    else if (!loadSeq) loadLang("en");
   });
 })();
 
@@ -3906,7 +3877,9 @@ if ("serviceWorker" in navigator) {
     var KEY = "rotabo-sw-last-update", DAY = 864e5, checkedAt = 0, reloaded = false;
     var hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (window.rotaboT && window.rotaboT.refreshIfStale && window.rotaboT.refreshIfStale()) return;
       if (!hadController || reloaded || Date.now() - checkedAt > 30000) return;
+      if (document.querySelector("#nb-form-slot form")) return;
       reloaded = true;
       location.reload();
     });
@@ -3939,8 +3912,10 @@ if ("serviceWorker" in navigator) {
   // decides the install criteria are met) get manual instructions
   // instead, since there's no programmatic install API for them.
   var deferredPrompt = null;
+  var prompting = false;
   var installBtn = document.getElementById("installBtn");
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  var isIOS = !window.MSStream && (/iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
   var isStandalone = window.matchMedia("(display-mode: standalone)").matches
     || window.navigator.standalone === true;
 
@@ -3954,35 +3929,41 @@ if ("serviceWorker" in navigator) {
   });
 
   window.addEventListener("appinstalled", function(){
+    isStandalone = true;
     deferredPrompt = null;
     if (installBtn) installBtn.style.display = "none";
   });
 
+  function manualInstall(){
+    document.getElementById("installGeneric").style.display = isIOS ? "none" : "block";
+    document.getElementById("installSteps").style.display = isIOS ? "flex" : "none";
+    openModal("installModal");
+  }
   if (installBtn) {
     installBtn.addEventListener("click", function(){
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function(){ deferredPrompt = null; });
-        return;
-      }
-      // iOS has no install API at all -- Safari's Share sheet is the
-      // only way, always manual, no matter what any site's code does.
-      // Show the numbered steps there instead of the one-line generic
-      // fallback used for browsers that just haven't fired
-      // beforeinstallprompt yet (e.g. Firefox desktop).
-      document.getElementById("installGeneric").style.display = isIOS ? "none" : "block";
-      document.getElementById("installSteps").style.display = isIOS ? "flex" : "none";
-      openModal("installModal");
+      if (isStandalone || prompting) return;
+      if (!deferredPrompt) { manualInstall(); return; }
+      var invitation = deferredPrompt;
+      deferredPrompt = null;
+      prompting = true;
+      // The event can be used only once. A dismissed sheet needs no second prompt.
+      var outcome;
+      try { outcome = invitation.prompt(); } catch (error) { outcome = Promise.reject(error); }
+      Promise.all([outcome, invitation.userChoice]).then(function(){
+        prompting = false;
+      }, function(error){
+        prompting = false;
+        if (!isStandalone && (!error || error.name !== "AbortError")) manualInstall();
+      });
     });
   }
 })();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/lang.js?v=480faff1"></script>
 <script src="/countries.js?v=fcfa00c7"></script>
 <script src="/fx.js?v=3d6f1552"></script>
-<script src="/viewer.js?v=c7d17efd"></script>
+<script src="/viewer.js?v=49afc0dd"></script>
 <script>
 // The tier pickers quote francs, and most of the world cannot price a
 // franc. fx.js already works out the reader's own currency, so put its
@@ -4016,7 +3997,7 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 <script>
-// Ideas board and agent form.
+// Ideas board.
 //
 // A second Supabase client on the page, with the default storage key, so
 // it reads the same signed-in session viewer.js and account.html write.
@@ -4220,44 +4201,6 @@ if ("serviceWorker" in navigator) {
     load();
   };
 
-  // Become an agent. Writes only: there is no policy that reads this
-  // table back, so nobody can list who else applied.
-  var agForm = document.getElementById("agentForm");
-  if (agForm) {
-    agForm.addEventListener("submit", function(e){
-      e.preventDefault();
-      var ok  = document.getElementById("agentOk");
-      var err = document.getElementById("agentError");
-      if (ok) ok.hidden = true;
-      if (err) err.hidden = true;
-
-      var name  = (document.getElementById("agName").value || "").trim();
-      var email = (document.getElementById("agEmail").value || "").trim();
-      if (name.length < 2 || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) {
-        if (err) err.hidden = false;
-        return;
-      }
-      var btn = agForm.querySelector("button[type=submit]");
-      if (btn) btn.disabled = true;
-
-      sb.from("agent_applications").insert({
-        user_id: me ? me.id : null,
-        name: name.slice(0, 120),
-        email: email.slice(0, 160),
-        country: (document.getElementById("agCountry").value || "").trim().slice(0, 80) || null,
-        city:    (document.getElementById("agCity").value    || "").trim().slice(0, 80) || null,
-        message: (document.getElementById("agMessage").value || "").trim().slice(0, 2000) || null
-      }).then(function(res){
-        if (btn) btn.disabled = false;
-        if (res && res.error) { if (err) err.hidden = false; return; }
-        agForm.reset();
-        if (ok) ok.hidden = false;
-      }).catch(function(){
-        if (btn) btn.disabled = false;
-        if (err) err.hidden = false;
-      });
-    });
-  }
 })();
 </script>
 <script>
@@ -4645,126 +4588,6 @@ if ("serviceWorker" in navigator) {
   });
 })();
 </script>
-<script>
-(function(){
-  try {
-    var sid = localStorage.getItem("rotabo_sid");
-    if (!sid) { sid = (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + "-" + Math.random().toString(16).slice(2))); localStorage.setItem("rotabo_sid", sid); }
-    // Written out once instead of pasted into every call. It is the public
-    // anon key -- safe in the page, it only opens what RLS already allows.
-    var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhcWZicHp3ZGdud2pvYWVkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMDkwMzgsImV4cCI6MjEwMTc4NTAzOH0.nds6gT2P32WT0wKoeCFAWuGLX3oipGKtvuU2mwdxi3w";
-    // Visitor country, read from Cloudflare's own trace endpoint on this
-    // origin -- no third-party geo service and no IP kept. Anything that
-    // is not a plain two-letter code (Tor reports "T1", a dev server has
-    // no Cloudflare in front of it) is stored as unknown. Cached for the
-    // session so only the first page load pays for the extra request.
-    function visitorCountry(){
-      var cached = null;
-      try { cached = sessionStorage.getItem("rotabo_geo"); } catch (e) {}
-      if (cached !== null) return Promise.resolve(cached || null);
-      return fetch("/cdn-cgi/trace", { cache: "no-store" })
-        .then(function(res){ return res.ok ? res.text() : ""; })
-        .then(function(txt){
-          var m = /(?:^|\n)loc=([A-Z]{2})(?:\r?\n|$)/.exec(txt || "");
-          var code = m ? m[1] : "";
-          try { sessionStorage.setItem("rotabo_geo", code); } catch (e) {}
-          return code || null;
-        })
-        .catch(function(){ return null; });
-    }
-
-    // The visits table stores the query string, and account.html is where
-    // a password-recovery link lands with its token in that query string.
-    // Analytics is not a place to write down credentials, so anything
-    // that looks like one is dropped before the row is sent. gclid stays:
-    // the paid/organic split is derived from it.
-    function safePath(){
-      try {
-        var u = new URL(location.href);
-        ["code","token","token_hash","access_token","refresh_token","otp","secret","password","email_otp"].forEach(function(k){ u.searchParams.delete(k); });
-        return u.pathname + (u.search || "");
-      } catch (e) { return location.pathname; }
-    }
-
-    visitorCountry().then(function(country){
-      fetch("https://auth.rotabo.app/rest/v1/site_visits", {
-        method: "POST",
-        headers: {
-          "apikey": ANON_KEY,
-          "Authorization": "Bearer " + ANON_KEY,
-          "Content-Type": "application/json",
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({ path: safePath(), referrer: document.referrer || null, language: navigator.language || null, session_id: sid, country: country }),
-        keepalive: true
-      }).catch(function(){});
-    });
-
-    // Visitor counter. Same sid as the visit row above, so one person is
-    // one visitor in both numbers.
-    //
-    // The online figure is no longer printed -- only the green dot beside
-    // "online now" -- but the call is unchanged: it is what writes the
-    // heartbeat, and site_pulse() returns the visitor total in the same
-    // answer. The write below is guarded on the span existing, so this keeps
-    // working with the span gone and starts printing again the moment it is
-    // put back. It stops while the tab is hidden: a browser with forty
-    // background tabs would otherwise report forty people online, and the
-    // number has to mean what it says.
-    var pulseBar    = document.getElementById("pulseBar");
-    var pulseTotal  = document.getElementById("pulseTotal");
-    var pulseOnline = document.getElementById("pulseOnline");
-    var pulseTimer  = null;
-
-    function pulse(){
-      if (document.hidden) return;
-      fetch("https://auth.rotabo.app/rest/v1/rpc/site_pulse", {
-        method: "POST",
-        headers: {
-          "apikey": ANON_KEY,
-          "Authorization": "Bearer " + ANON_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ p_session: sid })
-      })
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(rows){
-          var row = rows && rows[0];
-          if (!row || !pulseBar) return;
-          pulseTotal.textContent  = Number(row.total).toLocaleString();
-          if (pulseOnline) pulseOnline.textContent = Number(row.online).toLocaleString();
-          pulseBar.setAttribute("data-ready", "1");
-        })
-        .catch(function(){});
-    }
-
-    if (pulseBar) {
-      pulse();
-      pulseTimer = setInterval(pulse, 45000);
-      // The bar is display:none until the first answer arrives, so one
-      // failed call -- a phone that lost signal in the second the page
-      // loaded, a blocker that ate the request -- hides the counter for the
-      // next forty-five seconds. Three quick retries cost nothing and turn
-      // that into a wait nobody notices. They stop as soon as one lands.
-      (function () {
-        var incercari = 0;
-        var din_nou = setInterval(function () {
-          if (pulseBar.getAttribute("data-ready") === "1" || ++incercari > 3) {
-            clearInterval(din_nou);
-            return;
-          }
-          pulse();
-        }, 4000);
-      })();
-      // A tab brought back to the front should not wait up to 45s to be
-      // counted again -- by then its own heartbeat has already expired.
-      document.addEventListener("visibilitychange", function(){
-        if (!document.hidden) pulse();
-      });
-    }
-  } catch (e) {}
-})();
-</script>
 
 <script>
 /* The share row is static markup, so every link in it works with no script at
@@ -4777,50 +4600,112 @@ if ("serviceWorker" in navigator) {
 
   var BIZ = document.documentElement.getAttribute("data-mode") === "business";
   var SITE = BIZ ? "https://rotabo.app/business.html" : "https://rotabo.app/";
-  var PITCH = BIZ
-    ? "People need companies. People have companies. Rotabo connects them."
-    : "People need things. People have things. Rotabo connects them.";
+  var pitch;
+  var dictionary;
+  var feedback = "";
+  var feedbackTimer;
+  var copyButton = bar.querySelector("[data-share-copy]");
+  var sheet = bar.querySelector("[data-share-sheet]");
+  var instagramNote = bar.querySelector("[data-instagram-note]");
+  var manual = bar.querySelector("[data-share-manual]");
+  var manualInput = manual.querySelector("input");
+  var instagramUsed = false;
+  var instagramCopied = false;
 
-  /* The nine share links in the markup carry the personal URL and pitch,
-     written for the page they were written on. On the business side each
-     one is rewritten to carry this page: a company sharing the business
-     site should not be inviting people to the consumer one. */
-  if (BIZ) {
-    [].slice.call(bar.querySelectorAll("a.sb-btn[href]")).forEach(function(a){
-      var h = a.getAttribute("href");
-      h = h.split("https%3A%2F%2Frotabo.app%2F").join("https%3A%2F%2Frotabo.app%2Fbusiness.html");
-      h = h.split(encodeURIComponent("People need things. People have things. Rotabo connects them.")).join(encodeURIComponent(PITCH));
-      a.setAttribute("href", h);
+  function copyLabel(){
+    var share = dictionary.share || {};
+    if (feedback === "copied") return (dictionary.crypto && dictionary.crypto.copied) || "Copied";
+    if (feedback === "failed") return (dictionary.generic_form && dictionary.generic_form.error) || "Please try again.";
+    return share.copyLink || "Copy link";
+  }
+  function render(dict){
+    dictionary = dict || {};
+    var biz = dictionary.business || {};
+    pitch = BIZ
+      ? (biz.categories && biz.categories.section_lead) || (biz.hero && biz.hero.free_line) || "Find local companies on Rotabo."
+      : (dictionary.works && dictionary.works.h2) || "You need something. Someone can help.";
+    var site = encodeURIComponent(SITE);
+    var text = encodeURIComponent(pitch);
+    var withLink = encodeURIComponent(pitch + " " + SITE);
+    var links = {
+      x: "https://x.com/intent/post?text=" + text + "&url=" + site,
+      whatsapp: "https://wa.me/?text=" + withLink,
+      telegram: "https://t.me/share/url?url=" + site + "&text=" + text,
+      snapchat: "https://www.snapchat.com/scan?attachmentUrl=" + site,
+      facebook: "https://www.facebook.com/sharer/sharer.php?u=" + site,
+      linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + site,
+      threads: "https://www.threads.com/intent/post?text=" + withLink,
+      reddit: "https://www.reddit.com/submit?url=" + site + "&title=" + text,
+      pinterest: "https://www.pinterest.com/pin/create/button/?url=" + site + "&description=" + text,
+      email: "mailto:?subject=" + text + "&body=" + encodeURIComponent(pitch + "\n\n" + SITE)
+    };
+    bar.querySelectorAll("[data-share-to]").forEach(function(link){
+      var channel = link.getAttribute("data-share-to");
+      link.setAttribute("href", links[channel]);
+      if (channel === "email") link.textContent = (dictionary.browse_page && dictionary.browse_page.email_btn) || "Email";
     });
+    if (sheet) sheet.textContent = (dictionary.share && dictionary.share.title) || "Share Rotabo";
+    if (copyButton) copyButton.textContent = copyLabel();
+    manualInput.value = SITE;
+    if (instagramUsed) paintInstagramNote();
+  }
+  function paintInstagramNote(){
+    var share = dictionary.share || {};
+    var hint = share.instagram_hint || share.copyLink || "Copy link";
+    var prefix = instagramCopied && dictionary.crypto && dictionary.crypto.copied;
+    instagramNote.textContent = (prefix ? prefix + " · " : "") + hint;
+    instagramNote.hidden = false;
+  }
+  function copyAddress(){
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return Promise.resolve(false);
+    try {
+      return navigator.clipboard.writeText(SITE).then(function(){return true;},function(){return false;});
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function offerManualCopy(){
+    manual.hidden = false;
+    manualInput.focus();
+    manualInput.select();
+  }
+  function showFeedback(value){
+    feedback = value;
+    copyButton.textContent = copyLabel();
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(function(){
+      feedback = "";
+      copyButton.textContent = copyLabel();
+    }, 1800);
   }
 
-  /* Hidden in the markup and revealed only where it exists: a sheet button on
-     a browser without one is a button that does nothing. */
-  var sheet = bar.querySelector("[data-share-sheet]");
+  render(window.__dict);
+  document.addEventListener("rotabo:language", function(event){ render(event.detail); });
   if (sheet && navigator.share) sheet.hidden = false;
-
   bar.addEventListener("click", function(e){
     if (!e.target.closest) return;
-
     if (e.target.closest("[data-share-sheet]")) {
       e.preventDefault();
-      /* Cancelling the sheet rejects, and someone changing their mind is not
-         an error worth reporting. */
-      try { navigator.share({ text: PITCH, url: SITE }).catch(function(){}); } catch (err) {}
+      if (navigator.share) {
+        try { navigator.share({ title: pitch, text: pitch, url: SITE }).catch(function(){}); } catch (err) {}
+      }
       return;
     }
 
-    var c = e.target.closest("[data-share-copy]");
-    if (!c) return;
+    if (e.target.closest("[data-share-instagram]")) {
+      // Let the real link open in this same user gesture. A copied address
+      // can be pasted in an Instagram message or a Story link sticker.
+      instagramUsed = true;
+      copyAddress().then(function(ok){
+        instagramCopied = ok;
+        if (!ok) offerManualCopy(); else manual.hidden = true;
+        paintInstagramNote();
+      });
+      return;
+    }
+    if (!e.target.closest("[data-share-copy]")) return;
     e.preventDefault();
-    if (!navigator.clipboard) return;
-    var was = c.textContent;
-    navigator.clipboard.writeText(SITE).then(function(){
-      c.textContent = "Copied";
-      setTimeout(function(){ c.textContent = was; }, 1800);
-    }).catch(function(){
-      c.textContent = "Copy failed";
-      setTimeout(function(){ c.textContent = was; }, 1800);
+    copyAddress().then(function(ok){
+      if (!ok) offerManualCopy(); else manual.hidden = true;
+      showFeedback(ok ? "copied" : "failed");
     });
   });
 })();
@@ -4906,7 +4791,7 @@ if ("serviceWorker" in navigator) {
     var verb = row.role === "seeking" ? T("ticker.seeks", "looking for") : T("ticker.offers", "offers");
     card.innerHTML = '<p>' + esc(row.name) + ' ' + esc(verb) + ' <b>' + esc(catName(row)) + '</b></p>'
       + '<p class="member__where">' + esc(whereOf(row)) + (row.number ? ' · #' + esc(row.number) : '') + '</p>'
-      + '<p class="member__locked">' + esc(T("browse_page.subtitle", "Unlock full access to see who is here, with phone and address.")) + '</p>'
+      + '<p class="member__locked">' + esc(T("neighbourhood.privateContact", "Contact details are visible only to people with authorised access.")) + '</p>'
       + '<button type="button" class="btn btn-outline member__unlock">' + esc(T("browse_page.unlock_btn", "🔓 See contact")) + '</button>'
       + '<div class="member__contact" hidden></div>';
     card.hidden = false;
@@ -4916,7 +4801,7 @@ if ("serviceWorker" in navigator) {
     if (!window.RotaboViewer) return;
     var card = unlock.parentNode;
     var row = rows[+card.parentNode.querySelector(".member__row").getAttribute("data-i")];
-    window.RotaboViewer.reveal({ id: row.id, onDetails: function(details){
+    window.RotaboViewer.reveal({ id: row.id, category: row.category, onDetails: function(details){
       var d = (details || [])[0];
       if (!d) return;
       unlock.hidden = true;
@@ -5365,6 +5250,12 @@ if ("serviceWorker" in navigator) {
       site.hidden = true;
     }
 
+    ["companyNote", "companyAddress", "companyReg", "companyTel", "companyMail"].forEach(function(id){
+      var field = byId(id);
+      field.textContent = "";
+      if (id !== "companyNote") field.hidden = true;
+      if (field.tagName === "A") field.removeAttribute("href");
+    });
     byId("companyOpen").hidden = true;
     byId("companyLocked").hidden = false;
     openModal("companyModal");
@@ -5759,5 +5650,6 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
+<script src="/market.js?v=63164432"></script>
 </body>
 </html>

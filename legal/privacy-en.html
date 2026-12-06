@@ -1,9 +1,9 @@
-    <p class="eyebrow" data-back="Back to home">LEGAL</p>
+    <p class="eyebrow" data-back="Back to home" data-rotabo-legal="2026-12-04">LEGAL</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: September 2026</p>
+    <p class="updated"><time datetime="2026-12-04">4 December 2026</time></p>
 
     <div class="card">
-      <p>Rotabo is operated from Switzerland and available worldwide. This Policy explains what personal data we collect, why, and what rights you have. It applies to anyone who submits a listing, pays a fee, or visits rotabo.app.</p>
+      <p>This policy explains how Rotabo handles the data of visitors, people who post listings and sponsors.</p>
       <p style="margin-bottom:0;">We process personal data in accordance with the Swiss Federal Act on Data Protection (FADP) and, where applicable, the EU General Data Protection Regulation (GDPR).</p>
     </div>
 
@@ -23,21 +23,14 @@
     <p><strong>Email verification</strong></p>
     <p>Before a listing can be published, we send a one-time 6-digit code to the email address you provided and ask you to type it back. We temporarily store the email address, the code, and its expiry time to check this; a short-lived token confirming your email is verified is then used to let you submit your listing. This step confirms only that the address works and that whoever is submitting can read mail sent to it — it is not an identity check, and it verifies nothing else about the person or the listing.</p>
     <p><strong>Payment data</strong></p>
-    <p>Payments are processed by <strong>Stripe</strong>. Rotabo does <strong>not</strong> collect, see, or store your full card number, CVC, or bank details. We receive only confirmation of a completed payment and limited metadata (amount, currency, timestamp, transaction reference) tied to your listing.</p>
+    <p>Stripe handles sponsorship payments. Rotabo may keep the amount, currency, status and transaction reference for sponsorships and earlier payments. Full card details are entered with Stripe.</p>
     <p><strong>Sponsors</strong></p>
-    <ul>
-      <li>Chosen display option: business (company name, address, map location), private supporter (name, country, city), or anonymous</li>
-      <li>Contact email for confirmation</li>
-    </ul>
-    <p><strong>Viewer access (people who pay to see the listings, without publishing one)</strong></p>
-    <ul>
-      <li>Your email address, and the one-time code sent to it, to confirm the address is yours — the same verification used before a listing</li>
-      <li>Confirmation of a completed payment and limited metadata (amount, currency, timestamp, transaction reference) from Stripe, as above</li>
-      <li>The date your access runs until, stored against your email address so the site knows what you have paid for, and a random session token stored in your device's local storage so you do not have to repeat the emailed code on every visit</li>
-    </ul>
+    <p>For sponsorship, Rotabo uses the display name, supporter type, contact details and optional website entered on the form. The display name and optional website may appear on the public supporters list.</p>
+    <p>Viewer access</p>
+    <p>To recognize existing contact-access rights, Rotabo may process the verified email, payment reference and access expiry. New paid contact-access plans are currently unavailable.</p>
     <p><strong>All visitors (browsing only, no listing submitted)</strong></p>
     <ul>
-      <li>Basic page-visit data: which page you loaded, the referring page (if any), your browser's language setting, the country your visit came from (a two-letter country code our CDN derives from your connection — we store the code only, never your IP address), and a random identifier generated in your browser (stored in your device's local storage, not a traditional cookie) so we can distinguish separate visits</li>
+      <li>Rotabo uses the country of your connection and your language preference to select the site language. The homepage visitor counter uses a random identifier stored in your browser.</li>
       <li>Aggregate traffic statistics via Google Analytics (see Section 4)</li>
       <li>Standard technical data collected automatically by any web server or hosting/CDN provider (such as IP address in server logs), which we do not otherwise access or combine with the data above</li>
     </ul>
@@ -47,7 +40,7 @@
       <tr><th>Purpose</th><th>Legal basis</th></tr>
       <tr><td>Publishing your listing so others can find and contact you</td><td>Contract</td></tr>
       <tr><td>Verifying your email address before publishing a listing</td><td>Contract / legitimate interest (fraud prevention)</td></tr>
-      <tr><td>Processing and recording visibility-fee, viewer-access, and sponsorship payments</td><td>Contract / legal obligation</td></tr>
+      <tr><td>Payment data</td><td>Contract / legal obligation</td></tr>
       <tr><td>Displaying sponsors on the supporters list</td><td>Consent</td></tr>
       <tr><td>Sending service emails (verification codes, payment confirmations)</td><td>Contract</td></tr>
       <tr><td>Site traffic analytics and abuse prevention</td><td>Legitimate interest</td></tr>
@@ -55,9 +48,8 @@
     </table>
 
     <h2>4. What We Share — and With Whom</h2>
-    <p><strong>To users who have purchased viewer access, once your listing is paid and visible:</strong> your name, phone number, email, city, country, address, and note (if any) are shown to anyone holding viewer access who browses the opposite role in your category. Being found is the point of a listing — but your contact details are never public: a visitor without viewer access cannot see your phone number, email address, street address or note, and cannot open your listing.</p>
+    <p>Public listings may show a first name, Rotabo number, category, role, city and country. Phone numbers, email addresses, street addresses and private notes are shown only to people with authorized access.</p>
     <p><strong>Publicly, in the running band on the home page:</strong> while your listing is visible, the band shows your <strong>first name only</strong> — the first word of the name you entered — the category, whether you are offering it or looking for it, your town and country, and your Rotabo number if you have one. It never shows your surname, phone number, email address, street address or note. If you would rather not appear there, write to support@rotabo.app and we will remove your listing.</p>
-    <p><strong>Sponsors:</strong> the display information you choose is published publicly on the supporters page. Anonymous sponsors are never named.</p>
     <p><strong>Service providers acting on our instructions:</strong></p>
     <ul>
       <li><strong>Stripe</strong> — payment processing</li>

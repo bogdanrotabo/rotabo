@@ -610,6 +610,7 @@
     "box_line": "Đặt tên bạn phía sau những người hàng xóm giúp đỡ nhau. Từ 100 CHF, một lần thanh toán, và tên bạn có mặt trong danh sách ngay khi thanh toán thành công."
   },
   "share": {
+    "instagram_hint": "Dán liên kết vào tin nhắn Instagram hoặc vào nhãn dán liên kết trong tin của bạn.",
     "title": "Chia sẻ Rotabo",
     "copyLink": "Sao chép liên kết"
   },
@@ -645,7 +646,7 @@
     "contact": "Cần khổ khác, số lượng in khác hay bản bằng ngôn ngữ khác, hãy viết đến"
   },
   "footer": {
-    "legal": "Rotabo là một nền tảng công nghệ. Tài xế là nhà cung cấp dịch vụ độc lập, không phải nhân viên của Rotabo.",
+    "legal": "Rotabo kết nối mọi người với nhau. Rotabo không cung cấp các dịch vụ được giới thiệu trong bài đăng và không thu hoa hồng từ các thỏa thuận giữa người dùng.",
     "terms": "Điều khoản",
     "privacy": "Quyền riêng tư",
     "driver_terms": "Điều khoản dành cho tài xế",
@@ -1183,5 +1184,101 @@
     "soul_p1": "Rotabo là một nơi hai người tìm thấy nhau: một người cần một giờ, một bàn tay, một tay nghề hay một món đồ nghề, và một người có nó. Không có gì to tát hơn thế — và cũng không nhỏ hơn, bởi phần lớn mọi việc thật ra đều xong theo cách đó.",
     "soul_p2": "Đây là token đầu tiên mang tên Rotabo. Nó không nối ai với ai cả; con người làm việc đó. Cái nó mang là cái tên, và đằng sau cái tên là một cái chợ có thật, bằng ba mươi tám thứ tiếng, được dùng bởi những người sẽ không bao giờ thốt ra chữ «token».",
     "soul_p3": "Chỉ có vậy. Không kèm lời hứa nào — chỉ có một thứ mà phần lớn các đồng coin không có: một chỗ thật để chỉ tay vào."
+  },
+  "neighbourhood": {
+    "title": [
+      "Thử hỏi",
+      "hàng xóm nhé."
+    ],
+    "intro": "Mượn chiếc máy khoan trong một buổi chiều. Nhờ thêm người bê đồ hôm chuyển nhà. Trên Rotabo, hãy chia sẻ điều bạn cần hoặc việc bạn có thể giúp và liên hệ trực tiếp với những người ở gần.",
+    "origin": "Ra đời tại Thụy Sĩ",
+    "caption": "Mượn máy khoan dùng trong một buổi chiều.",
+    "alt": "Một người đưa chiếc máy khoan dùng pin cho hàng xóm mượn trước cửa xưởng.",
+    "ask": "Tôi cần giúp đỡ",
+    "give": "Tôi có thể giúp",
+    "askText": "Cho biết bạn cần gì, ở đâu và khi nào.",
+    "giveText": "Bạn có thể góp thời gian, chia sẻ kỹ năng hoặc cho mượn đồ dùng.",
+    "writeNeed": "Viết bài nhờ giúp đỡ",
+    "writeOffer": "Viết bài đề nghị giúp đỡ",
+    "explore": "Khám phá các danh mục",
+    "categories": "Danh mục",
+    "featured": "Tìm theo danh mục",
+    "all": "Xem cả 12 danh mục",
+    "examples": "Bài đăng mẫu",
+    "sampleNeed": "Ví dụ về nhu cầu",
+    "sampleOffer": "Ví dụ về đề nghị giúp đỡ",
+    "useExample": "Dùng ví dụ này",
+    "search": "Tìm danh mục",
+    "home": "Trang chủ",
+    "sponsors": "Nhà tài trợ",
+    "privateContact": "Chỉ những người được cấp quyền mới xem được thông tin liên hệ.",
+    "names": [
+      "Dụng cụ",
+      "Chuyển nhà",
+      "Phiên dịch và biên dịch",
+      "Thú cưng",
+      "Tài xế lái hộ",
+      "Máy công trình và người vận hành",
+      "Sửa chữa nhà cửa",
+      "Sửa chữa ô tô",
+      "Kết nối các thế hệ",
+      "Học kèm",
+      "Đổi nhà nghỉ dưỡng",
+      "Khác"
+    ],
+    "samples": [
+      [
+        "Tôi muốn mượn máy khoan để lắp hai chiếc kệ.",
+        "Cuối tuần này tôi có thể cho mượn máy chà nhám gỗ."
+      ],
+      [
+        "Tôi cần một chiếc xe tải nhỏ để chở ghế bành.",
+        "Tôi có thể phụ bê các thùng đồ khi chuyển nhà."
+      ],
+      [
+        "Tôi cần người đi cùng để phiên dịch trong một buổi hẹn.",
+        "Tôi có thể giúp bạn hiểu nội dung một lá thư."
+      ],
+      [
+        "Mèo nhà tôi đi lạc gần nhà ga. Có ai nhìn thấy không?",
+        "Tôi tìm thấy một chú chó đang đeo vòng cổ."
+      ],
+      [
+        "Tôi cần người lái xe của tôi đưa tôi về nhà.",
+        "Cuối tuần tôi có thể lái xe giúp bạn bằng chính xe của bạn."
+      ],
+      [
+        "Tôi cần thuê máy xúc mini kèm người vận hành để làm vườn.",
+        "Tôi có thể mang máy xúc mini đến và trực tiếp vận hành."
+      ],
+      [
+        "Vòi nước trong bếp nhà tôi bị nhỏ giọt, tôi đang tìm người sửa.",
+        "Tôi có thể giúp bạn lắp kệ."
+      ],
+      [
+        "Xe tôi không khởi động được, tôi cần thợ sửa ô tô tới tận nơi.",
+        "Tôi có thể giúp nếu xe bạn bị xẹp lốp."
+      ],
+      [
+        "Gia đình tôi muốn làm quen với một người hàng xóm đã nghỉ hưu để cùng đọc truyện cho các cháu.",
+        "Tôi đã nghỉ hưu và có thể cùng các gia đình trong xóm đọc truyện cho trẻ."
+      ],
+      [
+        "Tôi muốn tìm người cùng luyện nói tiếng Đức.",
+        "Tôi có thể hướng dẫn cách dùng bảng tính cơ bản."
+      ],
+      [
+        "Tôi muốn đổi căn hộ với ai đó vào một dịp cuối tuần mùa hè.",
+        "Tôi có phòng trống và muốn thay phiên đón nhau đến ở chơi."
+      ],
+      [
+        "Chúng tôi cần vài thùng giấy sạch cho buổi làm đồ thủ công.",
+        "Tôi có vải vụn muốn tặng cho nhóm làm đồ thủ công."
+      ]
+    ],
+    "installCard": "Cài đặt ứng dụng",
+    "installText": "Mở Rotabo ngay từ màn hình chính.",
+    "posterText": "Áp phích miễn phí để in hoặc chia sẻ dưới dạng PDF.",
+    "installed": "Rotabo đã được cài đặt."
   }
 }

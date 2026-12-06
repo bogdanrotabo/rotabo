@@ -610,6 +610,7 @@
     "box_line": "Álljon a nevével az egymást segítő szomszédok mögé. 100 CHF-től, egyetlen fizetés, és a neve azonnal felkerül a listára, amint a fizetés átmegy."
   },
   "share": {
+    "instagram_hint": "Illeszd be a linket egy Instagram-üzenetbe vagy a történetedben elhelyezett hivatkozásmatricába.",
     "title": "Rotabo megosztása",
     "copyLink": "Link másolása"
   },
@@ -645,7 +646,7 @@
     "contact": "Más formátumért, más példányszámért vagy más nyelvű változatért írj ide"
   },
   "footer": {
-    "legal": "A Rotabo egy technológiai platform. A sofőrök független szolgáltatók, nem a Rotabo alkalmazottai.",
+    "legal": "A Rotabo összeköti az embereket. A hirdetésekben szereplő szolgáltatásokat nem a Rotabo nyújtja, és a felhasználók közötti megállapodások után nem számít fel jutalékot.",
     "terms": "Feltételek",
     "privacy": "Adatvédelem",
     "driver_terms": "Sofőrfeltételek",
@@ -1183,5 +1184,101 @@
     "soul_p1": "A Rotabo egy hely, ahol két ember megtalálja egymást: az egyiknek egy órára, egy segítő kézre, egy tudásra vagy egy szerszámra van szüksége, a másiknak megvan. Semmivel sem nagyobb ennél — és nem is kisebb, mert a legtöbb dolog valójában így szokott elkészülni.",
     "soul_p2": "Ez az első token, amely a Rotabo nevet viseli. Nem köt össze senkit; azt az emberek teszik. A nevet viseli, és a név mögött ott van egy piactér, amely létezik, harmincnyolc nyelven, olyan emberek használják, akik a „token” szót soha ki nem mondják.",
     "soul_p3": "Ennyi az egész. Ígéret nélkül — csak az az egy dolog, ami a legtöbb érmének nincs meg: valami valóságos, amire mutatni lehet."
+  },
+  "neighbourhood": {
+    "title": [
+      "Kérdezd meg",
+      "a szomszédot."
+    ],
+    "intro": "Egy fúrógép délutánra. Még egy segítő kéz a költözés napján. A Rotabón leírhatod, mire van szükséged vagy mit tudsz felajánlani, és közvetlenül kapcsolatba léphetsz a környékbeliekkel.",
+    "origin": "Svájcban készült",
+    "caption": "Egy fúrógép délutánra.",
+    "alt": "A műhely előtt az egyik szomszéd átad a másiknak egy akkumulátoros fúrógépet.",
+    "ask": "Segítséget kérek",
+    "give": "Tudok segíteni",
+    "askText": "Írd le, mire van szükséged, hol és mikor.",
+    "giveText": "Ajánld fel az idődet vagy a szaktudásodat, esetleg adj valamit kölcsön.",
+    "writeNeed": "Kérés megírása",
+    "writeOffer": "Felajánlás megírása",
+    "explore": "Kategóriák felfedezése",
+    "categories": "Kategóriák",
+    "featured": "Böngészés kategóriák szerint",
+    "all": "Mind a 12 kategória",
+    "examples": "Így nézhet ki egy hirdetés",
+    "sampleNeed": "Példa kérésre",
+    "sampleOffer": "Példa felajánlásra",
+    "useExample": "A példa használata",
+    "search": "Kategória keresése",
+    "home": "Kezdőlap",
+    "sponsors": "Szponzorok",
+    "privateContact": "Az elérhetőségeket csak az arra jogosultak láthatják.",
+    "names": [
+      "Szerszámok",
+      "Költözés",
+      "Fordítás és tolmácsolás",
+      "Háziállatok",
+      "Sofőrök",
+      "Építőgépek",
+      "Otthoni javítások",
+      "Autós segítség",
+      "Pótnagyszülők",
+      "Tanulás és korrepetálás",
+      "Lakáscsere",
+      "Egyéb"
+    ],
+    "samples": [
+      [
+        "Két polc felszereléséhez szeretnék kölcsönkérni egy fúrógépet.",
+        "Hétvégére kölcsön tudok adni egy csiszológépet."
+      ],
+      [
+        "Kisteherautós segítséget keresek egy fotel hazaszállításához.",
+        "Szívesen segítek a dobozok cipelésében."
+      ],
+      [
+        "Tolmácsot keresek egy előre egyeztetett találkozóra.",
+        "Szívesen elmagyarázom egy angol nyelvű levél tartalmát."
+      ],
+      [
+        "Az állomás közelében eltűnt a macskám. Látta valaki?",
+        "A parknál találtam egy nyakörves kutyát, keresem a gazdáját."
+      ],
+      [
+        "Sofőrt keresek, aki hazavisz a saját autómmal.",
+        "Hétvégén szívesen vezetem az autódat."
+      ],
+      [
+        "Kerti munkához minikotrót keresek gépkezelővel.",
+        "Minikotrót kezelek, tudok segíteni földmunkában."
+      ],
+      [
+        "Csöpög a konyhai csapunk. Meg tudná valaki javítani?",
+        "Szívesen segítek polcokat felszerelni."
+      ],
+      [
+        "Nem indul az autóm. Olyan szerelőt keresek, aki kijön a helyszínre.",
+        "Szívesen segítek kereket cserélni defekt esetén."
+      ],
+      [
+        "Családunk szívesen megismerkedne egy nyugdíjas szomszéddal, akivel együtt olvashatnánk mesét a gyerekeknek.",
+        "Nyugdíjas vagyok, örömmel olvasok mesét a gyerekeknek a családjukkal együtt."
+      ],
+      [
+        "Beszélgetőtársat keresek a német gyakorlásához.",
+        "Szívesen megmutatom a táblázatkezelés alapjait."
+      ],
+      [
+        "Szívesen cserélnék lakást valakivel egy nyári hétvégére.",
+        "Van egy szabad szobám, szívesen vendégül látjuk egymást felváltva."
+      ],
+      [
+        "Tiszta kartondobozokat keresünk egy kézműves foglalkozáshoz.",
+        "Szívesen adok maradék anyagdarabokat egy kézműves csoportnak."
+      ]
+    ],
+    "installCard": "Az alkalmazás telepítése",
+    "installText": "Nyisd meg a Rotabót közvetlenül a kezdőképernyőről.",
+    "posterText": "Ingyenes plakátok nyomtatáshoz vagy megosztáshoz PDF-formátumban.",
+    "installed": "A Rotabo telepítve van."
   }
 }

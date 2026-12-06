@@ -610,6 +610,7 @@
     "box_line": "Postavite svoje ime za sosede, ki si pomagajo. Od 100 CHF, eno plačilo, in vaše ime je na seznamu, takoj ko plačilo uspe."
   },
   "share": {
+    "instagram_hint": "Prilepi povezavo v sporočilo na Instagramu ali v nalepko s povezavo v svoji zgodbi.",
     "title": "Deli Rotabo",
     "copyLink": "Kopiraj povezavo"
   },
@@ -645,7 +646,7 @@
     "contact": "Za drug format, drugo naklado ali različico v drugem jeziku pišite na"
   },
   "footer": {
-    "legal": "Rotabo je tehnološka platforma. Vozniki so neodvisni ponudniki storitev, ne zaposleni pri Rotabo.",
+    "legal": "Rotabo povezuje ljudi. Ne izvaja storitev, oglaševanih v objavah, in ne zaračunava provizij za dogovore med uporabniki.",
     "terms": "Pogoji",
     "privacy": "Zasebnost",
     "driver_terms": "Pogoji za voznike",
@@ -1183,5 +1184,101 @@
     "soul_p1": "Rotabo je kraj, kjer se najdeta dva človeka: tisti, ki potrebuje uro, roko, znanje ali orodje, in tisti, ki to ima. Nič večjega od tega — in tudi nič manjšega, kajti tako se večina stvari v resnici opravi.",
     "soul_p2": "To je prvi žeton, ki nosi ime Rotabo. Sam nikogar ne povezuje; to delajo ljudje. Nosi ime, za imenom pa stoji tržnica, ki obstaja, v osemintridesetih jezikih, uporabljajo pa jo ljudje, ki besede „žeton“ ne bodo nikoli izgovorili.",
     "soul_p3": "To je vse. Brez vsake obljube — samo tisto eno, česar večina kovancev nima: nekaj resničnega, na kar je mogoče pokazati."
+  },
+  "neighbourhood": {
+    "title": [
+      "Vprašaj",
+      "soseda."
+    ],
+    "intro": "Vrtalnik za eno popoldne. Dodaten par rok pri selitvi. Na Rotabu povej, kaj potrebuješ ali kaj lahko ponudiš, in se poveži neposredno z ljudmi v bližini.",
+    "origin": "Ustvarjeno v Švici",
+    "caption": "Vrtalnik za eno popoldne.",
+    "alt": "Pred delavnico eden od sosedov drugemu podaja akumulatorski vrtalnik.",
+    "ask": "Potrebujem pomoč",
+    "give": "Lahko pomagam",
+    "askText": "Povej, kaj potrebuješ, kje in kdaj.",
+    "giveText": "Ponudi svoj čas ali znanje ali pa komu kaj posodi.",
+    "writeNeed": "Napiši prošnjo",
+    "writeOffer": "Napiši ponudbo",
+    "explore": "Razišči kategorije",
+    "categories": "Kategorije",
+    "featured": "Brskaj po kategorijah",
+    "all": "Vseh 12 kategorij",
+    "examples": "Kako je lahko videti oglas",
+    "sampleNeed": "Primer prošnje",
+    "sampleOffer": "Primer ponudbe",
+    "useExample": "Uporabi ta primer",
+    "search": "Poišči kategorijo",
+    "home": "Domov",
+    "sponsors": "Sponzorji",
+    "privateContact": "Kontaktne podatke lahko vidijo le osebe z dovoljenjem za dostop.",
+    "names": [
+      "Orodje",
+      "Selitve",
+      "Prevajanje in tolmačenje",
+      "Živali",
+      "Vozniki",
+      "Gradbeni stroji",
+      "Popravila doma",
+      "Pomoč pri avtomobilu",
+      "Nadomestni stari starši",
+      "Učenje in inštrukcije",
+      "Izmenjava nastanitev",
+      "Drugo"
+    ],
+    "samples": [
+      [
+        "Za pritrditev dveh polic bi si rad izposodil vrtalnik.",
+        "Za konec tedna lahko posodim brusilnik."
+      ],
+      [
+        "Za prevoz naslanjača iščem nekoga s kombijem.",
+        "Lahko pomagam pri nošenju škatel."
+      ],
+      [
+        "Za dogovorjeni sestanek potrebujem tolmača.",
+        "Lahko razložim vsebino pisma v angleščini."
+      ],
+      [
+        "V bližini postaje se je izgubila moja mačka. Jo je kdo videl?",
+        "Pri parku sem našel psa z ovratnico in iščem njegovega skrbnika."
+      ],
+      [
+        "Iščem voznika, ki bi me z mojim avtom odpeljal domov.",
+        "Za konec tedna lahko vozim tvoj avto."
+      ],
+      [
+        "Za delo na vrtu iščem mini bager s strojnikom.",
+        "Upravljam mini bager in lahko pomagam pri izkopu."
+      ],
+      [
+        "V kuhinji nam kaplja iz pipe. Jo kdo zna popraviti?",
+        "Lahko pomagam pri namestitvi polic."
+      ],
+      [
+        "Avto ne vžge. Iščem mehanika, ki bi prišel do mene.",
+        "Lahko pomagam pri menjavi predrte pnevmatike."
+      ],
+      [
+        "Kot družina bi radi spoznali koga od upokojenih sosedov, da bi otrokom skupaj brali pravljice.",
+        "Sem v pokoju in bi z veseljem bral pravljice otrokom skupaj z njihovo družino."
+      ],
+      [
+        "Iščem nekoga za vajo v nemškem pogovoru.",
+        "Lahko pokažem osnove dela s preglednicami."
+      ],
+      [
+        "Za en poletni konec tedna bi zamenjal stanovanje.",
+        "Imam prosto sobo in se z veseljem dogovorim za izmenjavo obiskov."
+      ],
+      [
+        "Za delavnico potrebujemo čiste kartonske škatle.",
+        "Ustvarjalni skupini lahko podarim ostanke blaga."
+      ]
+    ],
+    "installCard": "Namesti aplikacijo",
+    "installText": "Odpri Rotabo neposredno z začetnega zaslona.",
+    "posterText": "Brezplačni plakati za tiskanje ali deljenje v obliki PDF.",
+    "installed": "Aplikacija Rotabo je nameščena."
   }
 }

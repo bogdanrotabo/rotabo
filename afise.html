@@ -96,6 +96,8 @@ if (window.top !== window.self) {
   footer a{color:var(--violet-2);text-decoration:none;}
   footer a:hover{text-decoration:underline;}
 </style>
+<link rel="stylesheet" href="/language-menu.css?v=1dfd76e7">
+<link rel="stylesheet" href="/site-footer.css?v=bb999d5b">
 </head>
 <body>
 <div class="wrap">
@@ -104,6 +106,7 @@ if (window.top !== window.self) {
     <a class="brand" href="/">Rotabo<span>Need Me? Find Me!</span></a>
     <a class="back" href="/"><span aria-hidden="true">&larr;</span> <span data-i18n="posters.back">Back to rotabo.app</span></a>
   </header>
+<div class="rotabo-top-origin"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span></div>
 
   <p class="eyebrow" data-i18n="posters.eyebrow">Material for public display</p>
   <h1 data-i18n="posters.title">The Rotabo poster, print-ready</h1>
@@ -1051,7 +1054,9 @@ if (window.top !== window.self) {
       <!--email_off--><a href="mailto:support@rotabo.app">support@rotabo.app</a><!--email_on-->.</p>
   </div>
 
-  <script src="/lang.js?v=480faff1"></script>
+  <script src="/lang.js?v=015ac95f"></script>
+  <script src="/language-menu.js?v=2deb9c4a"></script>
+  <script src="/site-footer.js?v=973265e3"></script>
   <script>
   /* This page is reached from a site the visitor is already reading in one of
      38 languages. Served, it is English: that is what a crawler indexes and
@@ -1140,6 +1145,7 @@ if (window.top !== window.self) {
     }
 
     function traduce(dict){
+      if (window.RotaboSiteFooter) window.RotaboSiteFooter.setLanguage(document.documentElement.lang, dict.footer);
       document.querySelectorAll("[data-i18n]").forEach(function(el){
         var val = getPath(dict, el.getAttribute("data-i18n"));
         if (val !== undefined) el.textContent = val;
@@ -1162,6 +1168,7 @@ if (window.top !== window.self) {
       previzualizare(code);
       if (code === "en") {
         if (engleza) traduce(engleza);        // came back to it after another
+        else if (window.RotaboSiteFooter) window.RotaboSiteFooter.setLanguage("en");
         return;
       }
       fetch("locales/" + code + ".json")
@@ -1188,6 +1195,7 @@ if (window.top !== window.self) {
       .then(function(d){ engleza = d; }).catch(function(){});
 
     /* The first pass waits for the visitor's country -- see lang.js. */
+    window.rotaboRefreshPageLanguage = reia;
     if (window.RotaboLang && window.RotaboLang.ready) window.RotaboLang.ready(reia); else reia();
 
     /* Coming back to this page after changing the language on the site: the
@@ -1207,14 +1215,58 @@ if (window.top !== window.self) {
   })();
   </script>
 
-  <footer>
-    <a href="/">rotabo.app</a>
-    <a href="/terms.html" data-i18n="footer.terms">Terms</a>
-    <a href="/privacy.html" data-i18n="footer.privacy">Privacy</a>
-    <!--email_off--><a href="mailto:support@rotabo.app" data-i18n="footer.contact">Contact</a><!--email_on-->
-    <span data-i18n="footer.copyright">© 2026 Rotabo</span>
-  </footer>
-
 </div>
+
+<footer class="rotabo-site-footer" lang="en" dir="ltr">
+  <div>
+    <p data-footer-key="legal">Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.</p>
+    <div class="rotabo-footer-links">
+      <a href="https://rotabo.app/terms.html" data-footer-key="terms">Terms</a>
+      <a href="https://rotabo.app/privacy.html" data-footer-key="privacy">Privacy</a>
+      <a href="https://rotabo.app/#sponsor" data-footer-key="supporters">Supporters</a>
+      <a href="https://rotabo.app/afise.html" data-footer-key="posters">Posters</a>
+      <!--email_off--><a href="mailto:support@rotabo.app"><span data-footer-key="contact">Contact</span> <bdi dir="ltr">support@rotabo.app</bdi></a><!--email_on-->
+    </div>
+    <a class="rotabo-peerpush" href="https://peerpush.com/p/rotabo" target="_blank" rel="noopener"><img src="https://peerpush.com/p/rotabo/badge.png" alt="Rotabo on PeerPush" width="230" height="65" loading="lazy" decoding="async"></a>
+    <p class="rotabo-swiss-origin" lang="en" dir="ltr" translate="no"><svg viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#D52B1E"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Swiss made · Available worldwide</p>
+    <p dir="ltr" translate="no">© 2026 rotabo.app</p>
+<div class="mp-brands" id="mainPartnerBrands">
+      <a class="mp-brand mp-gift" href="https://gift.ceo" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/gift-mark.svg" width="40" height="40" alt="" loading="lazy" decoding="async">gift<b>.ceo</b></span>
+        <span class="mp-gc-tag">Only CEOs give here.</span>
+      </a>
+      <a class="mp-brand mp-topten" href="https://topten.one" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/topten-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">TopTen<b>.one</b></span>
+        <span class="mp-gc-tag">Be the one.</span>
+      </a>
+      <a class="mp-brand mp-selfies" href="https://selfies.lol" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/selfies-mark.png" width="40" height="40" alt="" loading="lazy" decoding="async">selfies<b>.lol</b></span>
+        <span class="mp-gc-tag">Make your campus impossible to ignore.</span>
+      </a>
+      <a class="mp-brand mp-selfish" href="https://selfish.now" target="_blank" rel="noopener">
+        <span class="mp-gc-mark"><img class="mp-gc-logo mp-sn-logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="" loading="lazy" decoding="async">selfish<b>.now</b></span>
+        <span class="mp-gc-tag">Am I selfish for this?</span>
+      </a>
+      <a class="mp-brand mp-kissmyass" href="https://kissmyass.online" target="_blank" rel="noopener noreferrer">
+        <span class="mp-gc-mark"><img class="mp-gc-logo" src="/icons/kissmyass.png" width="40" height="40" alt="" loading="lazy" decoding="async">kissmyass<b>.online</b></span>
+      </a>
+      <a class="mp-brand mp-autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/autosportevent-logo.png" alt="AutoSport Event" width="150" height="100" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">AutoSport Event</span>
+        <span class="mp-gc-tag">Motorsport events · Sibiu</span>
+      </a>
+      <a class="mp-brand mp-gemsstuebli" href="https://www.gemsstuebli.ch" target="_blank" rel="noopener">
+        <img class="mp-as-logo" src="/gemsstuebli-logo.png" alt="Restaurant Gemsstübli" width="300" height="249" decoding="async" loading="lazy">
+        <span class="mp-label" aria-hidden="true">Gemsstübli</span>
+        <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
+      </a>
+    </div>
+    <div class="family-visit-meter" data-footer-visits="">
+  <span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span>
+  <span><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span>
+</div>
+<script defer src="/footer-visits.js?v=2b9c1156"></script>
+  </div>
+</footer>
 </body>
 </html>

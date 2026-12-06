@@ -610,6 +610,7 @@
     "box_line": "Cuir d'ainm taobh thiar de chomharsana a chabhraíonn lena chéile. Ó 100 CHF, íocaíocht amháin, agus tá d'ainm ar an liosta a luaithe a théann sí tríd."
   },
   "share": {
+    "instagram_hint": "Greamaigh an nasc i dteachtaireacht Instagram nó sa ghreamán naisc ar do scéal.",
     "title": "Roinn Rotabo",
     "copyLink": "Cóipeáil an nasc"
   },
@@ -645,7 +646,7 @@
     "contact": "Le haghaidh méid eile, eagrán eile nó leagan i dteanga eile, scríobh chuig"
   },
   "footer": {
-    "legal": "Is ardán teicneolaíochta é Rotabo. Is soláthraithe neamhspleácha iad na tiománaithe, ní fostaithe de chuid Rotabo iad.",
+    "legal": "Cuireann Rotabo daoine i dteagmháil lena chéile. Ní sholáthraíonn Rotabo na seirbhísí a luaitear sna fógraí agus ní ghearrann sé coimisiún ar shocruithe idir úsáideoirí.",
     "terms": "Téarmaí",
     "privacy": "Príobháideachas",
     "driver_terms": "Téarmaí tiománaithe",
@@ -1183,5 +1184,101 @@
     "soul_p1": "Is áit é Rotabo ina n-aimsíonn beirt a chéile: duine a bhfuil uair an chloig, lámh chúnta, scil nó uirlis uaidh, agus duine a bhfuil sé aige. Níl aon rud níos mó ná sin — ná níos lú ach oiread, mar sin mar a chuirtear formhór na rudaí i gcrích i ndáiríre.",
     "soul_p2": "Is é seo an chéad chomhartha a iompraíonn ainm Rotabo. Ní nascann sé aon duine; is iad na daoine a dhéanann sin. Is é an t-ainm a iompraíonn sé, agus taobh thiar den ainm tá margadh atá ann i ndáiríre, in ocht dteanga is tríocha, á úsáid ag daoine nach ndéarfaidh an focal „comhartha“ riamh.",
     "soul_p3": "Sin an méid. Gan gealltanas ar bith ag gabháil leis — níl ann ach an t-aon rud amháin nach bhfuil ag formhór na mbonn: rud fíor le díriú air."
+  },
+  "neighbourhood": {
+    "title": [
+      "Cuir ceist",
+      "ar chomharsa."
+    ],
+    "intro": "Druil le haghaidh tráthnóna amháin. Lámh chúnta an lá a bheidh tú ag bogadh tí. Ar Rotabo, abair cad atá uait nó cad is féidir leat a thairiscint agus téigh i dteagmháil go díreach le daoine i do cheantar.",
+    "origin": "Forbartha san Eilvéis",
+    "caption": "Druil le haghaidh tráthnóna amháin.",
+    "alt": "Tá comharsa ag tabhairt druil gan sreang ar iasacht do chomharsa eile taobh amuigh de cheardlann.",
+    "ask": "Tá cúnamh uaim",
+    "give": "Is féidir liom cabhrú",
+    "askText": "Abair cad atá uait, cén áit agus cén uair.",
+    "giveText": "Cuir do chuid ama nó do scileanna ar fáil, nó tabhair rud ar iasacht.",
+    "writeNeed": "Scríobh iarratas",
+    "writeOffer": "Scríobh tairiscint",
+    "explore": "Féach ar na catagóirí",
+    "categories": "Catagóirí",
+    "featured": "Brabhsáil de réir catagóire",
+    "all": "Na 12 chatagóir ar fad",
+    "examples": "Cén chuma a bheadh ar fhógra?",
+    "sampleNeed": "Iarratas samplach",
+    "sampleOffer": "Tairiscint shamplach",
+    "useExample": "Úsáid an sampla seo",
+    "search": "Cuardaigh na catagóirí",
+    "home": "Baile",
+    "sponsors": "Urraitheoirí",
+    "privateContact": "Ní féidir ach le daoine a bhfuil cead rochtana acu na sonraí teagmhála a fheiceáil.",
+    "names": [
+      "Uirlisí",
+      "Bogadh tí",
+      "Aistriúchán",
+      "Peataí",
+      "Tiománaí do do charr",
+      "Innealra tógála",
+      "Deisiúcháin tí",
+      "Cothabháil carranna",
+      "Na glúnta le chéile",
+      "Teagasc breise",
+      "Malartú tithe saoire",
+      "Eile"
+    ],
+    "samples": [
+      [
+        "Ba mhaith liom druil a fháil ar iasacht chun dhá sheilf a chur suas.",
+        "Is féidir liom greanóir a thabhairt ar iasacht don deireadh seachtaine."
+      ],
+      [
+        "Tá veain uaim chun cathaoir uilleach a thabhairt abhaile.",
+        "Is féidir liom cabhrú le boscaí a iompar agus tú ag bogadh tí."
+      ],
+      [
+        "Teastaíonn ateangaire uaim le dul in éineacht liom chuig coinne.",
+        "Is féidir liom cabhrú leat litir a fuair tú a thuiscint."
+      ],
+      [
+        "Chuaigh mo chat ar iarraidh in aice leis an stáisiún. An bhfaca éinne é?",
+        "Fuair mé madra a raibh coiléar air in aice leis an bpáirc."
+      ],
+      [
+        "Tá tiománaí uaim le mé a thabhairt abhaile i mo charr féin.",
+        "Is féidir liom do charr a thiomáint duit ag an deireadh seachtaine."
+      ],
+      [
+        "Tá miontochaltóir agus oibreoir uaim le haghaidh oibre sa ghairdín.",
+        "Is féidir liom obair thochailte a dhéanamh le mo mhiontochaltóir."
+      ],
+      [
+        "Tá sconna na cistine ag sileadh. Tá duine uaim lena dheisiú.",
+        "Is féidir liom cabhrú leat seilfeanna a chur suas."
+      ],
+      [
+        "Ní thosóidh mo charr. Tá meicneoir uaim atá in ann teacht go dtí an carr.",
+        "Is féidir liom cabhrú leat roth a athrú má tá bonn pollta agat."
+      ],
+      [
+        "Ba mhaith lenár dteaghlach bualadh le comharsa atá ar scor chun scéalta a léamh in éineacht lenár bpáistí.",
+        "Táim ar scor agus ba bhreá liom scéalta a léamh le páistí agus lena dteaghlach."
+      ],
+      [
+        "Tá duine á lorg agam le comhrá a dhéanamh liom i nGearmáinis mar chleachtadh.",
+        "Is féidir liom bunús na scarbhileog a mhúineadh duit."
+      ],
+      [
+        "Ba mhaith liom árasáin a mhalartú le duine ar feadh deireadh seachtaine sa samhradh.",
+        "Tá seomra breise agam agus ba bhreá liom cuairteanna a mhalartú."
+      ],
+      [
+        "Tá cúpla bosca glan ag teastáil uainn le haghaidh ceardlainne.",
+        "Tá píosaí fabraice fágtha agam is féidir liom a thabhairt do ghrúpa ceardaíochta."
+      ]
+    ],
+    "installCard": "Suiteáil an aip",
+    "installText": "Oscail Rotabo díreach ó do scáileán baile.",
+    "posterText": "Póstaeir saor in aisce le priontáil nó le roinnt mar chomhaid PDF.",
+    "installed": "Tá Rotabo suiteáilte."
   }
 }

@@ -617,6 +617,7 @@
     "box_line": "Sæt dit navn bag naboer, der hjælper hinanden. Fra 100 CHF, én betaling, og dit navn står på listen, så snart den går igennem."
   },
   "share": {
+    "instagram_hint": "Indsæt linket i en Instagram-besked eller i et linkmærkat i din story.",
     "title": "Del Rotabo",
     "copyLink": "Kopiér link"
   },
@@ -652,7 +653,7 @@
     "contact": "For et andet format, et andet oplag eller en version på et andet sprog, skriv til"
   },
   "footer": {
-    "legal": "Rotabo er en teknologiplatform. Chauffører er selvstændige udbydere, ikke ansat af Rotabo.",
+    "legal": "Rotabo sætter mennesker i kontakt med hinanden. Rotabo leverer ikke de ydelser, der annonceres, og opkræver ingen provision af aftaler mellem brugere.",
     "terms": "Vilkår",
     "privacy": "Privatliv",
     "driver_terms": "Chaufførvilkår",
@@ -1195,5 +1196,101 @@
     "soul_p1": "Rotabo er et sted, hvor to mennesker finder hinanden: en der har brug for en time, en hånd, en færdighed eller et værktøj, og en der har det. Ikke noget større end det — og heller ikke noget mindre, for sådan bliver de fleste ting faktisk gjort.",
     "soul_p2": "Dette er den første token, der bærer navnet Rotabo. Den forbinder ingen; det gør mennesker. Det den bærer, er navnet, og bag navnet står en markedsplads, der findes, på otteogtredive sprog, brugt af folk der aldrig kommer til at sige ordet „token“.",
     "soul_p3": "Det er det hele. Uden løfter — kun den ene ting de fleste mønter ikke har: noget virkeligt at pege på."
+  },
+  "neighbourhood": {
+    "title": [
+      "Spørg",
+      "en nabo."
+    ],
+    "intro": "En boremaskine til en eftermiddag. Et par ekstra hænder på flyttedagen. Fortæl på Rotabo, hvad du har brug for eller kan tilbyde, og kom i direkte kontakt med folk i nærheden.",
+    "origin": "Skabt i Schweiz",
+    "caption": "En boremaskine til en eftermiddag.",
+    "alt": "Uden for et værksted låner en nabo en batteriboremaskine ud til en anden.",
+    "ask": "Jeg har brug for hjælp",
+    "give": "Jeg kan hjælpe",
+    "askText": "Fortæl, hvad du har brug for, hvor og hvornår.",
+    "giveText": "Tilbyd din tid, noget du er god til, eller en ting du kan låne ud.",
+    "writeNeed": "Skriv en forespørgsel",
+    "writeOffer": "Skriv et tilbud",
+    "explore": "Udforsk kategorierne",
+    "categories": "Kategorier",
+    "featured": "Gå på opdagelse i kategorierne",
+    "all": "Alle 12 kategorier",
+    "examples": "Sådan kan et opslag se ud",
+    "sampleNeed": "Eksempel på en forespørgsel",
+    "sampleOffer": "Eksempel på et tilbud",
+    "useExample": "Brug dette eksempel",
+    "search": "Søg i kategorierne",
+    "home": "Forside",
+    "sponsors": "Sponsorer",
+    "privateContact": "Kun personer med den nødvendige adgang kan se kontaktoplysningerne.",
+    "names": [
+      "Værktøj",
+      "Flyttehjælp",
+      "Oversættelse og tolkning",
+      "Kæledyr",
+      "Chauffør til din egen bil",
+      "Entreprenørmaskiner",
+      "Reparationer i hjemmet",
+      "Vejhjælp og bilservice",
+      "Reservebedsteforældre",
+      "Lektiehjælp og kurser",
+      "Ferie og boligbytte",
+      "Andet"
+    ],
+    "samples": [
+      [
+        "Jeg vil gerne låne en boremaskine til at sætte to hylder op.",
+        "Jeg kan låne min slibemaskine ud i weekenden."
+      ],
+      [
+        "Jeg søger en varevogn til at hente en lænestol.",
+        "Jeg kan hjælpe med at bære flyttekasser."
+      ],
+      [
+        "Jeg har brug for en tolk til en aftale.",
+        "Jeg kan hjælpe dig med at forstå et brev på et andet sprog."
+      ],
+      [
+        "Min kat er blevet væk i nærheden af stationen.",
+        "Jeg har fundet en hund med halsbånd."
+      ],
+      [
+        "Jeg søger en, der kan køre mig hjem i min egen bil.",
+        "Jeg kan køre din bil for dig i weekenden."
+      ],
+      [
+        "Jeg søger en minigraver med fører til arbejde i haven.",
+        "Jeg kan udføre gravearbejde med min minigraver."
+      ],
+      [
+        "Vandhanen i mit køkken drypper, kan nogen hjælpe?",
+        "Jeg kan sætte hylder op."
+      ],
+      [
+        "Min bil vil ikke starte, og jeg søger en mekaniker, der kan komme herhen.",
+        "Jeg kan hjælpe, hvis dit dæk er punkteret."
+      ],
+      [
+        "Vores familie vil gerne møde en pensioneret nabo og læse historier sammen.",
+        "Jeg er pensionist og læser gerne højt for børn sammen med deres familie."
+      ],
+      [
+        "Jeg vil gerne øve mig i at tale tysk.",
+        "Jeg kan lære dig det grundlæggende om regneark."
+      ],
+      [
+        "Jeg vil gerne bytte lejlighed med nogen en weekend til sommer.",
+        "Jeg har et ledigt værelse, som jeg gerne vil tilbyde i en boligbytteaftale."
+      ],
+      [
+        "Vi har brug for rene papkasser til et værksted.",
+        "Jeg har stofrester til en håndarbejdsgruppe."
+      ]
+    ],
+    "installCard": "Installer appen",
+    "installText": "Åbn Rotabo direkte fra din hjemmeskærm.",
+    "posterText": "Gratis plakater, du kan udskrive eller dele som PDF.",
+    "installed": "Rotabo er installeret."
   }
 }

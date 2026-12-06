@@ -16,6 +16,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { renderFirstPaint } from "./build-market.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -67,6 +68,11 @@ const SWAPS = [
   ['<meta name="twitter:description" content="People need things. People have things. Rotabo connects them.">',
    '<meta name="twitter:description" content="People need companies. People have companies. Rotabo connects them.">'],
 
+  ['class="nb-audience nb-audience-personal" href="/" aria-current="true"',
+   'class="nb-audience nb-audience-personal" href="/"'],
+  ['class="nb-audience nb-audience-business" href="/business.html"',
+   'class="nb-audience nb-audience-business" href="/business.html" aria-current="true"'],
+
   ['<a class="biz" href="/business.html" data-i18n="nav.business">Business</a>',
    '<a class="biz" href="/" data-i18n="nav.personal">For people</a>'],
 ];
@@ -84,6 +90,7 @@ for (const [from, to] of SWAPS) {
   out = out.replace(from, to);
 }
 
+out = renderFirstPaint(out, true);
 const target = join(root, "business.html");
 
 if (process.argv.includes("--check")) {

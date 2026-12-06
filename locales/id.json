@@ -610,6 +610,7 @@
     "box_line": "Letakkan nama Anda di belakang tetangga yang saling membantu. Mulai 100 CHF, satu kali bayar, dan nama Anda masuk daftar begitu pembayaran berhasil."
   },
   "share": {
+    "instagram_hint": "Tempel tautan di pesan Instagram atau di stiker tautan pada cerita Anda.",
     "title": "Bagikan Rotabo",
     "copyLink": "Salin tautan"
   },
@@ -645,7 +646,7 @@
     "contact": "Untuk ukuran lain, jumlah cetak lain, atau versi dalam bahasa lain, tulis ke"
   },
   "footer": {
-    "legal": "Rotabo adalah platform teknologi. Pengemudi adalah penyedia layanan independen, bukan karyawan Rotabo.",
+    "legal": "Rotabo mempertemukan orang-orang. Rotabo tidak menyediakan layanan yang ditawarkan dalam pengumuman dan tidak memungut komisi atas kesepakatan antar pengguna.",
     "terms": "Ketentuan",
     "privacy": "Privasi",
     "driver_terms": "Ketentuan pengemudi",
@@ -1183,5 +1184,101 @@
     "soul_p1": "Rotabo adalah tempat dua orang saling menemukan: yang satu butuh satu jam, satu tangan, satu keterampilan atau satu alat, dan yang satu lagi memilikinya. Tidak ada yang lebih besar dari itu — dan tidak ada yang lebih kecil juga, karena begitulah kebanyakan hal sebenarnya selesai.",
     "soul_p2": "Ini token pertama yang membawa nama Rotabo. Ia tidak menghubungkan siapa pun; orang-oranglah yang melakukannya. Yang ia bawa adalah namanya, dan di belakang nama itu ada pasar yang benar-benar ada, dalam tiga puluh delapan bahasa, dipakai oleh orang-orang yang tidak akan pernah menyebut kata «token».",
     "soul_p3": "Hanya itu. Tanpa janji apa pun — hanya satu hal yang tidak dimiliki kebanyakan koin: sesuatu yang nyata untuk ditunjuk."
+  },
+  "neighbourhood": {
+    "title": [
+      "Coba tanya",
+      "tetangga."
+    ],
+    "intro": "Pinjam bor untuk sore ini. Cari bantuan saat pindah rumah. Di Rotabo, ceritakan apa yang Anda perlukan atau apa yang bisa Anda tawarkan, lalu hubungi langsung orang di sekitar Anda.",
+    "origin": "Dibuat di Swiss",
+    "caption": "Pinjam bor untuk sore ini.",
+    "alt": "Di depan bengkel, seorang tetangga menyerahkan bor tanpa kabel untuk dipinjam tetangganya.",
+    "ask": "Saya butuh bantuan",
+    "give": "Saya bisa membantu",
+    "askText": "Sebutkan apa yang Anda butuhkan, di mana dan kapan.",
+    "giveText": "Luangkan waktu, bagikan keahlian, atau pinjamkan barang.",
+    "writeNeed": "Tulis permintaan bantuan",
+    "writeOffer": "Tulis tawaran bantuan",
+    "explore": "Jelajahi kategori",
+    "categories": "Kategori",
+    "featured": "Telusuri berdasarkan kategori",
+    "all": "Lihat semua 12 kategori",
+    "examples": "Contoh isi pengumuman",
+    "sampleNeed": "Contoh permintaan",
+    "sampleOffer": "Contoh penawaran",
+    "useExample": "Gunakan contoh ini",
+    "search": "Cari kategori",
+    "home": "Beranda",
+    "sponsors": "Sponsor",
+    "privateContact": "Hanya orang yang memiliki izin akses yang dapat melihat informasi kontak.",
+    "names": [
+      "Peralatan",
+      "Pindahan",
+      "Juru bahasa dan terjemahan",
+      "Hewan peliharaan",
+      "Sopir pengganti",
+      "Alat berat dan operator",
+      "Perbaikan rumah",
+      "Perawatan mobil",
+      "Pendampingan lintas generasi",
+      "Bimbingan belajar",
+      "Tukar rumah untuk liburan",
+      "Lainnya"
+    ],
+    "samples": [
+      [
+        "Saya ingin meminjam bor untuk memasang dua rak.",
+        "Saya bisa meminjamkan mesin ampelas kayu akhir pekan ini."
+      ],
+      [
+        "Saya butuh mobil van untuk mengangkut kursi berlengan.",
+        "Saya bisa membantu mengangkat kardus saat pindahan."
+      ],
+      [
+        "Saya butuh juru bahasa untuk menemani saya ke sebuah pertemuan.",
+        "Saya bisa membantu menjelaskan isi surat."
+      ],
+      [
+        "Kucing saya hilang di dekat stasiun. Ada yang melihatnya?",
+        "Saya menemukan seekor anjing yang memakai kalung."
+      ],
+      [
+        "Saya mencari sopir untuk mengantar saya pulang dengan mobil saya sendiri.",
+        "Akhir pekan ini saya bisa menyetir mobil Anda."
+      ],
+      [
+        "Saya membutuhkan ekskavator mini dengan operator untuk mengerjakan kebun.",
+        "Saya bisa membawa dan mengoperasikan ekskavator mini."
+      ],
+      [
+        "Keran di dapur saya menetes. Adakah yang bisa memperbaikinya?",
+        "Saya bisa membantu memasang rak."
+      ],
+      [
+        "Mobil saya tidak mau menyala dan saya mencari montir panggilan.",
+        "Saya bisa membantu kalau ban mobil Anda kempis."
+      ],
+      [
+        "Keluarga kami ingin berkenalan dengan tetangga yang sudah pensiun untuk membacakan cerita kepada anak-anak bersama kami.",
+        "Saya sudah pensiun dan bisa membacakan cerita bersama anak-anak dan keluarga mereka."
+      ],
+      [
+        "Saya mencari teman untuk berlatih percakapan bahasa Jerman.",
+        "Saya bisa mengajarkan dasar-dasar penggunaan lembar kerja elektronik."
+      ],
+      [
+        "Saya ingin bertukar apartemen selama akhir pekan di musim panas.",
+        "Saya punya kamar kosong dan ingin bergiliran menginap di rumah satu sama lain."
+      ],
+      [
+        "Kami membutuhkan beberapa kardus bersih untuk lokakarya.",
+        "Saya punya kain perca yang bisa diberikan kepada kelompok kerajinan tangan."
+      ]
+    ],
+    "installCard": "Instal aplikasi",
+    "installText": "Buka Rotabo langsung dari layar utama.",
+    "posterText": "Poster gratis untuk dicetak atau dibagikan dalam format PDF.",
+    "installed": "Rotabo sudah terinstal."
   }
 }
