@@ -605,7 +605,9 @@
     "tier_bronze": "Bron — 100 CHF",
     "tier_silver": "Srebro — 300 CHF",
     "tier_gold": "Zlato — 750 CHF",
-    "tier_platinum": "Platina — 10 000 CHF"
+    "tier_platinum": "Platina — 10 000 CHF",
+    "box_title": "Postanite sponzor Rotaba",
+    "box_line": "Postavite svoje ime za sosede, ki si pomagajo. Od 100 CHF, eno plačilo, in vaše ime je na seznamu, takoj ko plačilo uspe."
   },
   "share": {
     "title": "Deli Rotabo",

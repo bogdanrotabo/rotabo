@@ -605,7 +605,9 @@
     "tier_bronze": "Bronza — 100 CHF",
     "tier_silver": "Sidabras — 300 CHF",
     "tier_gold": "Auksas — 750 CHF",
-    "tier_platinum": "Platina — 10 000 CHF"
+    "tier_platinum": "Platina — 10 000 CHF",
+    "box_title": "Tapkite Rotabo rėmėju",
+    "box_line": "Paremkite savo vardu kaimynus, kurie padeda vieni kitiems. Nuo 100 CHF, vienas mokėjimas, ir jūsų vardas sąraše vos tik mokėjimas praeina."
   },
   "share": {
     "title": "Bendrinti Rotabo",

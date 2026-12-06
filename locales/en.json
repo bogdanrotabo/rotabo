@@ -837,7 +837,9 @@
     "tier_bronze": "Bronze — 100 CHF",
     "tier_silver": "Silver — 300 CHF",
     "tier_gold": "Gold — 750 CHF",
-    "tier_platinum": "Platinum — 10 000 CHF"
+    "tier_platinum": "Platinum — 10 000 CHF",
+    "box_title": "Become a sponsor of Rotabo",
+    "box_line": "Put your name behind neighbours helping neighbours. From 100 CHF, one payment, and your name is on the list the moment it goes through."
   },
   "share": {
     "title": "Share Rotabo",

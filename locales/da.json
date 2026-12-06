@@ -612,7 +612,9 @@
     "tier_bronze": "Bronze — 100 CHF",
     "tier_silver": "Sølv — 300 CHF",
     "tier_gold": "Guld — 750 CHF",
-    "tier_platinum": "Platin — 10 000 CHF"
+    "tier_platinum": "Platin — 10 000 CHF",
+    "box_title": "Bliv sponsor for Rotabo",
+    "box_line": "Sæt dit navn bag naboer, der hjælper hinanden. Fra 100 CHF, én betaling, og dit navn står på listen, så snart den går igennem."
   },
   "share": {
     "title": "Del Rotabo",

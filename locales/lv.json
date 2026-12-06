@@ -605,7 +605,9 @@
     "tier_bronze": "Bronza — 100 CHF",
     "tier_silver": "Sudrabs — 300 CHF",
     "tier_gold": "Zelts — 750 CHF",
-    "tier_platinum": "Platīns — 10 000 CHF"
+    "tier_platinum": "Platīns — 10 000 CHF",
+    "box_title": "Kļūstiet par Rotabo sponsoru",
+    "box_line": "Lieciet savu vārdu aiz kaimiņiem, kas palīdz cits citam. No 100 CHF, viens maksājums, un jūsu vārds ir sarakstā, tiklīdz maksājums izdodas."
   },
   "share": {
     "title": "Kopīgojiet Rotabo",

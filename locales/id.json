@@ -605,7 +605,9 @@
     "tier_bronze": "Perunggu — 100 CHF",
     "tier_silver": "Perak — 300 CHF",
     "tier_gold": "Emas — 750 CHF",
-    "tier_platinum": "Platinum — 10 000 CHF"
+    "tier_platinum": "Platinum — 10 000 CHF",
+    "box_title": "Jadilah sponsor Rotabo",
+    "box_line": "Letakkan nama Anda di belakang tetangga yang saling membantu. Mulai 100 CHF, satu kali bayar, dan nama Anda masuk daftar begitu pembayaran berhasil."
   },
   "share": {
     "title": "Bagikan Rotabo",

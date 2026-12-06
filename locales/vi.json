@@ -605,7 +605,9 @@
     "tier_bronze": "Đồng — 100 CHF",
     "tier_silver": "Bạc — 300 CHF",
     "tier_gold": "Vàng — 750 CHF",
-    "tier_platinum": "Bạch kim — 10 000 CHF"
+    "tier_platinum": "Bạch kim — 10 000 CHF",
+    "box_title": "Trở thành nhà tài trợ của Rotabo",
+    "box_line": "Đặt tên bạn phía sau những người hàng xóm giúp đỡ nhau. Từ 100 CHF, một lần thanh toán, và tên bạn có mặt trong danh sách ngay khi thanh toán thành công."
   },
   "share": {
     "title": "Chia sẻ Rotabo",

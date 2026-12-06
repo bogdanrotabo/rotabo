@@ -605,7 +605,9 @@
     "tier_bronze": "Shaba — CHF 100",
     "tier_silver": "Fedha — CHF 300",
     "tier_gold": "Dhahabu — CHF 750",
-    "tier_platinum": "Platinamu — CHF 10 000"
+    "tier_platinum": "Platinamu — CHF 10 000",
+    "box_title": "Kuwa mdhamini wa Rotabo",
+    "box_line": "Weka jina lako nyuma ya majirani wanaosaidiana. Kuanzia CHF 100, malipo moja, na jina lako linaingia kwenye orodha mara tu malipo yanapokamilika."
   },
   "share": {
     "title": "Shiriki Rotabo",
