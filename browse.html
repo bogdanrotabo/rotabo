@@ -138,6 +138,8 @@ if (window.top !== window.self) {
     border-radius:12px;padding:11px 20px;
     font-weight:800;font-size:.95rem;text-decoration:none;max-width:100%;overflow-wrap:anywhere;
   }
+  /* display:inline-flex above beats the browser's own [hidden]{display:none}. */
+  .call-btn[hidden],.email-btn[hidden]{display:none;}
   .empty-note{color:var(--text-eyebrow);text-align:center;padding:24px 0;}
 
 </style>
