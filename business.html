@@ -627,7 +627,7 @@ if (window.top !== window.self) {
   .member__row .flagimg{flex:0 0 auto;height:.9em;width:auto;border-radius:2px;}
   .member__card{padding:12px 16px 4px;color:var(--text-dark);}
   .member__card p{margin:0 0 8px;}
-  .member__where,.member__locked{color:var(--text-eyebrow);font-size:.92rem;}
+  .member__where{color:var(--text-eyebrow);font-size:.92rem;}
   .member__contact a{margin-right:14px;}
   .member__note{white-space:pre-wrap;}
   .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;}
@@ -795,7 +795,6 @@ if (window.top !== window.self) {
   }
   .company-role{font-weight:700;color:var(--ink-strong);margin:0 0 10px;}
   .company-site{display:inline-block;margin-bottom:12px;color:var(--violet-1);}
-  .company-locked-body{color:var(--text-eyebrow);line-height:1.5;}
   .company-note{font-size:1.05rem;line-height:1.5;margin:0 0 12px;}
   .company-line{margin:0 0 6px;color:var(--text-eyebrow);}
 
@@ -2233,7 +2232,6 @@ if (window.top !== window.self) {
       <div class="form-field">
         <label for="fd_address" data-i18n="find_form.address_label">Address</label>
         <input type="text" id="fd_address" name="address" required autocomplete="street-address">
-        <span class="field-hint" data-i18n="neighbourhood.privateContact">Contact details are visible only to people with authorised access.</span>
       </div>
       <div class="form-field">
         <label for="fd_note" data-i18n="find_form.note_label">Tell us more (optional)</label>
@@ -2284,7 +2282,6 @@ if (window.top !== window.self) {
       <div class="form-field">
         <label for="bd_address" data-i18n="drive_form.address_label">Address</label>
         <input type="text" id="bd_address" name="address" required autocomplete="street-address">
-        <span class="field-hint" data-i18n="neighbourhood.privateContact">Contact details are visible only to people with authorised access.</span>
       </div>
       <div class="form-field">
         <label for="bd_license_year" data-i18n="drive_form.license_year_label">Year you obtained your driving licence</label>
@@ -2340,7 +2337,6 @@ if (window.top !== window.self) {
     <a class="company-site" id="companySite" target="_blank" rel="noopener" hidden></a>
 
     <div id="companyLocked">
-      <p class="company-locked-body" id="companyLockedBody" data-i18n="neighbourhood.privateContact">Contact details are visible only to people with authorised access.</p>
       <button type="button" class="form-submit" id="companyUnlock" data-i18n="company_view.unlock_btn">See what they need</button>
     </div>
 
@@ -2395,7 +2391,6 @@ if (window.top !== window.self) {
       <div class="form-field">
         <label for="gl_address" data-i18n="generic_form.address_label">Address</label>
         <input type="text" id="gl_address" name="address" required autocomplete="street-address">
-        <span class="field-hint" data-i18n="neighbourhood.privateContact">Contact details are visible only to people with authorised access.</span>
       </div>
       <div class="form-field biz-only">
         <label for="gl_website" data-i18n="company_form.website_label">Website (optional)</label>
@@ -3967,7 +3962,7 @@ if ("serviceWorker" in navigator) {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/countries.js?v=fcfa00c7"></script>
 <script src="/fx.js?v=3d6f1552"></script>
-<script src="/viewer.js?v=d544be4d"></script>
+<script src="/viewer.js?v=de870239"></script>
 <script>
 // The tier pickers quote francs, and most of the world cannot price a
 // franc. fx.js already works out the reader's own currency, so put its
@@ -4795,7 +4790,6 @@ if ("serviceWorker" in navigator) {
     var verb = row.role === "seeking" ? T("ticker.seeks", "looking for") : T("ticker.offers", "offers");
     card.innerHTML = '<p>' + esc(row.name) + ' ' + esc(verb) + ' <b>' + esc(catName(row)) + '</b></p>'
       + '<p class="member__where">' + esc(whereOf(row)) + (row.number ? ' · #' + esc(row.number) : '') + '</p>'
-      + '<p class="member__locked">' + esc(T("neighbourhood.privateContact", "Contact details are visible only to people with authorised access.")) + '</p>'
       + '<button type="button" class="btn btn-outline member__unlock">' + esc(T("browse_page.unlock_btn", "🔓 See contact")) + '</button>'
       + '<div class="member__contact" hidden></div>';
     card.hidden = false;
@@ -4809,7 +4803,6 @@ if ("serviceWorker" in navigator) {
       var d = (details || [])[0];
       if (!d) return;
       unlock.hidden = true;
-      card.querySelector(".member__locked").hidden = true;
       var box = card.querySelector(".member__contact");
       box.textContent = "";
       // Built with textContent and href properties, never markup: every one of

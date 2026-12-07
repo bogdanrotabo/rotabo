@@ -1,6 +1,6 @@
 /*
  * The directory shows a public headcount. Its RPCs serve listing rows and
- * contact details only to verified viewers with existing access.
+ * contact details to every visitor (Rotabo is free for everyone).
  */
 (function () {
   if (!window.supabase) return;
@@ -104,7 +104,6 @@
   var STR = {
     title: ["title", "My account", "account_page"],
     login: ["login_btn", "Log in", "account_page"],
-    intro: ["privateContact", "Contact details are available to people with existing access.", "neighbourhood"],
     email_ph: ["email_placeholder", "your@email.com"],
     send: ["send_btn", "Send code"],
     // Signing in with Google skips the code and the password both, and it
@@ -265,7 +264,6 @@
   function stepEmail(prefill) {
     box.innerHTML =
       '<h3>' + esc(t("title")) + '</h3>' +
-      '<p>' + esc(t("intro")) + '</p>' +
       '<p class="rv-err" id="rvErr"></p>' +
       '<button class="rv-btn google" id="rvGoogle">' + GOOGLE_G + '<span>' + esc(t("google")) + '</span></button>' +
       '<div class="rv-or"><span>' + esc(t("google_or")) + '</span></div>' +
@@ -399,7 +397,6 @@
   function stepPrivate() {
     box.innerHTML =
       '<h3>' + esc(t("title")) + '</h3>' +
-      '<p>' + esc(t("intro")) + '</p>' +
       '<a class="rv-btn solid" href="/#categories">' + esc(t("need_btn")) + '</a>' +
       '<button type="button" class="rv-btn" id="rvSignIn">' + esc(t("login")) + '</button>';
     box.querySelector("#rvSignIn").addEventListener("click", function () { stepEmail(); });
