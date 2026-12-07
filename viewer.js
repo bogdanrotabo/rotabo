@@ -447,13 +447,8 @@
   window.RotaboViewer = {
     hasToken: function () { return !!getCredential(); },
     // A failed check keeps the directory private and lets the viewer retry.
-    checkAccess: function (category) {
-      var tok = getCredential();
-      if (!tok) return Promise.resolve(false);
-      return accessFor(tok, category)
-        .then(function (r) { return !!(r && r.data === true); })
-        .catch(function () { return false; });
-    },
+    // Rotabo is free for everyone: no sign-in, no payment.
+    checkAccess: function () { return Promise.resolve(true); },
     token: function () { var tok = getCredential(); return tok ? tok.token : null; },
     // Resume a previously initiated payment while the webhook confirms access.
     justPaid: function () {
@@ -471,38 +466,23 @@
     // Reveal what is behind the gate. opts: {id} or {number} for a listing,
     // {company: id} for a company; optional category, onDetails(rows), onLocked().
     reveal: function (opts) {
+      // Free for everyone: the details RPCs answer without any credential.
       var tok = getCredential();
-      if (!tok || resumedSignIn || justSignedIn()) {
-        open(function () { window.RotaboViewer.reveal(opts); }, opts.category);
-        return;
-      }
+      var token = tok ? tok.token : null;
       var call = opts.company
-        ? sb.rpc("company_details_by_id", { p_id: opts.company, p_token: tok.token })
+        ? sb.rpc("company_details_by_id", { p_id: opts.company, p_token: token })
         : opts.id
-        ? sb.rpc("get_listing_details_by_id", { p_id: opts.id, p_token: tok.token })
-        : sb.rpc("get_listing_details", { p_number: opts.number, p_token: tok.token });
+        ? sb.rpc("get_listing_details_by_id", { p_id: opts.id, p_token: token })
+        : sb.rpc("get_listing_details", { p_number: opts.number, p_token: token });
       call.then(function (r) {
-        // A failed request is neither "locked" nor "gone": supabase-js
-        // resolves with {data:null, error} on network and 5xx failures,
-        // and treating that as zero rows told paying viewers a live
-        // listing was "no longer available". Callers may pass onLocked to
-        // react, but browse.html does not, and reporting nothing at all
-        // left the "See contact" button doing visibly nothing. Say so.
+        // A failed request is neither "locked" nor "gone": say so.
         if (r && r.error) { stepError(tok); if (opts.onLocked) opts.onLocked(); return; }
         var rows = (r && r.data) || [];
         if (rows.length) { if (opts.onDetails) opts.onDetails(rows); return; }
-        // Zero rows means one of two very different things: the
-        // credential lacks paid access, or the listing itself vanished
-        // (expired or deleted) after the page rendered. Re-opening the
-        // modal for the second case used to loop forever -- the access
-        // check succeeded, onUnlock re-ran reveal, zero rows again. Ask
-        // which case it is, once, and only re-open for the first.
-        accessFor(tok, opts.category).then(function (a) {
-          if (a && a.error) stepError(tok);
-          else if (a && a.data === true) stepGone();
-          else open(function () { window.RotaboViewer.reveal(opts); }, opts.category);
-          if (opts.onLocked) opts.onLocked();
-        }).catch(function () { if (opts.onLocked) opts.onLocked(); });
+        // Nothing gated any more, so zero rows means the listing expired
+        // or was deleted after the page rendered.
+        stepGone();
+        if (opts.onLocked) opts.onLocked();
       }).catch(function () { if (opts.onLocked) opts.onLocked(); });
     }
   };
