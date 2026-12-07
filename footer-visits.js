@@ -67,6 +67,44 @@
     finally { clearTimeout(timeout); pending = false; }
   }
 
+  /* One row per page view in site_visits, which is what "Total visitors"
+     counts (distinct session ids). The insert lived in index.html until the
+     4 Dec navigation rework dropped it, and the total froze; it lives here
+     now, beside the counter it feeds, on every page that shows it. */
+  function safePath() {
+    // account.html receives recovery tokens in the query string: never store them.
+    try {
+      const u = new URL(location.href);
+      ['code', 'token', 'token_hash', 'access_token', 'refresh_token', 'otp', 'secret', 'password', 'email_otp']
+        .forEach(k => u.searchParams.delete(k));
+      return u.pathname + u.search;
+    } catch { return location.pathname; }
+  }
+  async function visitorCountry() {
+    // Cloudflare's own trace on this origin: no third-party geo, no IP kept.
+    try {
+      const cached = sessionStorage.getItem('rotabo_geo');
+      if (cached !== null) return cached || null;
+    } catch { /* Storage may be blocked. */ }
+    let code = '';
+    try {
+      const txt = await (await fetch('/cdn-cgi/trace', { cache: 'no-store' })).text();
+      code = (/(?:^|\n)loc=([A-Z]{2})(?:\r?\n|$)/.exec(txt) || [])[1] || '';
+    } catch { /* Unknown country. */ }
+    try { sessionStorage.setItem('rotabo_geo', code); } catch { /* Fine. */ }
+    return code || null;
+  }
+  async function recordVisit() {
+    const country = await visitorCountry();
+    fetch(api.replace('/rpc/', '/site_visits'), {
+      method: 'POST', credentials: 'omit', keepalive: true,
+      headers: { apikey: publicKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ path: safePath(), referrer: document.referrer || null,
+        language: navigator.language || null, session_id: sessionId(), country })
+    }).catch(() => {});
+  }
+  if (sessionKey === 'rotabo_sid') recordVisit();
+
   function resume() {
     clearInterval(timer);
     if (document.hidden) return;
