@@ -840,7 +840,9 @@
   "share": {
     "instagram_hint": "Incolla il link in un messaggio su Instagram o nell’adesivo link di una storia.",
     "title": "Condividi Rotabo",
-    "copyLink": "Copia il link"
+    "copyLink": "Copia il link",
+    "tiktok_hint": "Link copiato. Incollalo nella didascalia o nella bio del tuo TikTok.",
+    "more": "Altro"
   },
   "choose": {
     "need_title": "Ho bisogno di qualcosa",

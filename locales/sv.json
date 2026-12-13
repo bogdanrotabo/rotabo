@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Klistra in länken i ett Instagram-meddelande eller i en länkdekal i din händelse.",
     "title": "Dela Rotabo",
-    "copyLink": "Kopiera länk"
+    "copyLink": "Kopiera länk",
+    "tiktok_hint": "Länken har kopierats. Klistra in den i din TikTok-bildtext eller bio.",
+    "more": "Mer"
   },
   "choose": {
     "need_title": "Jag behöver något",

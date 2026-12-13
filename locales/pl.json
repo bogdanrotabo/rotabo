@@ -827,7 +827,9 @@
   "share": {
     "instagram_hint": "Wklej link do wiadomości na Instagramie lub do naklejki z linkiem w swojej relacji.",
     "title": "Udostępnij Rotabo",
-    "copyLink": "Skopiuj link"
+    "copyLink": "Skopiuj link",
+    "tiktok_hint": "Link skopiowany. Wklej go w opisie lub w bio na TikToku.",
+    "more": "Więcej"
   },
   "choose": {
     "need_title": "Czegoś potrzebuję",

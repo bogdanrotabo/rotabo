@@ -827,7 +827,9 @@
   "share": {
     "instagram_hint": "Bağlantıyı bir Instagram mesajına veya hikâyendeki bağlantı çıkartmasına yapıştır.",
     "title": "Rotabo'yu paylaş",
-    "copyLink": "Bağlantıyı kopyala"
+    "copyLink": "Bağlantıyı kopyala",
+    "tiktok_hint": "Bağlantı kopyalandı. TikTok açıklamana veya biyografine yapıştır.",
+    "more": "Daha fazla"
   },
   "choose": {
     "need_title": "Bir şeye ihtiyacım var",

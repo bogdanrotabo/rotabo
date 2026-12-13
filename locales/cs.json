@@ -619,7 +619,9 @@
   "share": {
     "instagram_hint": "Vložte odkaz do zprávy na Instagramu nebo do samolepky s odkazem ve svém příběhu.",
     "title": "Sdílet Rotabo",
-    "copyLink": "Zkopírovat odkaz"
+    "copyLink": "Zkopírovat odkaz",
+    "tiktok_hint": "Odkaz zkopírován. Vložte ho do popisku nebo do bia na TikToku.",
+    "more": "Více"
   },
   "choose": {
     "need_title": "Něco potřebuji",

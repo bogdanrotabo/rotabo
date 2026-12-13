@@ -834,7 +834,9 @@
   "share": {
     "instagram_hint": "Füge den Link in eine Instagram-Nachricht oder in den Link-Sticker deiner Story ein.",
     "title": "Rotabo teilen",
-    "copyLink": "Link kopieren"
+    "copyLink": "Link kopieren",
+    "tiktok_hint": "Link kopiert. Füge ihn in deine TikTok-Beschreibung oder Bio ein.",
+    "more": "Mehr"
   },
   "choose": {
     "need_title": "Ich brauche etwas",

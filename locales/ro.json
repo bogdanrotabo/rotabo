@@ -844,7 +844,9 @@
   "share": {
     "instagram_hint": "Lipește linkul într-un mesaj pe Instagram sau adaugă-l într-un Story folosind stickerul de link.",
     "title": "Distribuie Rotabo",
-    "copyLink": "Copiază linkul"
+    "copyLink": "Copiază linkul",
+    "tiktok_hint": "Link copiat. Lipește-l în descrierea sau în bio-ul tău de pe TikTok.",
+    "more": "Mai multe"
   },
   "choose": {
     "need_title": "Am nevoie de ceva",

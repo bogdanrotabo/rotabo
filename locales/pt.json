@@ -834,7 +834,9 @@
   "share": {
     "instagram_hint": "Cole o link numa mensagem do Instagram ou no autocolante de ligação de uma história.",
     "title": "Partilhar o Rotabo",
-    "copyLink": "Copiar a ligação"
+    "copyLink": "Copiar a ligação",
+    "tiktok_hint": "Ligação copiada. Cole-a na legenda ou na bio do seu TikTok.",
+    "more": "Mais"
   },
   "choose": {
     "need_title": "Preciso de algo",

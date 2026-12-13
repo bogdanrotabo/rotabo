@@ -619,7 +619,9 @@
   "share": {
     "instagram_hint": "Indsæt linket i en Instagram-besked eller i et linkmærkat i din story.",
     "title": "Del Rotabo",
-    "copyLink": "Kopiér link"
+    "copyLink": "Kopiér link",
+    "tiktok_hint": "Link kopieret. Indsæt det i din TikTok-billedtekst eller bio.",
+    "more": "Mere"
   },
   "choose": {
     "need_title": "Jeg har brug for noget",

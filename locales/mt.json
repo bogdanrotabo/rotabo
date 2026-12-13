@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Waħħal il-link f’messaġġ fuq Instagram jew fi sticker tal-link fl-istorja tiegħek.",
     "title": "Aqsam Rotabo",
-    "copyLink": "Ikkopja l-link"
+    "copyLink": "Ikkopja l-link",
+    "tiktok_hint": "Il-link ġie kkupjat. Waħħlu fil-caption jew fil-bio tiegħek fuq TikTok.",
+    "more": "Aktar"
   },
   "choose": {
     "need_title": "Għandi bżonn xi ħaġa",

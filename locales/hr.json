@@ -619,7 +619,9 @@
   "share": {
     "instagram_hint": "Zalijepi poveznicu u poruku na Instagramu ili u naljepnicu s poveznicom u svojoj priči.",
     "title": "Podijeli Rotabo",
-    "copyLink": "Kopiraj poveznicu"
+    "copyLink": "Kopiraj poveznicu",
+    "tiktok_hint": "Poveznica je kopirana. Zalijepite je u opis ili bio na TikToku.",
+    "more": "Više"
   },
   "choose": {
     "need_title": "Nešto trebam",

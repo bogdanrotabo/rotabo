@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Greamaigh an nasc i dteachtaireacht Instagram nó sa ghreamán naisc ar do scéal.",
     "title": "Roinn Rotabo",
-    "copyLink": "Cóipeáil an nasc"
+    "copyLink": "Cóipeáil an nasc",
+    "tiktok_hint": "Cóipeáladh an nasc. Greamaigh é i do fhotheideal nó i do bheathaisnéis ar TikTok.",
+    "more": "Tuilleadh"
   },
   "choose": {
     "need_title": "Tá rud éigin uaim",

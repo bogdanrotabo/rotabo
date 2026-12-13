@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Instagram のメッセージか、ストーリーズのリンクスタンプに貼り付けてください。",
     "title": "Rotabo を共有",
-    "copyLink": "リンクをコピー"
+    "copyLink": "リンクをコピー",
+    "tiktok_hint": "リンクをコピーしました。TikTokのキャプションまたはプロフィールに貼り付けてください。",
+    "more": "その他"
   },
   "choose": {
     "need_title": "何かが必要です",

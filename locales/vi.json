@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Dán liên kết vào tin nhắn Instagram hoặc vào nhãn dán liên kết trong tin của bạn.",
     "title": "Chia sẻ Rotabo",
-    "copyLink": "Sao chép liên kết"
+    "copyLink": "Sao chép liên kết",
+    "tiktok_hint": "Đã sao chép liên kết. Hãy dán vào chú thích hoặc tiểu sử TikTok của bạn.",
+    "more": "Thêm"
   },
   "choose": {
     "need_title": "Tôi cần một thứ gì đó",

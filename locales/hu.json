@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Illeszd be a linket egy Instagram-üzenetbe vagy a történetedben elhelyezett hivatkozásmatricába.",
     "title": "Rotabo megosztása",
-    "copyLink": "Link másolása"
+    "copyLink": "Link másolása",
+    "tiktok_hint": "Link másolva. Illeszd be a TikTok-leírásodba vagy a bemutatkozásodba.",
+    "more": "Továbbiak"
   },
   "choose": {
     "need_title": "Kell nekem valami",

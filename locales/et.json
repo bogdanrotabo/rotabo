@@ -619,7 +619,9 @@
   "share": {
     "instagram_hint": "Kleebi link Instagrami sõnumisse või oma loo lingikleebisele.",
     "title": "Jagage Rotabot",
-    "copyLink": "Kopeeri link"
+    "copyLink": "Kopeeri link",
+    "tiktok_hint": "Link kopeeritud. Kleebi see oma TikToki pealdisesse või biosse.",
+    "more": "Veel"
   },
   "choose": {
     "need_title": "Mul on midagi vaja",
