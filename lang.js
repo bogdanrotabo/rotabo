@@ -249,8 +249,31 @@
     return null;
   }
 
+  // /fr/, /fr/business.html: a copy of the page written in that language by
+  // scripts/build-languages.mjs, so a search engine finds every language at
+  // an address of its own. The address is the language there, before any
+  // saved choice or country: somebody who followed a French search result
+  // reads French. English is the site root.
+  var PAGES = ["", "index.html", "business.html", "crypto.html", "afise.html"];
+  var pathLang = (function () {
+    try {
+      var m = /^\/([a-z]{2})\/([^\/]*)$/.exec(global.location.pathname || "");
+      return m && m[1] !== "en" && CODES.indexOf(m[1]) !== -1 && PAGES.indexOf(m[2]) !== -1 ? m[1] : null;
+    } catch (e) { return null; }
+  })();
+
+  // The address of the page being read, in another language: /fr/crypto.html
+  // in Japanese is /ja/crypto.html, in English /crypto.html.
+  function pathFor(code) {
+    var page = (global.location.pathname || "/").split("/").pop();
+    if (PAGES.indexOf(page) === -1) return null;
+    if (page === "index.html") page = "";
+    return (code === "en" ? "/" : "/" + code + "/") + page;
+  }
+
   function preferred(supported) {
     var list = (supported && supported.length) ? supported : CODES;
+    if (pathLang && list.indexOf(pathLang) !== -1) return pathLang;
     var pick = saved();
     if (pick && list.indexOf(pick) !== -1) return pick;
     return fromCountry(list) || fromBrowser(list) || "en";
@@ -258,7 +281,7 @@
 
   // Old callers get exactly one callback, even if the lookup arrives late.
   function ready(fn) {
-    if (released || saved() || knownCountry() !== null || !global.fetch) { fn(); return; }
+    if (pathLang || released || saved() || knownCountry() !== null || !global.fetch) { fn(); return; }
     waiting.push(fn);
     ask();
   }
@@ -293,6 +316,16 @@
     if (CODES.indexOf(code) === -1) return false;
     explicitChoice = code;
     try { global.localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
+    // On a page written in one language, another language is another page:
+    // the markup there is already translated, so it is loaded rather than
+    // repainted over.
+    if (pathLang && code !== pathLang) {
+      var target = pathFor(code);
+      if (target) {
+        global.location.replace(target + (global.location.search || "") + (global.location.hash || ""));
+        return true;
+      }
+    }
     notify();
     return true;
   }
@@ -312,6 +345,8 @@
     catalog: catalog,
     applyCurrentLabels: applyCurrentLabels,
     preferred: preferred,
+    pathLang: pathLang,
+    pathFor: pathFor,
     ready: ready,
     observe: observe,
     select: select

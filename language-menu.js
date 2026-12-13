@@ -127,6 +127,9 @@
       choosing = true;
       languages.select(code);
       choosing = false;
+      // On a page written in one language (/fr/afise.html) another language
+      // is another address, which select() is already loading.
+      if (languages.pathLang && code !== languages.pathLang) { navigating = true; return; }
       previous = code;
       var url = new URL(win.location.href);
       if (legal && url.searchParams.has("lang")) url.searchParams.set("lang", code);

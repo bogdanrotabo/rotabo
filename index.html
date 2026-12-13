@@ -6,7 +6,7 @@
   html[data-nb-starting] #nb-shell{visibility:hidden}
   html[data-nb-starting] body.market-body::before{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;background:#fffcff url("/icons/rotabo-mark.svg") center/64px auto no-repeat}
 </style>
-<script src="/lang.js?v=015ac95f"></script>
+<script src="/lang.js?v=46bef2e8"></script>
 <script>
 (function(){
   if (!window.RotaboLang || !window.fetch) return;
@@ -14,7 +14,7 @@
   setTimeout(function(){document.documentElement.removeAttribute("data-nb-starting");},4500);
   window.RotaboLang.ready(function(){
     var code = window.RotaboLang.preferred();
-    window.rotaboFirstLocale = { code: code, request: fetch("locales/" + code + ".json")
+    window.rotaboFirstLocale = { code: code, request: fetch("/locales/" + code + ".json")
       .then(function(r){return r.ok ? r.json() : null;}).catch(function(){return null;}) };
   });
 })();
@@ -3652,7 +3652,7 @@ if (window.top !== window.self) {
   }
   function warmEnglish(){
     if (cache.en || enWarm) return;
-    enWarm = fetch("locales/en.json")
+    enWarm = fetch("/locales/en.json")
       .then(function(res){ return res.ok ? res.json() : null; })
       .then(function(dict){
         if (dict && (!cache.en || (!cache.en.neighbourhood && dict.neighbourhood))) cache.en = forThisSide(currentLocaleLabels("en",dict));
@@ -3722,7 +3722,7 @@ if (window.top !== window.self) {
     var first = window.rotaboFirstLocale;
     if (first && code === first.code) window.rotaboFirstLocale = null;
     function fetchDictionary(){
-      return fetch("locales/" + code + ".json", refresh ? { cache: "reload" } : undefined).then(function(res){
+      return fetch("/locales/" + code + ".json", refresh ? { cache: "reload" } : undefined).then(function(res){
         if (!res.ok) throw new Error("Failed to load " + code);
         return res.json();
       });
@@ -4710,7 +4710,7 @@ if ("serviceWorker" in navigator) {
 <!-- ------------------------------------------------------- the top band --- -->
 <!-- What fills the three bands. Shared with crypto.html, which carries the
      same three -- see /bands.css for how they look. -->
-<script src="/bands.js?v=3a57350f"></script>
+<script src="/bands.js?v=8391183a"></script>
 <script>
 /* Who is on Rotabo, one person under another, in the order they joined.
 

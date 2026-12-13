@@ -1054,8 +1054,8 @@ if (window.top !== window.self) {
       <!--email_off--><a href="mailto:support@rotabo.app">support@rotabo.app</a><!--email_on-->.</p>
   </div>
 
-  <script src="/lang.js?v=015ac95f"></script>
-  <script src="/language-menu.js?v=2deb9c4a"></script>
+  <script src="/lang.js?v=46bef2e8"></script>
+  <script src="/language-menu.js?v=15806eeb"></script>
   <script src="/site-footer.js?v=973265e3"></script>
   <script>
   /* This page is reached from a site the visitor is already reading in one of
@@ -1171,7 +1171,7 @@ if (window.top !== window.self) {
         else if (window.RotaboSiteFooter) window.RotaboSiteFooter.setLanguage("en");
         return;
       }
-      fetch("locales/" + code + ".json")
+      fetch("/locales/" + code + ".json")
         .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function(dict){
           if (curent !== code) return;        // a later switch already won
@@ -1191,7 +1191,7 @@ if (window.top !== window.self) {
 
     /* The English on the page is the fallback for a later switch back to it,
        so it is kept before anything overwrites it. */
-    fetch("locales/en.json").then(function(r){ return r.ok ? r.json() : null; })
+    fetch("/locales/en.json").then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){ engleza = d; }).catch(function(){});
 
     /* The first pass waits for the visitor's country -- see lang.js. */
