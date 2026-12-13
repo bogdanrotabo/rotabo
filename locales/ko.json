@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "인스타그램 메시지나 스토리의 링크 스티커에 링크를 붙여넣으세요.",
     "title": "Rotabo 공유",
-    "copyLink": "링크 복사"
+    "copyLink": "링크 복사",
+    "tiktok_hint": "링크가 복사되었습니다. TikTok 캡션이나 프로필 소개에 붙여 넣으세요.",
+    "more": "더보기"
   },
   "choose": {
     "need_title": "무언가가 필요합니다",

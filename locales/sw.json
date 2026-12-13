@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Bandika kiungo kwenye ujumbe wa Instagram au kwenye kibandiko cha kiungo katika Story yako.",
     "title": "Shiriki Rotabo",
-    "copyLink": "Nakili kiungo"
+    "copyLink": "Nakili kiungo",
+    "tiktok_hint": "Kiungo kimenakiliwa. Kibandike kwenye maelezo au wasifu wako wa TikTok.",
+    "more": "Zaidi"
   },
   "choose": {
     "need_title": "Ninahitaji kitu",

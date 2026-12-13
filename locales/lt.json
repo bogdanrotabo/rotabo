@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Įklijuokite nuorodą į „Instagram“ žinutę arba į savo istorijos nuorodos lipduką.",
     "title": "Bendrinti Rotabo",
-    "copyLink": "Kopijuoti nuorodą"
+    "copyLink": "Kopijuoti nuorodą",
+    "tiktok_hint": "Nuoroda nukopijuota. Įklijuokite ją į savo TikTok aprašą ar biografiją.",
+    "more": "Daugiau"
   },
   "choose": {
     "need_title": "Man kai ko reikia",

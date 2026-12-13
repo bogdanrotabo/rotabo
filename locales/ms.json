@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Tampal pautan dalam mesej Instagram atau pada pelekat pautan dalam cerita anda.",
     "title": "Kongsi Rotabo",
-    "copyLink": "Salin pautan"
+    "copyLink": "Salin pautan",
+    "tiktok_hint": "Pautan disalin. Tampalkannya dalam kapsyen atau bio TikTok anda.",
+    "more": "Lagi"
   },
   "choose": {
     "need_title": "Saya perlukan sesuatu",
