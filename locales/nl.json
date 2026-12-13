@@ -875,7 +875,8 @@
     "supporters": "Supporters",
     "contact": "Contact",
     "copyright": "© 2026 Rotabo",
-    "posters": "Posters"
+    "posters": "Posters",
+    "imprint": "Colofon"
   },
   "lang_selector": {
     "label": "Taal",
@@ -1290,6 +1291,8 @@
     "installCard": "App installeren",
     "installText": "Open Rotabo rechtstreeks vanaf je beginscherm.",
     "posterText": "Gratis posters om af te drukken of als PDF te delen.",
-    "installed": "Rotabo is geïnstalleerd."
+    "installed": "Rotabo is geïnstalleerd.",
+    "publicContact": "Je telefoonnummer, e-mailadres en adres zijn zichtbaar voor iedereen die je advertentie opent.",
+    "contactHidden": "Deze advertentie is geplaatst voordat contactgegevens openbaar werden, dus ze worden niet getoond. Schrijf ons en we sturen je bericht door:"
   }
 }

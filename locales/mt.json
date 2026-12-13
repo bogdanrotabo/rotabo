@@ -653,7 +653,8 @@
     "supporters": "Sponsors",
     "contact": "Kuntatt",
     "copyright": "© 2026 Rotabo",
-    "posters": "Posters"
+    "posters": "Posters",
+    "imprint": "Avviż legali"
   },
   "lang_selector": { "label": "Lingwa", "search_placeholder": "Fittex lingwa…", "no_matches": "L-ebda riżultat" },
   "install_modal": {
@@ -1279,6 +1280,8 @@
     "installCard": "Installa l-app",
     "installText": "Iftaħ Rotabo direttament mill-iskrin ewlieni tiegħek.",
     "posterText": "Posters b’xejn biex tipprintjahom jew taqsamhom bħala PDF.",
-    "installed": "Rotabo ġiet installata."
+    "installed": "Rotabo ġiet installata.",
+    "publicContact": "In-numru tat-telefown, l-indirizz tal-email u l-indirizz tiegħek se jkunu jidhru lil kull min jiftaħ l-avviż tiegħek.",
+    "contactHidden": "Dan l-avviż ġie ppubblikat qabel ma d-dettalji ta’ kuntatt saru pubbliċi, għalhekk ma jintwerewx. Iktbilna u ngħaddu l-messaġġ tiegħek:"
   }
 }

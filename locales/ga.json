@@ -653,7 +653,8 @@
     "supporters": "Tacaíontóirí",
     "contact": "Teagmháil",
     "copyright": "© 2026 Rotabo",
-    "posters": "Póstaeir"
+    "posters": "Póstaeir",
+    "imprint": "Fógra dlíthiúil"
   },
   "lang_selector": { "label": "Teanga", "search_placeholder": "Cuardaigh teanga…", "no_matches": "Gan torthai" },
   "install_modal": {
@@ -1279,6 +1280,8 @@
     "installCard": "Suiteáil an aip",
     "installText": "Oscail Rotabo díreach ó do scáileán baile.",
     "posterText": "Póstaeir saor in aisce le priontáil nó le roinnt mar chomhaid PDF.",
-    "installed": "Tá Rotabo suiteáilte."
+    "installed": "Tá Rotabo suiteáilte.",
+    "publicContact": "Beidh d'uimhir ghutháin, do sheoladh ríomhphoist agus do sheoladh le feiceáil ag aon duine a osclaíonn d'fhógra.",
+    "contactHidden": "Foilsíodh an fógra seo sular cuireadh sonraí teagmhála ar fáil go poiblí, mar sin ní thaispeántar iad. Scríobh chugainn agus cuirfimid do theachtaireacht ar aghaidh:"
   }
 }

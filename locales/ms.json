@@ -653,7 +653,8 @@
     "supporters": "Penyokong",
     "contact": "Hubungi",
     "copyright": "© 2026 Rotabo",
-    "posters": "Poster"
+    "posters": "Poster",
+    "imprint": "Notis undang-undang"
   },
   "lang_selector": { "label": "Bahasa", "search_placeholder": "Cari bahasa…", "no_matches": "Tiada padanan" },
   "install_modal": {
@@ -1279,6 +1280,8 @@
     "installCard": "Pasang aplikasi",
     "installText": "Buka Rotabo terus dari skrin utama anda.",
     "posterText": "Poster percuma untuk dicetak atau dikongsi sebagai PDF.",
-    "installed": "Rotabo telah dipasang."
+    "installed": "Rotabo telah dipasang.",
+    "publicContact": "Nombor telefon, alamat e-mel dan alamat anda akan dapat dilihat oleh sesiapa sahaja yang membuka iklan anda.",
+    "contactHidden": "Iklan ini disiarkan sebelum maklumat hubungan dijadikan umum, jadi maklumat itu tidak dipaparkan. Tulis kepada kami dan kami akan menyampaikan mesej anda:"
   }
 }

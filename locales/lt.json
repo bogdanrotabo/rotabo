@@ -653,7 +653,8 @@
     "supporters": "Rėmėjai",
     "contact": "Kontaktai",
     "copyright": "© 2026 Rotabo",
-    "posters": "Plakatai"
+    "posters": "Plakatai",
+    "imprint": "Teisinis pranešimas"
   },
   "lang_selector": { "label": "Kalba", "search_placeholder": "Ieškoti kalbos…", "no_matches": "Nėra rezultatų" },
   "install_modal": {
@@ -1279,6 +1280,8 @@
     "installCard": "Įdiegti programėlę",
     "installText": "Atverkite „Rotabo“ tiesiai iš pradžios ekrano.",
     "posterText": "Nemokami plakatai, kuriuos galima spausdinti arba bendrinti PDF formatu.",
-    "installed": "„Rotabo“ įdiegta."
+    "installed": "„Rotabo“ įdiegta.",
+    "publicContact": "Tavo telefono numeris, el. pašto adresas ir adresas bus matomi visiems, kurie atidarys tavo skelbimą.",
+    "contactHidden": "Šis skelbimas buvo paskelbtas anksčiau, nei kontaktiniai duomenys tapo vieši, todėl jie nerodomi. Parašyk mums, ir mes perduosime tavo žinutę:"
   }
 }

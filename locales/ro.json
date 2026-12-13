@@ -885,7 +885,8 @@
     "supporters": "Susținători",
     "contact": "Contact",
     "copyright": "© 2026 Rotabo",
-    "posters": "Afișe"
+    "posters": "Afișe",
+    "imprint": "Informații legale"
   },
   "lang_selector": {
     "label": "Limbă",
@@ -1292,6 +1293,8 @@
     "installCard": "Instalează aplicația",
     "installText": "Deschide Rotabo direct de pe ecranul principal.",
     "posterText": "Afișe gratuite de tipărit sau de distribuit în PDF.",
-    "installed": "Rotabo este instalată."
+    "installed": "Rotabo este instalată.",
+    "publicContact": "Numărul tău de telefon, adresa ta de e-mail și adresa ta vor fi vizibile pentru oricine îți deschide anunțul.",
+    "contactHidden": "Acest anunț a fost publicat înainte ca datele de contact să devină publice, așa că nu sunt afișate. Scrie-ne și vom transmite mai departe mesajul tău:"
   }
 }

@@ -653,7 +653,8 @@
     "supporters": "후원자",
     "contact": "문의하기",
     "copyright": "© 2026 Rotabo",
-    "posters": "포스터"
+    "posters": "포스터",
+    "imprint": "운영자 정보"
   },
   "lang_selector": { "label": "언어", "search_placeholder": "언어 검색…", "no_matches": "검색 결과 없음" },
   "install_modal": {
@@ -1279,6 +1280,8 @@
     "installCard": "앱 설치",
     "installText": "홈 화면에서 바로 Rotabo를 여세요.",
     "posterText": "무료 포스터를 PDF로 내려받아 인쇄하거나 공유하세요.",
-    "installed": "Rotabo가 설치되었습니다."
+    "installed": "Rotabo가 설치되었습니다.",
+    "publicContact": "게시물을 여는 사람은 누구나 당신의 전화번호, 이메일 주소, 주소를 볼 수 있습니다.",
+    "contactHidden": "이 게시물은 연락처가 공개되기 전에 게시되어 연락처가 표시되지 않습니다. 저희에게 메시지를 보내 주시면 대신 전해 드리겠습니다:"
   }
 }

@@ -660,7 +660,8 @@
     "supporters": "Podupiratelji",
     "contact": "Kontakt",
     "copyright": "© 2026 Rotabo",
-    "posters": "Plakati"
+    "posters": "Plakati",
+    "imprint": "Impressum"
   },
   "lang_selector": {
     "label": "Jezik",
@@ -1290,6 +1291,8 @@
     "installCard": "Instaliraj aplikaciju",
     "installText": "Otvori Rotabo izravno s početnog zaslona.",
     "posterText": "Besplatni plakati za ispis ili dijeljenje u PDF-u.",
-    "installed": "Rotabo je instaliran."
+    "installed": "Rotabo je instaliran.",
+    "publicContact": "Tvoj broj telefona, adresa e-pošte i adresa bit će vidljivi svakome tko otvori tvoj oglas.",
+    "contactHidden": "Ovaj je oglas objavljen prije nego što su podaci za kontakt postali javni, pa se ne prikazuju. Piši nam i proslijedit ćemo tvoju poruku:"
   }
 }

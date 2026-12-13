@@ -660,7 +660,8 @@
     "supporters": "Toetajad",
     "contact": "Kontakt",
     "copyright": "© 2026 Rotabo",
-    "posters": "Plakatid"
+    "posters": "Plakatid",
+    "imprint": "Õigusteave"
   },
   "lang_selector": {
     "label": "Keel",
@@ -1290,6 +1291,8 @@
     "installCard": "Paigalda rakendus",
     "installText": "Ava Rotabo otse avaekraanilt.",
     "posterText": "Tasuta plakatid printimiseks või PDF-ina jagamiseks.",
-    "installed": "Rotabo on paigaldatud."
+    "installed": "Rotabo on paigaldatud.",
+    "publicContact": "Sinu telefoninumber, e-posti aadress ja aadress on nähtavad kõigile, kes sinu kuulutuse avavad.",
+    "contactHidden": "See kuulutus avaldati enne, kui kontaktandmed muutusid avalikuks, seega neid ei näidata. Kirjuta meile ja edastame sinu sõnumi:"
   }
 }

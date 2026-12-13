@@ -7,14 +7,15 @@
     "afise.html": "header.top",
     "crypto.html": ".shell > .top",
     "terms.html": "header .nav-inner",
-    "privacy.html": "header .nav-inner"
+    "privacy.html": "header .nav-inner",
+    "impressum.html": "header .nav-inner"
   };
   // A host that drops ".html" (/crypto) serves the same page.
   var page = win.location.pathname.split("/").pop().replace(/\.html$/, "") + ".html";
   var languages = win.RotaboLang;
   if (!headers[page] || !languages || !Array.isArray(languages.catalog)) return;
 
-  var legal = page === "terms.html" || page === "privacy.html";
+  var legal = page === "terms.html" || page === "privacy.html" || page === "impressum.html";
   var catalog = languages.catalog;
   var byCode = new Map(catalog.map(function (entry) { return [entry.code, entry]; }));
   // lang_selector.label from the site's dictionaries. These pages do not all
