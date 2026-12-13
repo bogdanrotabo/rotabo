@@ -16,18 +16,36 @@ const require = createRequire(process.env.BRAND_RENDERER_NODE_MODULES
   ? join(process.env.BRAND_RENDERER_NODE_MODULES, '__brand.cjs') : import.meta.url);
 const sharp = require('sharp');
 const mark = readFileSync(join(root, 'icons/rotabo-mark.svg')).toString('base64');
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f6ecf9"/>
-  <circle cx="60" cy="310" r="250" fill="none" stroke="#e2c3ee" stroke-width="2"/>
-  <circle cx="1140" cy="310" r="250" fill="none" stroke="#e2c3ee" stroke-width="2"/>
-  <image x="480" y="48" width="240" height="140" xlink:href="data:image/svg+xml;base64,${mark}"/>
-  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#7c2d9c">
-    <text x="600" y="277" font-size="80" font-weight="800">Rotabo</text>
-    <text x="600" y="352" font-size="44" font-weight="700">Need Me? Find Me!</text>
-    <text x="600" y="425" font-size="30">People need things.</text>
-    <text x="600" y="466" font-size="30">People have things.</text>
-    <text x="600" y="517" font-size="30" font-weight="700">Rotabo connects them.</text>
+const symbol = (x,y,w) => `<image x="${x}" y="${y}" width="${w}" height="${w*260/446}" xlink:href="data:image/svg+xml;base64,${mark}"/>`;
+const canvas = (w,h,body) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+
+// Give small app icons a light backing so both diamonds read on dark tabs and tickers.
+for (const [file, size, width] of [
+  ['favicon-32.png',32,496], ['apple-touch-icon-180.png',180,448],
+  ['icon-192.png',192,464], ['icon-512.png',512,464], ['icon-512-maskable.png',512,394],
+]) {
+  const corners = file.startsWith('icon-') && !file.includes('maskable') ? 106 : 0;
+  const art = canvas(512,512, `<rect width="512" height="512" rx="${corners}" fill="#fcf4ff"/>${symbol((512-width)/2,(512-width*260/446)/2,width)}`);
+  await sharp(Buffer.from(art), {density:144}).resize(size,size).png().toFile(join(root,'icons',file));
+}
+
+const svg = canvas(1200,630,`
+  <defs>
+    <linearGradient id="field" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#321142"/><stop offset=".62" stop-color="#662183"/><stop offset="1" stop-color="#9d3fc1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#field)"/>
+  <g stroke="#fff" fill="none" opacity=".13" stroke-width="2">
+    <circle cx="-182" cy="270" r="294"/><circle cx="-182" cy="270" r="339"/>
+    <circle cx="1382" cy="270" r="294"/><circle cx="1382" cy="270" r="339"/>
   </g>
-</svg>`;
-await sharp(Buffer.from(svg), { density: 144 }).resize(1200, 630).png().toFile(out);
-console.log('Original Rotabo mark composed into og-image.png.');
+  <rect x="68" y="56" width="1064" height="252" rx="68" fill="#fcf4ff"/>
+  ${symbol(134,99,282)}
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text x="753" y="237" font-size="163" font-weight="800" letter-spacing="-6" fill="#70248e">Rotabo</text>
+    <text x="600" y="434" font-weight="700" font-size="98" letter-spacing="-4" fill="#ffffff">Need Me? <tspan fill="#ffda32">Find Me!</tspan></text>
+    <text x="600" y="505" font-size="33" fill="#f9eaff">People need things. People have things. <tspan font-weight="700" fill="white">Rotabo connects them.</tspan></text>
+  </g>`);
+await sharp(Buffer.from(svg), { density: 144 }).resize(1200, 630).png({compressionLevel:9}).toFile(out);
+console.log('Rotabo mark composed into the website icons and og-image.png.');
