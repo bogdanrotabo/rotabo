@@ -655,7 +655,8 @@
     "supporters": "支持者",
     "contact": "联系我们",
     "copyright": "© 2026 Rotabo",
-    "posters": "海报"
+    "posters": "海报",
+    "imprint": "法律声明"
   },
   "lang_selector": { "label": "语言", "search_placeholder": "搜索语言…", "no_matches": "没有匹配项" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "安装应用",
     "installText": "从主屏幕直接打开 Rotabo。",
     "posterText": "免费下载 PDF 海报，打印或分享。",
-    "installed": "Rotabo 已安装。"
+    "installed": "Rotabo 已安装。",
+    "publicContact": "任何打开你的信息的人，都能看到你的电话号码、电子邮箱地址和地址。",
+    "contactHidden": "这条信息发布于联系方式公开之前，因此不显示联系方式。写信给我们，我们会转达你的留言："
   }
 }

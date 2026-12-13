@@ -870,7 +870,8 @@
     "supporters": "الداعمون",
     "contact": "تواصل معنا",
     "copyright": "© 2026 Rotabo",
-    "posters": "ملصقات"
+    "posters": "ملصقات",
+    "imprint": "إشعار قانوني"
   },
   "lang_selector": { "label": "اللغة", "search_placeholder": "ابحث عن لغة…", "no_matches": "لا توجد نتائج" },
   "install_modal": {
@@ -1282,6 +1283,8 @@
     "installCard": "تثبيت التطبيق",
     "installText": "افتح Rotabo مباشرةً من شاشتك الرئيسية.",
     "posterText": "ملصقات مجانية للطباعة أو المشاركة بصيغة PDF.",
-    "installed": "تم تثبيت Rotabo."
+    "installed": "تم تثبيت Rotabo.",
+    "publicContact": "سيظهر رقم هاتفك وعنوان بريدك الإلكتروني وعنوانك لكل من يفتح إعلانك.",
+    "contactHidden": "نُشر هذا الإعلان قبل أن تصبح بيانات الاتصال علنية، لذلك لا تظهر. اكتب إلينا وسننقل رسالتك:"
   }
 }

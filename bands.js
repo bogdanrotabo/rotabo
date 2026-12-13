@@ -181,7 +181,7 @@
        redrawing of it. The cost is that it no longer follows edukiwi.ro if
        they change it, which is a cost worth paying to have it legible. */
     { name: "EduKiwi", url: "https://edukiwi.ro",
-      logo: "icons/edukiwi-mark.png" }
+      logo: "/icons/edukiwi-mark.png" }
   ];
 
   function partnerCell(p){

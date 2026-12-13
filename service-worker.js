@@ -1,7 +1,7 @@
 /* Written by scripts/build-sw.mjs from a hash of everything precached below.
    Do not edit by hand: it was a number someone had to remember to raise, and
    for many deploys nobody did. */
-const CACHE_VERSION = "vee28f78e4a";
+const CACHE_VERSION = "v70a751e227";
 const CACHE_NAME = "rotabo-cache-" + CACHE_VERSION;
 
 // Where Google tag gateway serves gtag.js and receives its measurement
@@ -20,6 +20,7 @@ const PRECACHE_URLS = [
   "/index.html",
   "/terms.html",
   "/privacy.html",
+  "/impressum.html",
   "/browse.html",
   "/business.html",
   "/afise.html",
@@ -218,7 +219,7 @@ self.addEventListener("fetch", function (event) {
   // and a half seconds, and offline it is served immediately, which is what
   // the cache was put there for. The fresh copy is stored either way, so the
   // slow path is still correct next time.
-  if (event.request.mode === "navigate" || /^\/legal\/(?:privacy|terms)-[a-z]{2}\.html$/.test(url.pathname)) {
+  if (event.request.mode === "navigate" || /^\/legal\/(?:privacy|terms|impressum)-[a-z]{2}\.html$/.test(url.pathname)) {
     event.respondWith(retea_intai(event.request, url));
     return;
   }

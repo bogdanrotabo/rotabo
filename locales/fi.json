@@ -662,7 +662,8 @@
     "supporters": "Tukijat",
     "contact": "Yhteystiedot",
     "copyright": "© 2026 Rotabo",
-    "posters": "Julisteet"
+    "posters": "Julisteet",
+    "imprint": "Oikeudelliset tiedot"
   },
   "lang_selector": {
     "label": "Kieli",
@@ -1292,6 +1293,8 @@
     "installCard": "Asenna sovellus",
     "installText": "Avaa Rotabo suoraan aloitusnäytöltä.",
     "posterText": "Maksuttomia julisteita tulostettavaksi tai jaettavaksi PDF-muodossa.",
-    "installed": "Rotabo on asennettu."
+    "installed": "Rotabo on asennettu.",
+    "publicContact": "Puhelinnumerosi, sähköpostiosoitteesi ja osoitteesi näkyvät kaikille, jotka avaavat ilmoituksesi.",
+    "contactHidden": "Tämä ilmoitus julkaistiin ennen kuin yhteystiedot tulivat julkisiksi, joten niitä ei näytetä. Kirjoita meille, niin välitämme viestisi eteenpäin:"
   }
 }

@@ -655,7 +655,8 @@
     "supporters": "Wafadhili",
     "contact": "Wasiliana nasi",
     "copyright": "© 2026 Rotabo",
-    "posters": "Mabango"
+    "posters": "Mabango",
+    "imprint": "Taarifa za kisheria"
   },
   "lang_selector": { "label": "Lugha", "search_placeholder": "Tafuta lugha…", "no_matches": "Hakuna matokeo" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "Sakinisha programu",
     "installText": "Fungua Rotabo moja kwa moja kutoka kwenye skrini yako ya mwanzo.",
     "posterText": "Mabango ya bure ya kuchapisha au kushiriki katika muundo wa PDF.",
-    "installed": "Rotabo imesakinishwa."
+    "installed": "Rotabo imesakinishwa.",
+    "publicContact": "Nambari yako ya simu, anwani yako ya barua pepe na anwani yako zitaonekana kwa yeyote atakayefungua tangazo lako.",
+    "contactHidden": "Tangazo hili lilichapishwa kabla maelezo ya mawasiliano hayajawekwa hadharani, kwa hivyo hayaonyeshwi. Tuandikie, nasi tutawasilisha ujumbe wako:"
   }
 }

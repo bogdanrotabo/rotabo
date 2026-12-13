@@ -662,7 +662,8 @@
     "supporters": "Støtter",
     "contact": "Kontakt",
     "copyright": "© 2026 Rotabo",
-    "posters": "Plakater"
+    "posters": "Plakater",
+    "imprint": "Juridisk meddelelse"
   },
   "lang_selector": {
     "label": "Sprog",
@@ -1293,6 +1294,8 @@
     "installCard": "Installer appen",
     "installText": "Åbn Rotabo direkte fra din hjemmeskærm.",
     "posterText": "Gratis plakater, du kan udskrive eller dele som PDF.",
-    "installed": "Rotabo er installeret."
+    "installed": "Rotabo er installeret.",
+    "publicContact": "Dit telefonnummer, din e-mailadresse og din adresse vil være synlige for alle, der åbner dit opslag.",
+    "contactHidden": "Dette opslag blev offentliggjort, før kontaktoplysninger blev offentlige, så de vises ikke. Skriv til os, så videresender vi din besked:"
   }
 }

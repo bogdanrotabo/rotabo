@@ -877,7 +877,8 @@
     "supporters": "Apoiantes",
     "contact": "Contacto",
     "copyright": "© 2026 Rotabo",
-    "posters": "Cartazes"
+    "posters": "Cartazes",
+    "imprint": "Aviso legal"
   },
   "lang_selector": {
     "label": "Idioma",
@@ -1292,6 +1293,8 @@
     "installCard": "Instalar a aplicação",
     "installText": "Abra o Rotabo a partir do ecrã inicial.",
     "posterText": "Cartazes gratuitos para imprimir ou partilhar em PDF.",
-    "installed": "O Rotabo está instalado."
+    "installed": "O Rotabo está instalado.",
+    "publicContact": "O teu número de telefone, o teu endereço de e-mail e a tua morada ficarão visíveis para qualquer pessoa que abra o teu anúncio.",
+    "contactHidden": "Este anúncio foi publicado antes de os dados de contacto passarem a ser públicos, por isso não são apresentados. Escreve-nos e faremos chegar a tua mensagem:"
   }
 }

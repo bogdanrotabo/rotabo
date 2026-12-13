@@ -870,7 +870,8 @@
     "supporters": "Destekçiler",
     "contact": "İletişim",
     "copyright": "© 2026 Rotabo",
-    "posters": "Afişler"
+    "posters": "Afişler",
+    "imprint": "Künye"
   },
   "lang_selector": { "label": "Dil", "search_placeholder": "Dil ara…", "no_matches": "Sonuç yok" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "Uygulamayı yükle",
     "installText": "Rotabo’yu doğrudan ana ekranınızdan açın.",
     "posterText": "Yazdırmak veya PDF olarak paylaşmak için ücretsiz afişler.",
-    "installed": "Rotabo yüklü."
+    "installed": "Rotabo yüklü.",
+    "publicContact": "Telefon numaran, e-posta adresin ve adresin, ilanını açan herkes tarafından görülebilecek.",
+    "contactHidden": "Bu ilan, iletişim bilgileri herkese açık hale gelmeden önce yayımlandığı için bu bilgiler gösterilmiyor. Bize yaz, mesajını iletelim:"
   }
 }

@@ -206,8 +206,8 @@ if (window.top !== window.self) {
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/lang.js?v=015ac95f"></script>
-<script src="/language-menu.js?v=2deb9c4a"></script>
+<script src="/lang.js?v=f7ee0465"></script>
+<script src="/language-menu.js?v=d1d3a6ff"></script>
 <script src="/site-footer.js?v=9c432e10"></script>
 <script src="/site-share.js?v=cb60e3a7" defer></script>
 <script src="/countries.js?v=fcfa00c7"></script>
@@ -754,6 +754,15 @@ if (window.top !== window.self) {
             if (d.phone) { telBtn.href = "tel:" + d.phone; telBtn.textContent = tr("call_btn"); telBtn.hidden = false; }
             var emailBtn = card.querySelector(".addr-email");
             if (d.email) { emailBtn.href = "mailto:" + d.email; emailBtn.textContent = tr("email_btn"); emailBtn.hidden = false; }
+            // Published before contact details became public (2026-12-07):
+            // they stay private, and Rotabo passes a message on instead.
+            if (!d.phone && !d.email && !d.address && !d.note) {
+              var hidden = (window.__dict && window.__dict.neighbourhood && window.__dict.neighbourhood.contactHidden)
+                || "This listing was published before contact details became public, so they are not shown. Write to us and we will pass your message on:";
+              noteEl.textContent = hidden; noteEl.hidden = false;
+              emailBtn.href = "mailto:support@rotabo.app?subject=" + encodeURIComponent("Rotabo" + (row.number ? " #" + row.number : "") + " — " + (row.name || ""));
+              emailBtn.textContent = "support@rotabo.app"; emailBtn.hidden = false;
+            }
           }});
         });
         list.appendChild(card);
@@ -885,6 +894,7 @@ if (window.top !== window.self) {
     <div class="rotabo-footer-links">
       <a href="https://rotabo.app/terms.html" data-footer-key="terms">Terms</a>
       <a href="https://rotabo.app/privacy.html" data-footer-key="privacy">Privacy</a>
+      <a href="https://rotabo.app/impressum.html" data-footer-key="imprint">Legal notice</a>
       <a href="https://rotabo.app/#sponsor" data-footer-key="supporters">Supporters</a>
       <a href="https://rotabo.app/afise.html" data-footer-key="posters">Posters</a>
       <!--email_off--><a href="mailto:support@rotabo.app"><span data-footer-key="contact">Contact</span> <bdi dir="ltr">support@rotabo.app</bdi></a><!--email_on-->

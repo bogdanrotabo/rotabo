@@ -655,7 +655,8 @@
     "supporters": "Nhà tài trợ",
     "contact": "Liên hệ",
     "copyright": "© 2026 Rotabo",
-    "posters": "Áp phích"
+    "posters": "Áp phích",
+    "imprint": "Thông tin pháp lý"
   },
   "lang_selector": { "label": "Ngôn ngữ", "search_placeholder": "Tìm ngôn ngữ…", "no_matches": "Không có kết quả" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "Cài đặt ứng dụng",
     "installText": "Mở Rotabo ngay từ màn hình chính.",
     "posterText": "Áp phích miễn phí để in hoặc chia sẻ dưới dạng PDF.",
-    "installed": "Rotabo đã được cài đặt."
+    "installed": "Rotabo đã được cài đặt.",
+    "publicContact": "Số điện thoại, địa chỉ email và địa chỉ của bạn sẽ hiển thị cho bất kỳ ai mở tin đăng của bạn.",
+    "contactHidden": "Tin đăng này được đăng trước khi thông tin liên hệ được công khai, nên thông tin đó không được hiển thị. Hãy viết cho chúng tôi, chúng tôi sẽ chuyển lời nhắn của bạn:"
   }
 }

@@ -655,7 +655,8 @@
     "supporters": "Támogatók",
     "contact": "Kapcsolat",
     "copyright": "© 2026 Rotabo",
-    "posters": "Plakátok"
+    "posters": "Plakátok",
+    "imprint": "Impresszum"
   },
   "lang_selector": { "label": "Nyelv", "search_placeholder": "Nyelv keresése…", "no_matches": "Nincs találat" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "Az alkalmazás telepítése",
     "installText": "Nyisd meg a Rotabót közvetlenül a kezdőképernyőről.",
     "posterText": "Ingyenes plakátok nyomtatáshoz vagy megosztáshoz PDF-formátumban.",
-    "installed": "A Rotabo telepítve van."
+    "installed": "A Rotabo telepítve van.",
+    "publicContact": "A telefonszámodat, az e-mail-címedet és a címedet bárki láthatja, aki megnyitja a hirdetésedet.",
+    "contactHidden": "Ez a hirdetés még azelőtt jelent meg, hogy az elérhetőségek nyilvánossá váltak, ezért nem látszanak. Írj nekünk, és továbbítjuk az üzenetedet:"
   }
 }

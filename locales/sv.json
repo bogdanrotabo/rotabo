@@ -655,7 +655,8 @@
     "supporters": "Supportrar",
     "contact": "Kontakt",
     "copyright": "© 2026 Rotabo",
-    "posters": "Affischer"
+    "posters": "Affischer",
+    "imprint": "Juridisk information"
   },
   "lang_selector": { "label": "Språk", "search_placeholder": "Sök språk…", "no_matches": "Inga träffar" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "Installera appen",
     "installText": "Öppna Rotabo direkt från hemskärmen.",
     "posterText": "Gratis affischer att skriva ut eller dela som PDF.",
-    "installed": "Rotabo är installerat."
+    "installed": "Rotabo är installerat.",
+    "publicContact": "Ditt telefonnummer, din e-postadress och din adress blir synliga för alla som öppnar din annons.",
+    "contactHidden": "Den här annonsen publicerades innan kontaktuppgifter blev offentliga, så de visas inte. Skriv till oss så vidarebefordrar vi ditt meddelande:"
   }
 }

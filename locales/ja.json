@@ -655,7 +655,8 @@
     "supporters": "サポーター",
     "contact": "お問い合わせ",
     "copyright": "© 2026 Rotabo",
-    "posters": "ポスター"
+    "posters": "ポスター",
+    "imprint": "運営者情報"
   },
   "lang_selector": { "label": "言語", "search_placeholder": "言語を検索…", "no_matches": "一致するものがありません" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "アプリをインストール",
     "installText": "ホーム画面から Rotabo を直接開けます。",
     "posterText": "無料のポスターを PDF でダウンロードして、印刷・共有できます。",
-    "installed": "Rotabo はインストール済みです。"
+    "installed": "Rotabo はインストール済みです。",
+    "publicContact": "あなたの電話番号、メールアドレス、住所は、掲載を開いた人なら誰でも見ることができます。",
+    "contactHidden": "この掲載は連絡先が公開されるようになる前に公開されたため、連絡先は表示されません。当方までご連絡いただければ、メッセージをお伝えします："
   }
 }

@@ -655,7 +655,8 @@
     "supporters": "Pendukung",
     "contact": "Kontak",
     "copyright": "© 2026 Rotabo",
-    "posters": "Poster"
+    "posters": "Poster",
+    "imprint": "Informasi hukum"
   },
   "lang_selector": { "label": "Bahasa", "search_placeholder": "Cari bahasa…", "no_matches": "Tidak ada hasil" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "Instal aplikasi",
     "installText": "Buka Rotabo langsung dari layar utama.",
     "posterText": "Poster gratis untuk dicetak atau dibagikan dalam format PDF.",
-    "installed": "Rotabo sudah terinstal."
+    "installed": "Rotabo sudah terinstal.",
+    "publicContact": "Nomor telepon, alamat email, dan alamat Anda akan terlihat oleh siapa saja yang membuka iklan Anda.",
+    "contactHidden": "Iklan ini diterbitkan sebelum informasi kontak menjadi publik, sehingga informasi tersebut tidak ditampilkan. Tulis kepada kami dan kami akan meneruskan pesan Anda:"
   }
 }

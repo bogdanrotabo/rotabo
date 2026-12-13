@@ -877,7 +877,8 @@
     "supporters": "Soutiens",
     "contact": "Contact",
     "copyright": "© 2026 Rotabo",
-    "posters": "Affiches"
+    "posters": "Affiches",
+    "imprint": "Mentions légales"
   },
   "lang_selector": {
     "label": "Langue",
@@ -1292,6 +1293,8 @@
     "installCard": "Installer l’application",
     "installText": "Ouvrez Rotabo depuis votre écran d’accueil.",
     "posterText": "Des affiches gratuites à imprimer ou à partager en PDF.",
-    "installed": "Rotabo est installée."
+    "installed": "Rotabo est installée.",
+    "publicContact": "Ton numéro de téléphone, ton adresse e-mail et ton adresse seront visibles par toute personne qui ouvre ton annonce.",
+    "contactHidden": "Cette annonce a été publiée avant que les coordonnées ne deviennent publiques, elles ne sont donc pas affichées. Écris-nous et nous transmettrons ton message :"
   }
 }

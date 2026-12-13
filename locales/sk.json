@@ -655,7 +655,8 @@
     "supporters": "Podporovatelia",
     "contact": "Kontakt",
     "copyright": "© 2026 Rotabo",
-    "posters": "Plagáty"
+    "posters": "Plagáty",
+    "imprint": "Údaje o prevádzkovateľovi"
   },
   "lang_selector": { "label": "Jazyk", "search_placeholder": "Hľadať jazyk…", "no_matches": "Žiadne výsledky" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "Nainštalovať aplikáciu",
     "installText": "Otvorte Rotabo priamo z domovskej obrazovky.",
     "posterText": "Bezplatné plagáty na tlač alebo zdieľanie vo formáte PDF.",
-    "installed": "Aplikácia Rotabo je nainštalovaná."
+    "installed": "Aplikácia Rotabo je nainštalovaná.",
+    "publicContact": "Vaše telefónne číslo, e-mailová adresa a adresa budú viditeľné pre každého, kto otvorí váš inzerát.",
+    "contactHidden": "Tento inzerát bol zverejnený skôr, ako sa kontaktné údaje stali verejnými, preto sa nezobrazujú. Napíšte nám a vašu správu odovzdáme:"
   }
 }

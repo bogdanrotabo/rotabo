@@ -662,7 +662,8 @@
     "supporters": "Podporovatelé",
     "contact": "Kontakt",
     "copyright": "© 2026 Rotabo",
-    "posters": "Plakáty"
+    "posters": "Plakáty",
+    "imprint": "Údaje o provozovateli"
   },
   "lang_selector": {
     "label": "Jazyk",
@@ -1293,6 +1294,8 @@
     "installCard": "Nainstalovat aplikaci",
     "installText": "Otevřete Rotabo přímo z plochy.",
     "posterText": "Plakáty zdarma k vytištění nebo sdílení ve formátu PDF.",
-    "installed": "Aplikace Rotabo je nainstalovaná."
+    "installed": "Aplikace Rotabo je nainstalovaná.",
+    "publicContact": "Vaše telefonní číslo, e-mailová adresa a adresa budou viditelné pro každého, kdo otevře váš inzerát.",
+    "contactHidden": "Tento inzerát byl zveřejněn dříve, než se kontaktní údaje staly veřejnými, proto se nezobrazují. Napište nám a vaši zprávu předáme:"
   }
 }

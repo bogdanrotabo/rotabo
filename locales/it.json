@@ -883,7 +883,8 @@
     "supporters": "Sostenitori",
     "contact": "Contatti",
     "copyright": "© 2026 Rotabo",
-    "posters": "Manifesti"
+    "posters": "Manifesti",
+    "imprint": "Note legali"
   },
   "lang_selector": {
     "label": "Lingua",
@@ -1290,6 +1291,8 @@
     "installCard": "Installa l’app",
     "installText": "Apri Rotabo direttamente dalla schermata iniziale.",
     "posterText": "Manifesti gratuiti da stampare o condividere in PDF.",
-    "installed": "Rotabo è installata."
+    "installed": "Rotabo è installata.",
+    "publicContact": "Il tuo numero di telefono, il tuo indirizzo e-mail e il tuo indirizzo saranno visibili a chiunque apra il tuo annuncio.",
+    "contactHidden": "Questo annuncio è stato pubblicato prima che i recapiti diventassero pubblici, quindi non vengono mostrati. Scrivici e inoltreremo il tuo messaggio:"
   }
 }

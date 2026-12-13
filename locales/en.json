@@ -887,7 +887,8 @@
     "supporters": "Supporters",
     "contact": "Contact",
     "copyright": "© 2026 Rotabo",
-    "posters": "Posters"
+    "posters": "Posters",
+    "imprint": "Legal notice"
   },
   "lang_selector": {
     "label": "Language",
@@ -1294,6 +1295,8 @@
     "installCard": "Install the app",
     "installText": "Open Rotabo from your home screen.",
     "posterText": "Free posters to print or share as PDFs.",
-    "installed": "Rotabo is installed."
+    "installed": "Rotabo is installed.",
+    "publicContact": "Your phone number, email address and address will be visible to anyone who opens your listing.",
+    "contactHidden": "This listing was published before contact details became public, so they are not shown. Write to us and we will pass your message on:"
   }
 }

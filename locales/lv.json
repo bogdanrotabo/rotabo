@@ -655,7 +655,8 @@
     "supporters": "Atbalstītāji",
     "contact": "Kontakti",
     "copyright": "© 2026 Rotabo",
-    "posters": "Plakāti"
+    "posters": "Plakāti",
+    "imprint": "Juridisks paziņojums"
   },
   "lang_selector": { "label": "Valoda", "search_placeholder": "Meklēt valodu…", "no_matches": "Nav rezultātu" },
   "install_modal": {
@@ -1281,6 +1282,8 @@
     "installCard": "Instalēt lietotni",
     "installText": "Atver Rotabo tieši no sākuma ekrāna.",
     "posterText": "Bezmaksas plakāti drukāšanai vai kopīgošanai PDF formātā.",
-    "installed": "Rotabo ir instalēta."
+    "installed": "Rotabo ir instalēta.",
+    "publicContact": "Tavs tālruņa numurs, e-pasta adrese un adrese būs redzami ikvienam, kurš atvērs tavu sludinājumu.",
+    "contactHidden": "Šis sludinājums tika publicēts, pirms kontaktinformācija kļuva publiska, tāpēc tā netiek rādīta. Raksti mums, un mēs pārsūtīsim tavu ziņu:"
   }
 }

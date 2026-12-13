@@ -877,7 +877,8 @@
     "supporters": "Unterstützer",
     "contact": "Kontakt",
     "copyright": "© 2026 Rotabo",
-    "posters": "Plakate"
+    "posters": "Plakate",
+    "imprint": "Impressum"
   },
   "lang_selector": {
     "label": "Sprache",
@@ -1292,6 +1293,8 @@
     "installCard": "App installieren",
     "installText": "Öffne Rotabo direkt über deinen Startbildschirm.",
     "posterText": "Kostenlose Plakate zum Ausdrucken oder Teilen als PDF.",
-    "installed": "Rotabo ist installiert."
+    "installed": "Rotabo ist installiert.",
+    "publicContact": "Deine Telefonnummer, E-Mail-Adresse und Adresse sind für alle sichtbar, die dein Inserat öffnen.",
+    "contactHidden": "Dieses Inserat wurde veröffentlicht, bevor Kontaktdaten öffentlich wurden, deshalb werden sie nicht angezeigt. Schreibe uns, und wir leiten deine Nachricht weiter:"
   }
 }

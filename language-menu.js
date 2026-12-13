@@ -7,13 +7,15 @@
     "afise.html": "header.top",
     "crypto.html": ".shell > .top",
     "terms.html": "header .nav-inner",
-    "privacy.html": "header .nav-inner"
+    "privacy.html": "header .nav-inner",
+    "impressum.html": "header .nav-inner"
   };
-  var page = win.location.pathname.split("/").pop();
+  // A host that drops ".html" (/crypto) serves the same page.
+  var page = win.location.pathname.split("/").pop().replace(/\.html$/, "") + ".html";
   var languages = win.RotaboLang;
   if (!headers[page] || !languages || !Array.isArray(languages.catalog)) return;
 
-  var legal = page === "terms.html" || page === "privacy.html";
+  var legal = page === "terms.html" || page === "privacy.html" || page === "impressum.html";
   var catalog = languages.catalog;
   var byCode = new Map(catalog.map(function (entry) { return [entry.code, entry]; }));
   // lang_selector.label from the site's dictionaries. These pages do not all
@@ -127,6 +129,9 @@
       choosing = true;
       languages.select(code);
       choosing = false;
+      // On a page written in one language (/fr/afise.html) another language
+      // is another address, which select() is already loading.
+      if (languages.pathLang && code !== languages.pathLang) { navigating = true; return; }
       previous = code;
       var url = new URL(win.location.href);
       if (legal && url.searchParams.has("lang")) url.searchParams.set("lang", code);
