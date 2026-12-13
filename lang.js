@@ -254,21 +254,27 @@
   // an address of its own. The address is the language there, before any
   // saved choice or country: somebody who followed a French search result
   // reads French. English is the site root.
-  var PAGES = ["", "index.html", "business.html", "crypto.html", "afise.html"];
+  // A host that drops ".html" (/fr/business) is the same page.
+  var PAGES = ["", "index", "business", "crypto", "afise"];
+  function pageOf(name) {
+    var bare = String(name || "").replace(/\.html$/, "");
+    return PAGES.indexOf(bare) === -1 ? null : bare;
+  }
   var pathLang = (function () {
     try {
       var m = /^\/([a-z]{2})\/([^\/]*)$/.exec(global.location.pathname || "");
-      return m && m[1] !== "en" && CODES.indexOf(m[1]) !== -1 && PAGES.indexOf(m[2]) !== -1 ? m[1] : null;
+      return m && m[1] !== "en" && CODES.indexOf(m[1]) !== -1 && pageOf(m[2]) !== null ? m[1] : null;
     } catch (e) { return null; }
   })();
 
   // The address of the page being read, in another language: /fr/crypto.html
   // in Japanese is /ja/crypto.html, in English /crypto.html.
   function pathFor(code) {
-    var page = (global.location.pathname || "/").split("/").pop();
-    if (PAGES.indexOf(page) === -1) return null;
-    if (page === "index.html") page = "";
-    return (code === "en" ? "/" : "/" + code + "/") + page;
+    var name = (global.location.pathname || "/").split("/").pop();
+    var page = pageOf(name);
+    if (page === null) return null;
+    if (page === "index") name = "";
+    return (code === "en" ? "/" : "/" + code + "/") + name;
   }
 
   function preferred(supported) {

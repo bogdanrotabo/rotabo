@@ -9,7 +9,8 @@
     "terms.html": "header .nav-inner",
     "privacy.html": "header .nav-inner"
   };
-  var page = win.location.pathname.split("/").pop();
+  // A host that drops ".html" (/crypto) serves the same page.
+  var page = win.location.pathname.split("/").pop().replace(/\.html$/, "") + ".html";
   var languages = win.RotaboLang;
   if (!headers[page] || !languages || !Array.isArray(languages.catalog)) return;
 
