@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Ielīmē saiti Instagram ziņojumā vai sava stāsta saites uzlīmē.",
     "title": "Kopīgojiet Rotabo",
-    "copyLink": "Kopēt saiti"
+    "copyLink": "Kopēt saiti",
+    "tiktok_hint": "Saite nokopēta. Ielīmējiet to sava TikTok apraksta tekstā vai bio.",
+    "more": "Vairāk"
   },
   "choose": {
     "need_title": "Man kaut kas ir vajadzīgs",

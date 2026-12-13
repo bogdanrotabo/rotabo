@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Prilepi povezavo v sporočilo na Instagramu ali v nalepko s povezavo v svoji zgodbi.",
     "title": "Deli Rotabo",
-    "copyLink": "Kopiraj povezavo"
+    "copyLink": "Kopiraj povezavo",
+    "tiktok_hint": "Povezava je kopirana. Prilepite jo v opis ali bio na TikToku.",
+    "more": "Več"
   },
   "choose": {
     "need_title": "Nekaj potrebujem",

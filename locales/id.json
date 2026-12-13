@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Tempel tautan di pesan Instagram atau di stiker tautan pada cerita Anda.",
     "title": "Bagikan Rotabo",
-    "copyLink": "Salin tautan"
+    "copyLink": "Salin tautan",
+    "tiktok_hint": "Tautan disalin. Tempel di keterangan atau bio TikTok Anda.",
+    "more": "Lainnya"
   },
   "choose": {
     "need_title": "Saya butuh sesuatu",

@@ -612,7 +612,9 @@
   "share": {
     "instagram_hint": "Vložte odkaz do správy na Instagrame alebo do nálepky s odkazom vo svojom príbehu.",
     "title": "Zdieľať Rotabo",
-    "copyLink": "Skopírovať odkaz"
+    "copyLink": "Skopírovať odkaz",
+    "tiktok_hint": "Odkaz skopírovaný. Vložte ho do popisu alebo do bia na TikToku.",
+    "more": "Viac"
   },
   "choose": {
     "need_title": "Niečo potrebujem",

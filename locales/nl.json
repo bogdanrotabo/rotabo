@@ -834,7 +834,9 @@
   "share": {
     "instagram_hint": "Plak de link in een Instagram-bericht of in de linksticker van je verhaal.",
     "title": "Rotabo delen",
-    "copyLink": "Link kopiëren"
+    "copyLink": "Link kopiëren",
+    "tiktok_hint": "Link gekopieerd. Plak hem in je TikTok-bijschrift of bio.",
+    "more": "Meer"
   },
   "choose": {
     "need_title": "Ik heb iets nodig",
