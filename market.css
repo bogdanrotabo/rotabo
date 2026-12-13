@@ -1145,3 +1145,17 @@ body.market-body { margin: 0; min-width: 280px; }
 .neighbourhood #nb-share [data-share-manual] input { width:min(100%,32rem); min-height:44px; padding:.55rem .8rem; color:var(--nb-ink); border:1px solid var(--nb-line); border-radius:9px; }
 .neighbourhood #nb-share [data-instagram-note] { font-size:.95rem; color:var(--nb-text); }
 .neighbourhood #nb-share [hidden] { display:none; }
+
+/* The share row as a band above the legal footer, on every view but
+   ?view=share (which shows the same row as its page, styled above). */
+.neighbourhood .nb-sharebar-band { margin-top:auto; padding:14px 19px; border-top:1px solid var(--nb-line); background:var(--nb-paper); }
+.neighbourhood .nb-sharebar-band[hidden] { display:none; }
+.neighbourhood .nb-sharebar-band + .nb-site-footer { margin-top:0; }
+.neighbourhood .nb-sharebar-band .sharebar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; max-width:1224px; margin:0 auto; padding:0; border:0; border-radius:0; background:none; }
+.neighbourhood .nb-sharebar-band .sharebar .sb-k { width:auto; margin-inline-end:6px; font-size:.76rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--nb-violet-strong); }
+.neighbourhood .nb-sharebar-band .sharebar .sb-btn:not([hidden]) { display:inline-flex; align-items:center; gap:.3em; min-height:36px; padding:0 13px; border:1px solid #cbb1d5; border-radius:999px; background:white; color:var(--nb-violet-strong); font:700 .86rem/1.2 var(--nb-body); text-decoration:none; white-space:nowrap; cursor:pointer; }
+.neighbourhood .nb-sharebar-band .sharebar .sb-btn:hover { border-color:var(--nb-violet); color:var(--nb-violet); }
+.neighbourhood .nb-sharebar-band .sharebar .sb-btn:focus-visible { outline:3px solid var(--nb-violet); outline-offset:2px; }
+.neighbourhood .nb-sharebar-band :is([data-share-manual],[data-instagram-note]) { flex-basis:100%; margin:0; text-align:center; font-size:.9rem; color:var(--nb-text); }
+.neighbourhood .nb-sharebar-band [data-share-manual] input { width:min(100%,32rem); min-height:40px; padding:.45rem .8rem; color:var(--nb-ink); border:1px solid var(--nb-line); border-radius:9px; }
+.neighbourhood .nb-sharebar-band [hidden] { display:none; }
