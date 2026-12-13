@@ -165,7 +165,13 @@
   if (!state.business && state.view === 'home') {
     move('#members','nb-members');
   }
-  if (state.view === 'share') move('.sharebar','nb-share');
+  if (state.view === 'share') {
+    // The share page is the row itself, so the band above the footer that
+    // normally carries it is left out rather than shown empty.
+    move('.sharebar','nb-share');
+    const band = document.getElementById('nbShareBand');
+    if (band) band.hidden = true;
+  }
   if (state.view === 'install') {
     const btn = move('#installBtn','nb-install-button');
     if (btn) btn.classList.add('nb-button','nb-primary');

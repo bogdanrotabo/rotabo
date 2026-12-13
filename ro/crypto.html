@@ -22,7 +22,8 @@
 <link rel="icon" href="/icons/favicon-32.png" type="image/png">
 <script src="/lang.js?v=46bef2e8"></script>
 <script src="/language-menu.js?v=15806eeb"></script>
-<script src="/site-footer.js?v=973265e3"></script>
+<script src="/site-footer.js?v=9c432e10"></script>
+<script src="/site-share.js?v=cb60e3a7" defer></script>
 <!-- The address again, this time for a machine. A crawler that does not run
      the script still gets the one string this page exists to publish. -->
 <script type="application/ld+json">
@@ -302,7 +303,7 @@
   .ticker--token{display:none;}
 </style>
 <link rel="stylesheet" href="/language-menu.css?v=1dfd76e7">
-<link rel="stylesheet" href="/site-footer.css?v=bb999d5b">
+<link rel="stylesheet" href="/site-footer.css?v=a28d83d9">
 </head>
 <body>
 
@@ -506,6 +507,23 @@
   <p class="crypto-launch-stamp" id="stamp"></p>
 </main>
 
+<!-- Share row above the footer. Static, so every link works without
+     script; site-share.js copies, opens TikTok and translates. -->
+<div class="rotabo-sharebar" data-share-url="https://rotabo.app/ro/" data-share-text="You need something. Someone can help." data-copied="Copied" data-tiktok-hint="Link copied. Paste it in your TikTok caption or bio."><div>
+  <span class="sb-k">Share Rotabo</span>
+  <button class="sb-btn" type="button" data-share-copy>Copy link</button>
+  <a class="sb-btn" data-share-to="x" href="https://x.com/intent/post?text=You%20need%20something.%20Someone%20can%20help.&amp;url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">X</a>
+  <a class="sb-btn" data-share-to="whatsapp" href="https://wa.me/?text=You%20need%20something.%20Someone%20can%20help.%20https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="sb-btn" data-share-to="telegram" href="https://t.me/share/url?url=https%3A%2F%2Frotabo.app%2F&amp;text=You%20need%20something.%20Someone%20can%20help." target="_blank" rel="noopener">Telegram</a>
+  <a class="sb-btn" data-share-to="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">Facebook</a>
+  <a class="sb-btn" data-share-to="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="sb-btn" data-share-to="threads" href="https://www.threads.net/intent/post?text=You%20need%20something.%20Someone%20can%20help.%20https%3A%2F%2Frotabo.app%2F" target="_blank" rel="noopener">Threads</a>
+  <a class="sb-btn" data-share-to="reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Frotabo.app%2F&amp;title=You%20need%20something.%20Someone%20can%20help." target="_blank" rel="noopener">Reddit</a>
+  <!--email_off--><a class="sb-btn" data-share-to="email" href="mailto:?subject=You%20need%20something.%20Someone%20can%20help.&amp;body=You%20need%20something.%20Someone%20can%20help.%0A%0Ahttps%3A%2F%2Frotabo.app%2F">Email</a><!--email_on-->
+  <a class="sb-btn" data-share-tiktok href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+  <button class="sb-btn" type="button" data-share-sheet hidden>More</button>
+  <p data-share-note role="status" hidden></p>
+</div></div>
 <footer class="rotabo-site-footer" lang="en" dir="ltr">
   <div>
     <p data-footer-key="legal">Rotabo connects people. It does not provide the services advertised in listings or charge commissions on arrangements between users.</p>

@@ -198,6 +198,9 @@ function head(s, code, page, dict) {
 // Links between the public pages stay in the language being read.
 function relink(s, code) {
   const ranges = maskedRanges(s);
+  // The share row offers the address of the page being read.
+  s = s.replace(/(\sdata-share-url=")https:\/\/rotabo\.app\/(index\.html|business\.html|crypto\.html|afise\.html|)(")/g,
+    (all, a, page, z, offset) => inside(ranges, offset) ? all : `${a}${SITE}/${code}/${page === "index.html" ? "" : page}${z}`);
   return s.replace(/(\shref=")(?:https:\/\/rotabo\.app)?\/(index\.html|business\.html|crypto\.html|afise\.html|)([?#][^"]*)?(")/g,
     (all, a, page, rest, z, offset) => inside(ranges, offset) ? all
       : `${a}/${code}/${page === "index.html" ? "" : page}${rest || ""}${z}`);
