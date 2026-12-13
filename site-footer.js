@@ -42,6 +42,8 @@
     active = code;
     if (words) dictionaries[code] = win.RotaboLang && win.RotaboLang.applyCurrentLabels ? win.RotaboLang.applyCurrentLabels(code,{footer:words}).footer : words;
     paint();
+    // The share row above the footer (site-share.js) follows the same language.
+    if (win.RotaboSiteShare) win.RotaboSiteShare.setLanguage(code);
   }
 
   function mount() {
@@ -57,7 +59,7 @@
     paint();
   }
 
-  win.RotaboSiteFooter = { setLanguage: setLanguage };
+  win.RotaboSiteFooter = { setLanguage: setLanguage, language: function () { return active; } };
   if (doc.querySelector(".rotabo-site-footer")) mount();
   else doc.addEventListener("DOMContentLoaded", mount, {once: true});
 })(window, document);
