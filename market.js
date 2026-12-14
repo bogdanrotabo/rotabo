@@ -78,7 +78,9 @@
     function home() {
       const a = s.business ? 'business.idea.tagline1' : 'neighbourhood.title.0';
       const b = s.business ? 'business.idea.tagline2' : 'neighbourhood.title.1';
-      return '<section class="nb-hero"><div class="nb-wrap nb-hero-grid"><div class="nb-hero-copy"><h1>' + text(a) + ' <em>' + text(b) + '</em></h1><p>' + text(s.business ? 'business.categories.section_lead' : 'neighbourhood.intro') + '</p>' + button('categories','neighbourhood.explore',{},false,'grid') +
+      const promotion = s.business ? '' : '<a class="nb-topten" href="https://topten.one/?business=rotabo.app" target="_blank" rel="noopener noreferrer">' +
+        '<strong>' + n('toptenFree') + '</strong><bdi dir="ltr">TopTen.one ↗</bdi></a>';
+      return '<section class="nb-hero"><div class="nb-wrap nb-hero-grid"><div class="nb-hero-copy">' + promotion + '<h1>' + text(a) + ' <em>' + text(b) + '</em></h1><p>' + text(s.business ? 'business.categories.section_lead' : 'neighbourhood.intro') + '</p>' + button('categories','neighbourhood.explore',{},false,'grid') +
         '</div><div class="nb-photo-stage">' + link('category','<img src="' + media + 'hero.webp" width="1360" height="907" fetchpriority="high" data-nb-alt="neighbourhood.alt" alt="' + escape(t('neighbourhood.alt')) + '"><span class="nb-photo-tag"><strong>' + n('caption') + '</strong><span class="nb-topic-label">' + glyph('tag') + text(nameKey('tools')) + '</span></span>','nb-photo-frame',{category:'tools'}) +
         '</div></div></section><div class="nb-wrap"><section class="nb-paths">' + action(true) + action(false) + '</section>' + utilities() +
         (s.business ? '<section id="nb-business-tools" class="nb-page-section"></section>' : '') +

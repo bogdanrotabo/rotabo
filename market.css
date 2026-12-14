@@ -189,6 +189,10 @@ body.market-body { margin: 0; min-width: 280px; }
 .neighbourhood .nb-hero { background:linear-gradient(115deg,#f8eefb 0%,#f6ecf9 55%,#f3e6f8 100%); overflow:hidden; border-bottom:1px solid #e7d8eb; }
 .neighbourhood .nb-hero-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(32px,5vw,78px); padding-block:clamp(39px,4.2vw,66px) clamp(44px,4.6vw,72px); }
 .neighbourhood .nb-hero-copy { position:relative; z-index:1; }
+.neighbourhood .nb-topten { display:inline-flex; align-items:center; gap:10px; min-height:44px; border-radius:6px; font-size:.95rem; font-weight:750; }
+.neighbourhood .nb-topten strong { padding:3px 12px; border-radius:5px; background:var(--nb-yellow); color:var(--nb-ink-strong); transform:rotate(-2deg); }
+.neighbourhood .nb-topten bdi { color:var(--nb-violet); text-decoration:underline; text-underline-offset:4px; text-decoration-color:#c7a9d1; }
+.neighbourhood .nb-topten:hover bdi { text-decoration-color:currentColor; }
 .neighbourhood .nb-hero h1 { margin:17px 0 22px; font-size:clamp(4.4rem,6.5vw,6.55rem); font-weight:800; line-height:.96; letter-spacing:-.032em; color:var(--nb-ink-strong); }
 .neighbourhood .nb-hero h1 span { display:block; }
 .neighbourhood .nb-hero h1 em { position:relative; display:inline-block; font:inherit; color:var(--nb-violet); z-index:1; }
