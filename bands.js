@@ -143,7 +143,6 @@
          + '<span>' + esc(verb) + '</span>'
          + '<span class="tick__cat">' + esc(cat) + '</span>'
          + (where ? '<span class="tick__where">' + esc(where) + flagOf(row) + '</span>' : "")
-         + (row.number ? '<span class="tick__num">#' + esc(row.number) + '</span>' : "")
          + '</span>';
   }
 

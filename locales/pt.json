@@ -535,11 +535,6 @@
     "retry_btn": "Tentar novamente"
   },
 
-  "banknote": {
-    "title": "O seu número viaja pelo mundo. Você não precisa.",
-    "body": "<p>Tire uma nota do seu bolso. Qualquer uma. Antes de a gastar, escreva nela seis pequenos caracteres: rotabo — mais o seu número Rotabo, o que recebe depois do registo: rotabo2244. Depois deixe-a ir.</p><p>Amanhã paga o café de alguém. Na próxima semana é troco num táxi a três cidades de distância. No próximo mês atravessa uma fronteira no bolso de um desconhecido. O dinheiro nunca para de circular — e agora, o seu nome também não.</p><p>Nalgum lugar, alguém olha para a nota na sua mão. Vê-a: rotabo2244. A curiosidade faz o resto. Digita-a em rotabo.app — e aí está você. O seu nome. A sua bandeira. O que oferece. Uma pessoa real, encontrável por qualquer pessoa, em qualquer lugar, que alguma vez segure aquele pedaço de papel.</p><p>Nenhum outdoor viaja tão longe. Nenhum anúncio vive tanto tempo. Uma nota permanece em circulação durante anos, passando por centenas de mãos — e cada uma delas pode encontrá-lo. Uma caneta. Um número. O mundo inteiro torna-se o seu anúncio.</p>",
-    "fineprint": "Escrever em notas é a sua própria escolha. Verifique as leis locais."
-  },
 
   "nav": {
     "how": "Como funciona",
@@ -552,10 +547,6 @@
   },
   "hero": {
     "free_line": "Inscrever-se é grátis, publicar é grátis — o que procura, ou o que oferece.",
-    "number_intro": "Cada pessoa no Rotabo tem um número. Um número. Seu para sempre. Diz quem você é, onde está e o que sabe fazer — encontrável por qualquer pessoa na Terra.",
-    "search_placeholder": "Procure um número Rotabo — ex. 2244",
-    "search_btn": "Procurar",
-    "get_number": "Obtenha o seu número",
 
     "origin_badge": "Feito na Suíça — para o mundo inteiro",
     "tagline3": "O teu carro.",

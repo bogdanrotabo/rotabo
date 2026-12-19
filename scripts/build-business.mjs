@@ -35,7 +35,7 @@ const SWAPS = [
   ['<html lang="en">',
    '<html lang="en" data-mode="business">'],
 
-  ['<title>Rotabo — Need Me? Find Me!</title>',
+  ['<title>Find local help or offer a hand | Rotabo</title>',
    '<title>Rotabo for business — Need Me? Find Me!</title>'],
 
   ['<link rel="canonical" href="https://rotabo.app/">',
@@ -50,22 +50,22 @@ const SWAPS = [
   // The wording is the page's own, from business.idea in the dictionaries:
   // "People need companies. People have companies." -- the same sentence as
   // the homepage with the one word that makes it a different page.
-  ['<meta name="description" content="People need things. People have things. Rotabo connects them.">',
+  ['<meta name="description" content="Borrow a drill, get help moving or offer your skills. Post a free listing on Rotabo and contact people in your neighbourhood directly.">',
    '<meta name="description" content="People need companies. People have companies. Rotabo connects them.">'],
 
-  ['<meta property="og:title" content="Rotabo — Need Me? Find Me!">',
+  ['<meta property="og:title" content="Find local help or offer a hand | Rotabo">',
    '<meta property="og:title" content="Rotabo for business — Need Me? Find Me!">'],
 
-  ['<meta property="og:description" content="People need things. People have things. Rotabo connects them.">',
+  ['<meta property="og:description" content="Borrow a drill, get help moving or offer your skills. Post a free listing on Rotabo and contact people in your neighbourhood directly.">',
    '<meta property="og:description" content="People need companies. People have companies. Rotabo connects them.">'],
 
   ['<meta property="og:url" content="https://rotabo.app/">',
    '<meta property="og:url" content="https://rotabo.app/business.html">'],
 
-  ['<meta name="twitter:title" content="Rotabo — Need Me? Find Me!">',
+  ['<meta name="twitter:title" content="Find local help or offer a hand | Rotabo">',
    '<meta name="twitter:title" content="Rotabo for business — Need Me? Find Me!">'],
 
-  ['<meta name="twitter:description" content="People need things. People have things. Rotabo connects them.">',
+  ['<meta name="twitter:description" content="Borrow a drill, get help moving or offer your skills. Post a free listing on Rotabo and contact people in your neighbourhood directly.">',
    '<meta name="twitter:description" content="People need companies. People have companies. Rotabo connects them.">'],
 
   ['class="nb-audience nb-audience-personal" href="/" aria-current="true"',

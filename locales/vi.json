@@ -320,20 +320,11 @@
     "retry_btn": "Thử lại"
   },
 
-  "banknote": {
-    "title": "Con số của bạn đi khắp thế giới. Bạn thì không cần.",
-    "body": "<p>Lấy một tờ tiền ra khỏi ví. Bất kỳ tờ nào. Trước khi tiêu nó, hãy viết lên đó sáu ký tự nhỏ: rotabo — cộng với số Rotabo của bạn, số bạn nhận được sau khi đăng ký: rotabo2244. Rồi để nó ra đi.</p><p>Ngày mai nó trả tiền cà phê cho ai đó. Tuần sau nó là tiền thối trong một chiếc taxi cách ba thành phố. Tháng sau nó vượt biên giới trong túi một người lạ. Tiền không bao giờ ngừng di chuyển — và bây giờ, tên bạn cũng vậy.</p><p>Ở đâu đó, ai đó nhìn tờ tiền trên tay mình. Họ thấy nó: rotabo2244. Sự tò mò làm phần còn lại. Họ gõ nó vào rotabo.app — và bạn ở đó. Tên bạn. Lá cờ của bạn. Những gì bạn cung cấp. Một con người thật, có thể được tìm thấy bởi bất kỳ ai, ở bất kỳ đâu, từng cầm mảnh giấy đó.</p><p>Không tấm biển quảng cáo nào đi xa đến thế. Không quảng cáo nào sống lâu đến thế. Một tờ tiền lưu hành trong nhiều năm, đi qua hàng trăm bàn tay — và mỗi bàn tay đều có thể tìm thấy bạn. Một cây bút. Một con số. Cả thế giới trở thành quảng cáo của bạn.</p>",
-    "fineprint": "Viết lên tiền giấy là lựa chọn của riêng bạn. Hãy kiểm tra luật pháp địa phương."
-  },
 
   "nav": { "how": "Cách hoạt động", "safety": "An toàn", "business": "Doanh nghiệp", "personal": "Cho cá nhân", "drive": "Trở thành tài xế", "drivers": "Tài xế", "account": "Tài khoản của tôi",
     "posters": "Tải áp phích Rotabo" },
   "hero": {
     "free_line": "Đăng ký miễn phí, đăng tin miễn phí — điều bạn cần, hoặc điều bạn cung cấp.",
-    "number_intro": "Mọi người trên Rotabo đều có một số. Một con số. Của bạn mãi mãi. Nó cho biết bạn là ai, bạn ở đâu và bạn có thể làm gì — bất kỳ ai trên Trái Đất đều có thể tìm thấy bạn.",
-    "search_placeholder": "Tìm một số Rotabo — ví dụ 2244",
-    "search_btn": "Tìm",
-    "get_number": "Nhận số của bạn",
 
     "origin_badge": "Sản xuất tại Thụy Sĩ — cho cả thế giới",
     "tagline3": "Xe của bạn.",

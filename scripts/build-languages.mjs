@@ -162,14 +162,54 @@ function setMeta(s, re, value) {
   return s.replace(re, (_, a, b) => a + escAttr(value) + b);
 }
 
+// Search and social previews for localised home pages. English lives in index.html.
+const HOME_META = {
+  ar: ["اطلب المساعدة أو قدّمها في حيّك | Rotabo", "تحتاج إلى مثقاب أو مساعدة في نقل الأثاث؟ انشر إعلانًا مجانيًا على Rotabo وتواصل مباشرة مع جيرانك لطلب المساعدة أو عرضها."],
+  bg: ["Потърси или предложи помощ в квартала | Rotabo", "Търсиш бормашина назаем или помощ при преместване? Публикувай безплатна обява в Rotabo и се свържи директно с хора наблизо."],
+  bn: ["এলাকায় সাহায্য চান বা সাহায্যের হাত বাড়ান | Rotabo", "ড্রিল ধার নিতে চান বা বাসা বদলাতে সাহায্য দরকার? Rotabo-তে বিনামূল্যে বিজ্ঞাপন দিন এবং সরাসরি প্রতিবেশীদের সঙ্গে কথা বলুন।"],
+  cs: ["Najděte nebo nabídněte pomoc v okolí | Rotabo", "Potřebujete půjčit vrtačku nebo pomoct se stěhováním? Na Rotabo můžete zdarma podat inzerát a domluvit se přímo se sousedy."],
+  da: ["Find eller tilbyd hjælp i dit nabolag | Rotabo", "Skal du låne en boremaskine eller bruge hjælp til at flytte? Opret et gratis opslag på Rotabo, og få direkte kontakt med dine naboer."],
+  de: ["Nachbarschaftshilfe finden oder anbieten | Rotabo", "Eine Bohrmaschine ausleihen oder beim Umzug helfen? Auf Rotabo kannst du kostenlos inserieren und direkt Menschen in deiner Nähe kontaktieren."],
+  el: ["Ζήτησε ή πρόσφερε βοήθεια στη γειτονιά σου | Rotabo", "Θέλεις να δανειστείς ένα τρυπάνι ή χρειάζεσαι βοήθεια στη μετακόμιση; Βάλε δωρεάν αγγελία στο Rotabo και μίλα απευθείας με τους γείτονές σου."],
+  es: ["Busca u ofrece ayuda en tu barrio | Rotabo", "¿Necesitas un taladro prestado o ayuda con la mudanza? Publica un anuncio gratis en Rotabo y habla directamente con tus vecinos."],
+  et: ["Küsi või paku abi oma kodukohas | Rotabo", "Kas soovid laenata trelli või vajad kolimisel abi? Lisa Rotabosse tasuta kuulutus ja võta otse ühendust oma naabritega."],
+  fi: ["Pyydä tai tarjoa apua naapurustossasi | Rotabo", "Tarvitsetko porakonetta lainaksi tai apua muuttoon? Jätä maksuton ilmoitus Rotaboon ja sovi asioista suoraan naapurien kanssa."],
+  fr: ["Trouver ou proposer de l’aide entre voisins | Rotabo", "Besoin d’une perceuse ou d’un coup de main pour déménager ? Publiez une annonce gratuite sur Rotabo et contactez directement vos voisins."],
+  ga: ["Iarr nó tairg cabhair i do cheantar | Rotabo", "An bhfuil druil ar iasacht nó cabhair le bogadh tí uait? Cuir fógra saor in aisce ar Rotabo agus labhair go díreach le do chomharsana."],
+  hi: ["अपने आस-पास मदद माँगें या मदद की पेशकश करें | Rotabo", "ड्रिल उधार चाहिए या घर बदलने में मदद चाहिए? Rotabo पर मुफ़्त विज्ञापन दें और अपने पड़ोसियों से सीधे संपर्क करें।"],
+  hr: ["Zatraži ili ponudi pomoć u susjedstvu | Rotabo", "Trebaš posuditi bušilicu ili tražiš pomoć pri selidbi? Objavi besplatan oglas na platformi Rotabo i poveži se izravno sa susjedima."],
+  hu: ["Kérj vagy ajánlj fel segítséget a környékeden | Rotabo", "Fúrót kérnél kölcsön, vagy segítség kell a költözéshez? Adj fel ingyenes hirdetést a Rotabón, és beszélj közvetlenül a szomszédaiddal."],
+  id: ["Cari atau tawarkan bantuan di sekitar Anda | Rotabo", "Perlu meminjam bor atau butuh bantuan saat pindah rumah? Pasang iklan gratis di Rotabo dan hubungi tetangga Anda secara langsung."],
+  it: ["Cerca o offri aiuto nel tuo quartiere | Rotabo", "Ti serve un trapano in prestito o una mano per il trasloco? Pubblica un annuncio gratuito su Rotabo e contatta direttamente i tuoi vicini."],
+  ja: ["近所で助けを探す・手伝いを申し出る | Rotabo", "電動ドリルを借りたい、引っ越しを手伝ってほしい。Rotaboなら、頼みたいことや自分にできることを無料で投稿し、近所の人と直接やり取りできます。"],
+  ko: ["우리 동네에서 도움을 주고받으세요 | Rotabo", "전동 드릴을 빌리거나 이삿짐 옮기는 데 도움이 필요하세요? Rotabo에 필요한 일이나 도울 수 있는 일을 무료로 올리고 이웃과 직접 연락하세요."],
+  lt: ["Ieškokite arba siūlykite pagalbą kaimynystėje | Rotabo", "Norite pasiskolinti grąžtą ar reikia pagalbos kraustantis? Įkelkite nemokamą skelbimą į „Rotabo“ ir susisiekite tiesiogiai su kaimynais."],
+  lv: ["Meklē vai piedāvā palīdzību tuvumā | Rotabo", "Vēlies aizņemties urbi vai vajag palīdzību pārvācoties? Ievieto bezmaksas sludinājumu platformā Rotabo un sazinies tieši ar kaimiņiem."],
+  ms: ["Cari atau tawarkan bantuan di kejiranan anda | Rotabo", "Perlu meminjam gerudi atau mahu bantuan untuk berpindah rumah? Siarkan iklan percuma di Rotabo dan hubungi jiran anda secara langsung."],
+  mt: ["Itlob jew offri l-għajnuna fl-inħawi tiegħek | Rotabo", "Trid tissellef trapan jew għandek bżonn l-għajnuna biex tiċċaqlaq għal dar oħra? Poġġi avviż b’xejn fuq Rotabo u kellem lill-ġirien direttament."],
+  nl: ["Vraag of bied hulp aan in je buurt | Rotabo", "Wil je een boormachine lenen of heb je hulp nodig bij het verhuizen? Plaats gratis een oproep op Rotabo en neem rechtstreeks contact op met je buren."],
+  pl: ["Znajdź lub zaoferuj pomoc w okolicy | Rotabo", "Chcesz pożyczyć wiertarkę lub potrzebujesz pomocy przy przeprowadzce? Dodaj bezpłatne ogłoszenie na Rotabo i skontaktuj się bezpośrednio z sąsiadami."],
+  pt: ["Peça ou ofereça ajuda na sua zona | Rotabo", "Precisa de um berbequim emprestado ou de ajuda nas mudanças? Publique um anúncio gratuito no Rotabo e fale diretamente com os seus vizinhos."],
+  ro: ["Caută sau oferă ajutor în cartierul tău | Rotabo", "Ai nevoie de o bormașină cu împrumut sau de ajutor la mutat? Publică gratuit un anunț pe Rotabo și vorbește direct cu oamenii din apropiere."],
+  ru: ["Найдите или предложите помощь по соседству | Rotabo", "Хотите одолжить дрель или нужна помощь с переездом? Бесплатно разместите объявление на Rotabo и свяжитесь с соседями напрямую."],
+  sk: ["Nájdite alebo ponúknite pomoc v okolí | Rotabo", "Chcete si požičať vŕtačku alebo potrebujete pomoc so sťahovaním? Pridajte bezplatný inzerát na Rotabo a dohodnite sa priamo so susedmi."],
+  sl: ["Poiščite ali ponudite pomoč v svoji okolici | Rotabo", "Si želite izposoditi vrtalnik ali potrebujete pomoč pri selitvi? Na Rotabu brezplačno objavite oglas in se dogovorite neposredno s sosedi."],
+  sv: ["Hitta eller erbjud hjälp i ditt område | Rotabo", "Behöver du låna en borrmaskin eller få hjälp med flytten? Lägg upp en gratis annons på Rotabo och ta direktkontakt med dina grannar."],
+  sw: ["Omba au toa msaada katika eneo lako | Rotabo", "Unahitaji kuazima drili au kupata msaada wa kuhama nyumba? Weka tangazo bila malipo kwenye Rotabo na uwasiliane moja kwa moja na majirani zako."],
+  th: ["ขอหรือเสนอความช่วยเหลือในละแวกบ้าน | Rotabo", "อยากยืมสว่านหรือต้องการคนช่วยย้ายบ้านไหม ลงประกาศฟรีบน Rotabo เพื่อบอกสิ่งที่คุณต้องการหรือสิ่งที่คุณช่วยได้ แล้วติดต่อเพื่อนบ้านโดยตรง"],
+  tr: ["Mahallende yardım iste veya yardım teklif et | Rotabo", "Ödünç bir matkap mı arıyorsun, yoksa taşınırken yardıma mı ihtiyacın var? Rotabo’da ücretsiz ilan ver ve komşularınla doğrudan iletişime geç."],
+  ur: ["اپنے محلے میں مدد مانگیں یا مدد کی پیشکش کریں | Rotabo", "ڈرل ادھار چاہیے یا گھر منتقل کرنے میں مدد درکار ہے؟ Rotabo پر مفت اشتہار دیں اور اپنے پڑوسیوں سے براہ راست رابطہ کریں۔"],
+  vi: ["Tìm hoặc đề nghị giúp đỡ hàng xóm | Rotabo", "Bạn cần mượn máy khoan hay cần người phụ chuyển nhà? Đăng tin miễn phí trên Rotabo và liên hệ trực tiếp với những người sống gần bạn."],
+  zh: ["在附近寻求帮助，或为邻居搭把手 | Rotabo", "想借一把电钻，或是搬家时需要人帮忙？在 Rotabo 免费发布需求或写下你能提供的帮助，直接联系附近的邻居。"],
+};
+
 function head(s, code, page, dict) {
   const dir = RTL.includes(code) ? "rtl" : "ltr";
   s = s.replace(/<html lang="en"/, `<html lang="${code}" dir="${dir}"`);
 
   let title, desc;
   if (page === "") {
-    title = "Rotabo — " + dict.neighbourhood.title.join(" ");
-    desc = [dict.idea.tagline1, dict.idea.tagline2, dict.idea.tagline3].join(" ");
+    [title, desc] = HOME_META[code];
   } else if (page === "business.html") {
     title = "Rotabo — " + [dict.idea.tagline1, dict.idea.tagline2].join(" ");   // dict is already the business side
     desc = [dict.idea.tagline1, dict.idea.tagline2, dict.idea.tagline3].join(" ");

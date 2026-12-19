@@ -540,11 +540,6 @@
     "confirming": "Se confirmă plata ta…",
     "retry_btn": "Încearcă din nou"
   },
-  "banknote": {
-    "title": "Numărul tău călătorește prin lume. Tu nu trebuie.",
-    "body": "<p>Scoate o bancnotă din portofel. Oricare. Înainte s-o cheltui, scrie pe ea șase caractere mici: rotabo — plus numărul tău Rotabo, pe care îl primești după înregistrare: rotabo2244. Apoi las-o să plece.</p><p>Mâine plătește cafeaua cuiva. Săptămâna viitoare e rest într-un taxi la trei orașe distanță. Luna viitoare trece o graniță în buzunarul unui străin. Banii nu se opresc niciodată din mișcare — și acum, nici numele tău.</p><p>Undeva, cineva privește bancnota din mâna sa. O vede: rotabo2244. Curiozitatea face restul. O tastează pe rotabo.app — și acolo ești. Numele tău. Steagul tău. Ce oferi. O persoană reală, găsibilă de oricine, oriunde, care ține vreodată acea bucată de hârtie.</p><p>Niciun panou publicitar nu ajunge atât de departe. Nicio reclamă nu trăiește atât de mult. O bancnotă rămâne în circulație ani de zile, trecând prin sute de mâini — și fiecare dintre ele te poate găsi. Un pix. Un număr. Lumea întreagă devine reclama ta.</p>",
-    "fineprint": "Scrisul pe bancnote este alegerea ta. Verifică legile locale."
-  },
   "nav": {
     "how": "Cum funcționează",
     "safety": "Siguranță",
@@ -557,10 +552,6 @@
   },
   "hero": {
     "free_line": "Înscrierea e gratuită, publicarea e gratuită — ce căutați, sau ce oferiți.",
-    "number_intro": "Fiecare om de pe Rotabo are un număr. Un singur număr. Al tău pentru totdeauna. Spune cine ești, unde ești și ce poți face — găsibil de oricine de pe Pământ.",
-    "search_placeholder": "Caută un număr Rotabo — ex. 2244",
-    "search_btn": "Caută",
-    "get_number": "Ia-ți numărul",
     "origin_badge": "Făcut în Elveția — pentru toată lumea",
     "tagline3": "Mașina ta.",
     "lede": "Alege ce ai nevoie — sau listează-te ca cineva care poate ajuta.",

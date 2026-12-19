@@ -320,11 +320,6 @@
     "retry_btn": "Proovi uuesti"
   },
 
-  "banknote": {
-    "title": "Sinu number rändab mööda maailma. Sinul pole vaja.",
-    "body": "<p>Võta rahakotist rahatäht. Ükskõik milline. Enne kui selle kulutad, kirjuta sellele kuus väikest märki: rotabo — pluss sinu Rotabo number, mille saad pärast registreerumist: rotabo2244. Siis lase sel minna.</p><p>Homme maksab see kellegi kohvi. Järgmisel nädalal on see vahetusraha taksos kolme linna kaugusel. Järgmisel kuul ületab see piiri võõra taskus. Raha ei lakka kunagi liikumast — ja nüüd ka sinu nimi mitte.</p><p>Kuskil vaatab keegi oma käes olevat rahatähte. Ta näeb seda: rotabo2244. Uudishimu teeb ülejäänu. Ta trükib selle aadressile rotabo.app — ja seal sa oledki. Sinu nimi. Sinu lipp. Mida sa pakud. Tõeline inimene, keda saab leida igaüks, kõikjal, kes seda paberitükki kunagi käes hoiab.</p><p>Ükski reklaamtahvel ei rända nii kaugele. Ükski reklaam ei ela nii kaua. Rahatäht püsib käibel aastaid ja läbib sadu käsi — ja igaüks neist võib sind leida. Üks pastakas. Üks number. Kogu maailmast saab sinu reklaam.</p>",
-    "fineprint": "Rahatähtedele kirjutamine on sinu enda valik. Kontrolli kohalikke seadusi."
-  },
 
   "nav": {
     "how": "Kuidas see töötab",
@@ -337,10 +332,6 @@
   },
   "hero": {
     "free_line": "Liitumine tasuta, kuulutus tasuta — mida vajate või mida pakute.",
-    "number_intro": "Igal Rotabo kasutajal on number. Üks number. Sinu oma igavesti. See ütleb, kes sa oled, kus sa oled ja mida sa oskad — leitav igaühele Maal.",
-    "search_placeholder": "Leia Rotabo number — nt 2244",
-    "search_btn": "Otsi",
-    "get_number": "Hangi oma number",
 
     "origin_badge": "Toodetud Šveitsis — kogu maailmale",
     "tagline3": "Sinu auto.",

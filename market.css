@@ -1163,3 +1163,24 @@ body.market-body { margin: 0; min-width: 280px; }
 .neighbourhood .nb-sharebar-band :is([data-share-manual],[data-instagram-note]) { flex-basis:100%; margin:0; text-align:center; font-size:.9rem; color:var(--nb-text); }
 .neighbourhood .nb-sharebar-band [data-share-manual] input { width:min(100%,32rem); min-height:40px; padding:.45rem .8rem; color:var(--nb-ink); border:1px solid var(--nb-line); border-radius:9px; }
 .neighbourhood .nb-sharebar-band [hidden] { display:none; }
+
+/* Find a category without leaving the opening page. */
+.neighbourhood .nb-hero {background:radial-gradient(ellipse at 84% 27%,#fff6d9 0%,transparent 37%),linear-gradient(118deg,#fbf6fc,#f4e8f8 65%,#f0dff6)}
+.neighbourhood .nb-hero-grid {grid-template-columns: minmax(0,1fr) minmax(0,1fr)}
+.neighbourhood .nb-quick {margin-top:24px;max-width:39rem}
+.neighbourhood .nb-quick-row {display:flex;flex-wrap:wrap;align-items:stretch;gap:9px}
+.neighbourhood .nb-quick .nb-search-box {flex:1 1 14rem;min-width:0;box-shadow:0 4px 12px #40134808;border-color:#bfa5ca}
+.neighbourhood .nb-quick .nb-button {margin:0;flex:1 1 auto;justify-content:center;padding-inline:14px;max-width:100%;white-space:normal;text-align:center}
+.neighbourhood #nb-quick-results {background:#fff;border-radius:14px;margin-top:10px;box-shadow:0 10px 28px #41134812;padding:6px;border:1px solid #e1d4e6;max-height:230px;overflow:auto}
+.neighbourhood .nb-quick-item {display:flex;gap:12px;align-items:center;text-decoration:none;border-radius:9px;padding:7px 10px;font-weight:650;color:var(--nb-ink-strong)}
+.neighbourhood .nb-quick-item img {border-radius:8px;object-fit:cover}
+.neighbourhood .nb-quick-item span:last-child {margin-inline-start:auto;color:var(--nb-violet)}
+.neighbourhood .nb-quick-item:is(:hover,:focus-visible) {background:#f7eefb}
+.neighbourhood .nb-quick [hidden] {display:none!important}
+.neighbourhood #nb-quick-results p {padding:10px}
+.neighbourhood .nb-photo-frame {border-radius:15px;box-shadow:0 18px 36px -16px #39194452,0 3px 6px #4113480d}
+.neighbourhood .nb-photo-frame>img {border-radius:9px}
+.neighbourhood .nb-action-card {box-shadow:0 12px 26px -16px #37134b54}
+@media (max-width:900px){.neighbourhood .nb-hero-grid {grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.neighbourhood .nb-hero-grid{padding-block:19px 26px;gap:18px}.neighbourhood .nb-quick {margin-top:16px}.neighbourhood .nb-quick .nb-search-box {flex-basis:100%}.neighbourhood .nb-quick .nb-button{min-height:48px}}
+@media(prefers-reduced-motion:no-preference){.neighbourhood .nb-quick-item,.neighbourhood .nb-action-card{transition:background-color .18s,box-shadow .2s,transform .2s}.neighbourhood .nb-action-card:hover {transform:translateY(-3px);box-shadow:0 16px 34px -16px #37134b70}}

@@ -320,20 +320,11 @@
     "retry_btn": "Mēģināt vēlreiz"
   },
 
-  "banknote": {
-    "title": "Tavs numurs ceļo pa pasauli. Tev nav jāceļo.",
-    "body": "<p>Izņem no maka banknoti. Jebkuru. Pirms to iztērē, uzraksti uz tās sešas mazas zīmes: rotabo — plus tavs Rotabo numurs, ko saņem pēc reģistrācijas: rotabo2244. Tad ļauj tai aiziet.</p><p>Rīt tā samaksās kāda kafiju. Nākamnedēļ tā būs sīknauda taksometrā trīs pilsētas tālāk. Nākammēnes tā šķērsos robežu sveša cilvēka kabatā. Nauda nekad nepārstāj kustēties — un tagad arī tavs vārds ne.</p><p>Kaut kur kāds paskatās uz banknoti savā rokā. Viņš to redz: rotabo2244. Ziņkāre izdara pārējo. Viņš to ieraksta vietnē rotabo.app — un tur nu tu esi. Tavs vārds. Tavs karogs. Ko tu piedāvā. Īsts cilvēks, atrodams jebkuram, jebkur, kas jebkad tur rokā to papīra gabaliņu.</p><p>Neviens reklāmas stends neceļo tik tālu. Neviena reklāma nedzīvo tik ilgi. Banknote paliek apgrozībā gadiem un iziet cauri simtiem roku — un katra no tām var tevi atrast. Viena pildspalva. Viens numurs. Visa pasaule kļūst par tavu reklāmu.</p>",
-    "fineprint": "Rakstīšana uz banknotēm ir tava paša izvēle. Pārbaudi vietējos likumus."
-  },
 
   "nav": { "how": "Kā tas darbojas", "safety": "Drošība", "business": "Uzņēmumi", "personal": "Privātpersonām", "drive": "Kļūsti par šoferi", "drivers": "Šoferi", "account": "Mans konts",
     "posters": "Lejupielādēt Rotabo plakātus" },
   "hero": {
     "free_line": "Reģistrācija bez maksas, sludinājums bez maksas — kas jums vajadzīgs vai ko piedāvājat.",
-    "number_intro": "Katram Rotabo lietotājam ir numurs. Viens numurs. Tavs mūžīgi. Tas pasaka, kas tu esi, kur tu esi un ko tu proti — atrodams jebkuram uz Zemes.",
-    "search_placeholder": "Atrodi Rotabo numuru — piem., 2244",
-    "search_btn": "Meklēt",
-    "get_number": "Iegūsti savu numuru",
 
     "origin_badge": "Ražots Šveicē — visai pasaulei",
     "tagline3": "Tava mašīna.",

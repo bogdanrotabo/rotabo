@@ -725,7 +725,7 @@ if (window.top !== window.self) {
           + '<a class="call-btn tel-btn" hidden></a>'
           + '<a class="email-btn addr-email" hidden></a>'
           + '</div>';
-        card.querySelector(".name").textContent = "#" + row.number + "  " + row.name;
+        card.querySelector(".name").textContent = row.name || "";
         cardRows.set(card, row);
         paintRequestLabels(card, row);
         // Contact details (phone/address/email/note) stay hidden until the
@@ -760,7 +760,7 @@ if (window.top !== window.self) {
               var hidden = (window.__dict && window.__dict.neighbourhood && window.__dict.neighbourhood.contactHidden)
                 || "This listing was published before contact details became public, so they are not shown. Write to us and we will pass your message on:";
               noteEl.textContent = hidden; noteEl.hidden = false;
-              emailBtn.href = "mailto:support@rotabo.app?subject=" + encodeURIComponent("Rotabo" + (row.number ? " #" + row.number : "") + " — " + (row.name || ""));
+              emailBtn.href = "mailto:support@rotabo.app?subject=" + encodeURIComponent("Rotabo" + " — " + (row.name || ""));
               emailBtn.textContent = "support@rotabo.app"; emailBtn.hidden = false;
             }
           }});

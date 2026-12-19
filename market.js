@@ -80,7 +80,7 @@
       const b = s.business ? 'business.idea.tagline2' : 'neighbourhood.title.1';
       const promotion = s.business ? '' : '<a class="nb-topten" href="https://topten.one/?business=rotabo.app" target="_blank" rel="noopener noreferrer">' +
         '<strong>' + n('toptenFree') + '</strong><bdi dir="ltr">TopTen.one ↗</bdi></a>';
-      return '<section class="nb-hero"><div class="nb-wrap nb-hero-grid"><div class="nb-hero-copy">' + promotion + '<h1>' + text(a) + ' <em>' + text(b) + '</em></h1><p>' + text(s.business ? 'business.categories.section_lead' : 'neighbourhood.intro') + '</p>' + button('categories','neighbourhood.explore',{},false,'grid') +
+      return '<section class="nb-hero"><div class="nb-wrap nb-hero-grid"><div class="nb-hero-copy">' + promotion + '<h1>' + text(a) + ' <em>' + text(b) + '</em></h1><p>' + text(s.business ? 'business.categories.section_lead' : 'neighbourhood.intro') + '</p>' + '<div class="nb-quick"><div class="nb-quick-row"><label class="nb-search-box">' + glyph('search') + '<span class="nb-sr-only">' + n('search') + '</span><input id="nb-quick-input" type="search" autocomplete="off" aria-controls="nb-quick-results" data-nb-placeholder="neighbourhood.search" placeholder="' + escape(t('neighbourhood.search')) + '"></label>' + button('categories','neighbourhood.explore',{},false,'grid') + '</div><div id="nb-quick-results" hidden>' + categories.map(id => link('category','<img width="38" height="38" loading="lazy" alt="" src="' + media + id + '.webp">' + text(nameKey(id)) + '<span aria-hidden="true">↗</span>', 'nb-quick-item',{category:id})).join('') + '<p role="status" hidden>' + text('lang_selector.no_matches') + '</p></div></div>' +
         '</div><div class="nb-photo-stage">' + link('category','<img src="' + media + 'hero.webp" width="1360" height="907" fetchpriority="high" data-nb-alt="neighbourhood.alt" alt="' + escape(t('neighbourhood.alt')) + '"><span class="nb-photo-tag"><strong>' + n('caption') + '</strong><span class="nb-topic-label">' + glyph('tag') + text(nameKey('tools')) + '</span></span>','nb-photo-frame',{category:'tools'}) +
         '</div></div></section><div class="nb-wrap"><section class="nb-paths">' + action(true) + action(false) + '</section>' + utilities() +
         (s.business ? '<section id="nb-business-tools" class="nb-page-section"></section>' : '') +
@@ -189,6 +189,29 @@
   if (['ideas','members'].includes(state.view)) {
     move('#' + state.view,'nb-native-page');
   }
+  const quick = main.querySelector('#nb-quick-input');
+  function findTopics() {
+    if (!quick) return;
+    const panel = document.getElementById('nb-quick-results');
+    const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    const query = normalize(quick.value);
+    panel.hidden = !query;
+    const cards = main.querySelectorAll('[data-nb-topic]');
+    panel.querySelectorAll('a').forEach((item,i) => {
+      item.hidden = !normalize(item.textContent + ' ' + cards[i].textContent).includes(query);
+    });
+    panel.querySelector('p').hidden = !!panel.querySelector('a:not([hidden])');
+  }
+  if (quick) {
+    quick.addEventListener('input',findTopics);
+    quick.addEventListener('keydown',event => {
+      if (event.key === 'Escape') { quick.value = ''; findTopics(); }
+      if (quick.value.trim() && ['Enter','ArrowDown'].includes(event.key)) {
+        const hit = main.querySelector('#nb-quick-results a:not([hidden])');
+        if (hit) { event.preventDefault(); event.key === 'Enter' ? hit.click() : hit.focus(); }
+      }
+    });
+  }
   const search = document.getElementById('nb-search');
   function filter() {
     if (!search) return;
@@ -226,7 +249,13 @@
     }
     if (state.example) fillExample(false);
     const title = main.querySelector('h1') || main.querySelector('h2');
-    if (title) document.title = state.view === 'home' ? 'Rotabo — ' + [translate(state.business ? 'business.idea.tagline1' : 'neighbourhood.title.0'),translate(state.business ? 'business.idea.tagline2' : 'neighbourhood.title.1')].join(' ') : title.textContent.trim() + ' · Rotabo';
+    // Keep the published title when this page is displayed in its indexed language.
+    const pageLanguage = location.pathname.match(/^\/([a-z]{2})\//)?.[1] || 'en';
+    const previewTitle = document.querySelector('meta[property="og:title"]')?.content;
+    if (state.view === 'home' && !state.business && previewTitle && document.documentElement.lang === pageLanguage) {
+      document.title = previewTitle;
+    } else if (title) document.title = state.view === 'home' ? 'Rotabo — ' + [translate(state.business ? 'business.idea.tagline1' : 'neighbourhood.title.0'),translate(state.business ? 'business.idea.tagline2' : 'neighbourhood.title.1')].join(' ') : title.textContent.trim() + ' · Rotabo';
+    findTopics();
     filter();
     if (window.rotaboHasPageLanguage) document.documentElement.removeAttribute('data-nb-starting');
   }

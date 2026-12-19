@@ -21,6 +21,8 @@
  * set, is the one folder that is the site; when unset, the site is the
  * repository root.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const HOST = process.env.INDEXNOW_HOST || '';
@@ -67,9 +69,28 @@ if (!vazut.length) {
    submitted rather than only the pages whose files changed: on these sites
    one stylesheet or one script is every page, and working out which of the
    two kinds of change happened is more ways to be wrong than it is worth. */
-const sitemap = await (await fetch(`https://${HOST}/sitemap.xml`, {
-  headers: { 'user-agent': `IndexNow/1.0 (+https://${HOST})` },
-})).text();
+const origin = `https://${HOST}`;
+async function live(url) {
+  const response = await fetch(url, {
+    redirect: 'manual',
+    signal: AbortSignal.timeout(20000),
+    headers: { 'user-agent': `IndexNow/1.0 (+${origin})`, 'cache-control': 'no-cache' },
+  });
+  if (response.status !== 200) {
+    await response.body?.cancel();
+    throw Error(`${url} returned HTTP ${response.status}`);
+  }
+  return response.text();
+}
+
+const local = path => readFileSync(join(DIR, path), 'utf8');
+const sitemap = await live(`${origin}/sitemap.xml`);
+if (sitemap.trim() !== local('sitemap.xml').trim()) {
+  throw Error('indexnow: deployed sitemap differs from checkout. Retry after deployment.');
+}
+if ((await live(`${origin}/${KEY}.txt`)).trim() !== KEY) {
+  throw Error('indexnow: deployed key does not match.');
+}
 const adrese = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
 
 if (!adrese.length) {
@@ -83,20 +104,30 @@ const bune = [];
 for (let i = 0; i < adrese.length; i += 8) {
   await Promise.all(adrese.slice(i, i + 8).map(async u => {
     try {
-      const r = await fetch(u, { headers: { 'user-agent': `IndexNow/1.0 (+https://${HOST})` } });
-      if (r.ok) bune.push(u);
-      else console.warn(`  ${u} answers ${r.status} — left out`);
-    } catch (e) { console.warn(`  ${u}: ${e.message} — left out`); }
+      const url = new URL(u);
+      if (url.origin !== origin || url.username || url.password) throw Error('Unexpected origin');
+      const path = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
+      const expected = local(path.slice(1));
+      const html = await live(u);
+      // The CDN rewrites email links and inserts tags, so compare SEO fields.
+      for (const pattern of [/<title>[^<]+<\/title>/i, /<meta name="description"[^>]+>/i]) {
+        const tag = expected.match(pattern)?.[0];
+        if (!tag || html.match(pattern)?.[0] !== tag) throw Error('Missing or stale metadata');
+      }
+      bune.push(u);
+    } catch (e) { console.warn(`  ${u}: ${e.message}`); }
   }));
 }
 
-if (!bune.length) { console.error('indexnow: not one address answered — nothing submitted'); process.exit(1); }
+if (bune.length !== adrese.length) throw Error('indexnow: incomplete deployment. Nothing submitted.');
 
 console.log(`indexnow: ${vazut.length} of ${fisiere.length} changed files are the site; ${bune.length} of ${adrese.length} addresses answer.`);
 if (uscat) { bune.forEach(u => console.log('  ' + u)); console.log('indexnow: --dry-run, nothing sent.'); process.exit(0); }
 
 const r = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',
+  redirect: 'error',
+  signal: AbortSignal.timeout(20000),
   headers: { 'content-type': 'application/json; charset=utf-8' },
   body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: bune }),
 });

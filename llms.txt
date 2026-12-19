@@ -2,14 +2,36 @@
 
 > Free connection directory for local help, equipment and businesses, without commissions on arrangements.
 
-Rotabo connects people and businesses who need something with those who can offer it. It does not provide advertised services, process payments between users or provide insurance. Listings are free and the platform offers optional one-time sponsorships. Personal listings require email verification, which is not identity verification. Listings remain visible for twelve months under current terms. Rotabo does not pre-moderate listings or conduct background checks. Newer listings can expose contact details publicly. Older listings retain earlier contact protections. Available in 38 languages.
+Rotabo connects people and businesses who need something with those who can offer it. It does not provide advertised services, process payments between users or provide insurance. Listings are free and the platform offers optional one-time sponsorships. Personal listings require email verification, which is not identity verification. Listings remain visible for twelve months under current terms. Rotabo does not pre-moderate listings or conduct background checks. Authors must be 18 or older. Listings published from 7 December 2026 publicly display contact details, including the street address and note. Earlier listings retain contact protections unless the author requests disclosure. Available in 38 languages.
 
-## Key pages
+## Marketplace
 - [Home](https://rotabo.app/)
 - [Businesses](https://rotabo.app/business.html)
 - [Categories](https://rotabo.app/categories/)
+
+## Community and safety
 - [Safety & Trust](https://rotabo.app/safety/)
 - [Community partnerships](https://rotabo.app/community-partners/)
 - [Posters](https://rotabo.app/afise.html)
+
+## Policies
 - [Terms](https://rotabo.app/terms.html)
 - [Privacy](https://rotabo.app/privacy.html)
+- [Legal notice](https://rotabo.app/impressum.html)
+
+## Category guides
+- [Tool sharing](https://rotabo.app/categories/tools/)
+- [Moving help](https://rotabo.app/categories/move/)
+- [Translation and interpretation](https://rotabo.app/categories/translator/)
+- [Lost and found pets](https://rotabo.app/categories/pets/)
+- [Driving assistance](https://rotabo.app/categories/drive/)
+- [Construction help](https://rotabo.app/categories/build/)
+- [Home help and repairs](https://rotabo.app/categories/home/)
+- [Car care and assistance](https://rotabo.app/categories/auto/)
+- [Intergenerational community support](https://rotabo.app/categories/care/)
+- [Lessons and tutoring](https://rotabo.app/categories/learn/)
+- [Holiday stays](https://rotabo.app/categories/stay/)
+- [Neighbourhood help](https://rotabo.app/categories/other/)
+
+## Optional
+- [Sitemap](https://rotabo.app/sitemap.xml): Localised pages and country guides.

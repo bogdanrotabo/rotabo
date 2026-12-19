@@ -320,20 +320,11 @@
     "retry_btn": "Jaribu tena"
   },
 
-  "banknote": {
-    "title": "Nambari yako inasafiri dunia. Wewe huhitaji.",
-    "body": "<p>Toa noti kwenye pochi yako. Yoyote ile. Kabla ya kuitumia, andika herufi sita ndogo juu yake: rotabo — pamoja na nambari yako ya Rotabo, unayoipata baada ya kujisajili: rotabo2244. Kisha iachilie iende.</p><p>Kesho italipa kahawa ya mtu. Wiki ijayo ni chenji katika teksi miji mitatu mbali. Mwezi ujao inavuka mpaka kwenye mfuko wa mgeni. Pesa haziachi kamwe kutembea — na sasa, wala jina lako.</p><p>Mahali fulani, mtu anatazama noti mkononi mwake. Anaiona: rotabo2244. Udadisi hufanya mengine. Anaiandika kwenye rotabo.app — na hapo ndipo ulipo. Jina lako. Bendera yako. Unachotoa. Mtu halisi, anayeweza kupatikana na yeyote, popote, anayeishika karatasi hiyo wakati wowote.</p><p>Hakuna bango la matangazo linalosafiri mbali kiasi hicho. Hakuna tangazo linaloishi muda mrefu kiasi hicho. Noti hubaki kwenye mzunguko kwa miaka, ikipita mikononi mwa mamia — na kila mmoja wao anaweza kukupata. Kalamu moja. Nambari moja. Dunia nzima inakuwa tangazo lako.</p>",
-    "fineprint": "Kuandika kwenye noti ni chaguo lako mwenyewe. Angalia sheria za eneo lako."
-  },
 
   "nav": { "how": "Jinsi inavyofanya kazi", "safety": "Usalama", "business": "Biashara", "personal": "Kwa watu binafsi", "drive": "Kuwa dereva", "drivers": "Madereva", "account": "Akaunti yangu",
     "posters": "Pakua mabango ya Rotabo" },
   "hero": {
     "free_line": "Kujiunga bure, kuchapisha bure — unachohitaji, au unachotoa.",
-    "number_intro": "Kila mtu kwenye Rotabo ana nambari. Nambari moja. Yako milele. Inasema wewe ni nani, uko wapi na unaweza kufanya nini — unaweza kupatikana na yeyote Duniani.",
-    "search_placeholder": "Tafuta nambari ya Rotabo — mf. 2244",
-    "search_btn": "Tafuta",
-    "get_number": "Pata nambari yako",
 
     "origin_badge": "Imetengenezwa Uswisi — kwa ulimwengu wote",
     "tagline3": "Gari lako.",
