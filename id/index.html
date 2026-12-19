@@ -5,6 +5,9 @@
 <html lang="id" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="/market.css?v=23b52ed6">
+<link rel="preload" as="style" href="/site-footer.css?v=a28d83d9">
+<link rel="preload" as="image" href="/media/neighbourhood/hero.webp" fetchpriority="high">
 <style>
   html[data-nb-starting] #nb-shell{visibility:hidden}
   html[data-nb-starting] body.market-body::before{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;background:#fffcff url("/icons/rotabo-mark.svg") center/64px auto no-repeat}
@@ -13,7 +16,10 @@
 <script>
 (function(){
   if (!window.RotaboLang || !window.fetch) return;
-  document.documentElement.setAttribute("data-nb-starting","");
+  // A translated, pre-rendered home page can paint while its controls initialise.
+  var home = !location.hash && !/[?&](?:v|view)=/.test(location.search);
+  if (!home || window.RotaboLang.preferred() !== document.documentElement.lang)
+    document.documentElement.setAttribute("data-nb-starting","");
   setTimeout(function(){document.documentElement.removeAttribute("data-nb-starting");},4500);
   window.RotaboLang.ready(function(){
     var code = window.RotaboLang.preferred();
@@ -5537,7 +5543,7 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
-<script src="/market.js?v=87f5be20"></script>
+<script src="/market.js?v=5cb0ab0c"></script>
 <script src="/admin-key.js" defer></script>
 </body>
 </html>

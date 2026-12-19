@@ -137,7 +137,16 @@
   const defaults = window.RotaboMarketDefaults || {};
   const state = stateFor(location.search,location.hash,document.documentElement.getAttribute('data-mode') === 'business');
   let dictionary = window.__dict || defaults;
-  main.innerHTML = build(state,dictionary,defaults);
+  const renderedHome = state.view === 'home' && !!main.querySelector('#nb-quick-input');
+  if (!renderedHome) main.innerHTML = build(state,dictionary,defaults);
+  // Keep navigation in the explicitly chosen language, including query views.
+  const localePath = location.pathname.match(/^\/([a-z]{2})\//);
+  if (localePath) {
+    main.querySelectorAll('a[href]').forEach(a => {
+      const url = a.getAttribute('href');
+      if (/^\/(?:business\.html)?(?:[?#]|$)/.test(url)) a.setAttribute('href','/' + localePath[1] + url);
+    });
+  }
   function translate(key) { return get(dictionary,key) ?? get(defaults,key) ?? ''; }
   function move(selector,target) {
     const element = document.querySelector(selector), slot = document.getElementById(target);
@@ -260,7 +269,8 @@
     if (window.rotaboHasPageLanguage) document.documentElement.removeAttribute('data-nb-starting');
   }
   document.addEventListener('rotabo:language',event => refresh(event.detail));
-  refresh(dictionary);
+  if (!renderedHome || window.__dict || document.documentElement.lang === 'en') refresh(dictionary);
+  else findTopics();
   const group = ['category','compose','need','offer'].includes(state.view) ? 'categories' : state.view === 'sponsor' ? 'sponsors' : state.view;
   document.querySelectorAll('.nb-nav-main a,.nb-pop a').forEach(a => {
     const url = new URL(a.href,location.href);
