@@ -52,6 +52,8 @@ if ([...CODES].sort().join() !== onDisk.join()) {
   process.exit(2);
 }
 const RTL = ["ar", "ur"];
+// The contract address, read from crypto.html so a new mint reaches every language.
+const CRYPTO_MINT = read("crypto.html").match(/MINT:\s*'([^']*)'/)[1];
 
 // The marketplace's fallback wording, as build-market.mjs gives it.
 const english = JSON.parse(read("locales/en.json"));
@@ -217,7 +219,7 @@ function head(s, code, page, dict) {
     const lede = plain(dict.crypto.lede);
     const first = lede.split(/(?<=[.!?])\s+|(?<=。)/)[0];
     title = "Rotabo Crypto — " + (first.length < 24 ? lede : first);
-    desc = plain(dict.crypto.k_addr) + ": 8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump — " + lede;
+    desc = plain(dict.crypto.k_addr) + ": " + CRYPTO_MINT + " — " + lede;
   } else {
     title = plain(dict.posters.title) + " — rotabo.app";
     desc = plain(dict.posters.lead);

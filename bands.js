@@ -371,7 +371,7 @@
      that reveals it, so hiding it in the HTML would not have held -- the
      next draw would have set `hidden = false` again. Delete these four lines
      to bring the band back. */
-  var ASCUNS_TEMPORAR = true;
+  var ASCUNS_TEMPORAR = false;
   if (ASCUNS_TEMPORAR) return;
 
   var band  = document.getElementById('tokenBand');
@@ -379,7 +379,7 @@
   if (!band || !track) return;
 
   var LANSARE = new Date('2026-09-04T21:00:00+02:00').getTime();
-  var MINT = '8EdzHKSEGTp4cex8sTX55rGhVBiEoWWeih24VyeRpump';
+  var MINT = '9gP7HzCe5bhwZbE1XWhAn1yQjcKYqdCEdYgoig5Tpump';
 
   var MARCA = '<span class="mk" aria-hidden="true">'
     + '<svg viewBox="0 0 200 260"><use xlink:href="#diamondShape" href="#diamondShape" fill="url(#diamondGrad)"/></svg>'
