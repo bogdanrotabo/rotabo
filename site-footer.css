@@ -219,3 +219,12 @@ footer #mainPartnerBrands .mp-kissmyass img { border-radius: .25rem; }
   color: var(--text-body, #6b5878);
   overflow-wrap: anywhere;
 }
+
+/* The visitor total, at the top of the page in the origin strip. */
+.rotabo-top-origin .top-visits {
+  display: inline-flex; align-items: center; gap: .35em;
+  margin-inline-start: .75em; padding: .1em .65em; border-radius: 999px;
+  background: #f3e6f8; border: 1px solid #e2c3ee; color: #3a1650;
+  font: 600 .78rem/1.4 system-ui, sans-serif; white-space: nowrap;
+}
+.rotabo-top-origin .top-visits bdi { font-weight: 800; font-variant-numeric: tabular-nums; color: #7c2596; }
