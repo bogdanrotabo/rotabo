@@ -302,9 +302,9 @@
      this block comes after bands.css. */
   .ticker--token{display:none;}
 </style>
-<link rel="stylesheet" href="/crypto-stage.css?v=84a40fcd">
+<link rel="stylesheet" href="/crypto-stage.css?v=45ab0f05">
 <link rel="stylesheet" href="/language-menu.css?v=1dfd76e7">
-<link rel="stylesheet" href="/site-footer.css?v=ebfa71bd">
+<link rel="stylesheet" href="/site-footer.css?v=fd4bbcfc">
 <style>
   /* Touch layout and readable token information */
   .shell :is(.top a,.badge,.mkt-b,.sharebar .sb-btn,.addr button,.rotabo-language-picker summary){min-height:44px}
@@ -410,6 +410,20 @@
   .hero.cs-hero .sharebar .sb-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff;}
   .hero.cs-hero .sharebar .sb-btn:hover{color:#ffd41a;border-color:#ffd41a;}
   .hero.cs-hero :is(a,button,summary):focus-visible{outline-color:#ffd41a;}
+  #how .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+  /* The buy block, on the violet stage. */
+  .hero.cs-hero .buy{margin:16px auto 0;max-width:620px;}
+  .hero.cs-hero .buy[hidden]{display:none;}
+  .hero.cs-hero .buy-main{
+    display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;
+    padding:13px 18px;border-radius:14px;text-decoration:none;
+    background:#fff;color:#7c2596;font-weight:800;font-size:1.06rem;
+    box-shadow:0 16px 36px -16px rgba(20,4,30,.85);transition:transform .15s ease;
+  }
+  .hero.cs-hero .buy-main:hover{transform:translateY(-1px);}
+  .hero.cs-hero .buy-main img{width:24px;height:24px;display:block;}
+  .hero.cs-hero .buy .mkt-k{margin-top:16px;}
+  @media(min-width:601px){.hero.cs-hero .buy-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}}
   @media(max-width:600px){
     .hero.cs-hero{padding:22px 14px 34px;}
     .hero.cs-hero .gems svg{width:64px;}
@@ -453,7 +467,7 @@
   </div>
 </div>
 
-<div class="rotabo-top-origin" style="flex-wrap:wrap;row-gap:.25rem"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span><a class="rotabo-top-x" href="https://x.com/Rotaboapp" target="_blank" rel="noopener me" aria-label="Rotabo on X (@Rotaboapp)" lang="en" dir="ltr" translate="no" style="display:inline-flex;align-items:center;gap:.35em;margin-inline-start:.75em;padding:.1em .6em;border-radius:999px;background:#000;color:#fff;font:600 .78rem/1.4 system-ui,sans-serif;text-decoration:none;white-space:nowrap"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="display:block;fill:currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@Rotaboapp</a><span class="top-visits" data-footer-visits=""><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span></div>
+<div class="rotabo-top-origin" style="flex-wrap:wrap;row-gap:.25rem"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span><a class="rotabo-top-x" href="https://x.com/Rotaboapp" target="_blank" rel="noopener me" aria-label="Rotabo on X (@Rotaboapp)" lang="en" dir="ltr" translate="no" style="display:inline-flex;align-items:center;gap:.35em;margin-inline-start:.75em;padding:.1em .6em;border-radius:999px;background:#000;color:#fff;font:600 .78rem/1.4 system-ui,sans-serif;text-decoration:none;white-space:nowrap"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="display:block;fill:currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@Rotaboapp</a><span class="top-visits" data-footer-visits=""><span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span><span class="top-online"><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span></span></div>
 <main class="shell">
 
   <div class="hero cs-stage cs-hero" data-mint="9gP7HzCe5bhwZbE1XWhAn1yQjcKYqdCEdYgoig5Tpump">
@@ -524,6 +538,25 @@
         <button type="button" id="copyBtn" data-i18n="crypto.copy" hidden>پتہ کاپی کریں</button>
       </div>
 
+      <!-- Where to buy it. pump.fun is where the coin lives; the four under it
+           all trade the same pool (Jupiter routes straight through it), so a
+           reader can use whichever wallet or terminal they already have.
+           Every href carries the mint and is written by build-crypto.mjs. -->
+      <div class="buy" id="buy">
+        <a class="buy-main" href="https://pump.fun/coin/9gP7HzCe5bhwZbE1XWhAn1yQjcKYqdCEdYgoig5Tpump" target="_blank" rel="noopener">
+          <img src="/pumpfun-logo.png" alt="" width="24" height="24" decoding="async"><span data-i18n="crypto.buy">pump.fun پر خریدیں</span></a>
+        <div class="mkt-k" data-i18n="crypto.where_buy">کہاں سے خریدیں</div>
+        <div class="mkt-row buy-row">
+          <a class="mkt-b" href="https://jup.ag/swap/SOL-9gP7HzCe5bhwZbE1XWhAn1yQjcKYqdCEdYgoig5Tpump" target="_blank" rel="noopener">
+            <img src="/jupiter-logo.png" alt="" width="21" height="21" loading="lazy" decoding="async">Jupiter</a>
+          <a class="mkt-b" href="https://gmgn.ai/sol/token/9gP7HzCe5bhwZbE1XWhAn1yQjcKYqdCEdYgoig5Tpump" target="_blank" rel="noopener">
+            <img src="/gmgn-logo.png" alt="" width="21" height="21" loading="lazy" decoding="async">GMGN</a>
+          <a class="mkt-b" href="https://neo.bullx.io/terminal?chainId=1399811149&amp;address=9gP7HzCe5bhwZbE1XWhAn1yQjcKYqdCEdYgoig5Tpump" target="_blank" rel="noopener">
+            <img src="/bullx-logo.png" alt="" width="21" height="21" loading="lazy" decoding="async">BullX</a>
+          <a class="mkt-b" href="https://web3.okx.com/token/solana/9gP7HzCe5bhwZbE1XWhAn1yQjcKYqdCEdYgoig5Tpump" target="_blank" rel="noopener">
+            <img src="/okx-logo.png" alt="" width="21" height="21" loading="lazy" decoding="async">OKX</a>
+        </div>
+      </div>
       <!-- The hrefs all carry the mint, so they are written by
            scripts/build-crypto.mjs like everything else on this page that
            does, and the whole block is hidden when there is no mint: before
@@ -610,6 +643,20 @@
     </div>
   </section>
 
+  <section id="how">
+    <h2 data-i18n="crypto.how_h">اسے کیسے خریدیں</h2>
+    <p class="sub" data-i18n="crypto.how_sub">چار مرحلے۔ پہلی بار پورا کام دس منٹ کے قریب لیتا ہے اور اس کے بعد ایک منٹ سے کم۔</p>
+    <div class="grid">
+      <div class="card"><span class="num">1</span><h3 data-i18n="crypto.step1_h">Solana والٹ لیں</h3>
+        <p data-i18n="crypto.step1_p">Phantom یا Solflare، فون ایپ کے طور پر یا براؤزر ایکسٹینشن کے طور پر۔ ریکوری فقرہ کاغذ پر لکھیں اور کبھی کہیں اور ٹائپ نہ کریں۔</p></div>
+      <div class="card"><span class="num">2</span><h3 data-i18n="crypto.step2_h">اس میں کچھ SOL ڈالیں</h3>
+        <p data-i18n="crypto.step2_p">کسی بھی ایکسچینج سے SOL خریدیں اور اپنے والٹ کے پتے پر بھیجیں، یا خود والٹ کے اندر خریدیں۔ نیٹ ورک فیس کے لیے تھوڑا بچا رکھیں۔</p></div>
+      <div class="card"><span class="num">3</span><h3 data-i18n="crypto.step3_h">سرکاری لنک کھولیں</h3>
+        <p data-i18n="crypto.step3_p">اوپر والا بٹن استعمال کریں، یا اس صفحے کا کنٹریکٹ پتہ pump.fun میں چسپاں کریں۔ اسے حرف بہ حرف جانچیں۔</p></div>
+      <div class="card"><span class="num">4</span><h3 data-i18n="crypto.step4_h">تبادلہ کریں</h3>
+        <p data-i18n="crypto.step4_p">لکھیں کہ کتنا SOL خرچ کرنا ہے اور اپنے والٹ میں تصدیق کریں۔ بس اتنا ہی۔</p></div>
+    </div>
+  </section>
   <section id="safety">
     <h2 data-i18n="crypto.safe_h">کچھ بھی خریدنے سے پہلے</h2>
 
@@ -692,7 +739,7 @@
         <span class="mp-gc-tag">Restaurant · Schaffhausen</span>
       </a>
     </div>
-<script defer src="/footer-visits.js?v=2892df93"></script>
+<script defer src="/footer-visits.js?v=df7d20f2"></script>
   </div>
 </footer>
 

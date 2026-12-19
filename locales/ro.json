@@ -1162,6 +1162,7 @@
     "chg24": "Variație 24h",
     "vol24": "Volum 24h",
     "live_data": "Date de piață live",
+    "where_buy": "Unde poți cumpăra",
     "mkt_note": "Există un singur pool: cel de pe pump.fun, de mai sus. Jupiter dă direct prin el, deci un portofel care rutează prin Jupiter ajunge la aceeași monedă. Graficele au găsit singure pool-ul, iar Solscan e pur și simplu lanțul însuși — nimic din toate astea nu e o listare cerută de cineva.",
     "what_h": "Ce este",
     "what_sub": "Spus pe șleau, fiindcă varianta pe șleau e cea care merită citită.",

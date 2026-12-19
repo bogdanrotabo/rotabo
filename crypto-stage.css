@@ -269,3 +269,13 @@
 /* Right-to-left: the arrow points the way the reader reads. */
 [dir="rtl"] .cs-stage .cs-cta span[aria-hidden]{transform:scaleX(-1);}
 .cs-home .cs-stats{margin-top:clamp(18px,2.4vw,28px);}
+
+/* The buy button carries pump.fun's mark; the row under it the other places. */
+.cs-stage .cs-cta img{width:22px;height:22px;display:block;border-radius:5px;}
+.cs-k-row{margin-top:14px;}
+.cs-k-row + .cs-links{margin-top:8px;}
+.cs-more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 0;font-size:.86rem;}
+.cs-stage .cs-more a{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:#fff;font-weight:700;text-decoration:none;opacity:.9;}
+.cs-stage .cs-more a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px;}
+.cs-more img{width:16px;height:16px;border-radius:4px;display:block;}
+[dir="rtl"] .cs-stage .cs-more span[aria-hidden]{display:inline-block;transform:scaleX(-1);}

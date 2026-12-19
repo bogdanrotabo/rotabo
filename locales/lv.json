@@ -1149,6 +1149,7 @@
     "chg24": "24 h izmaiņas",
     "vol24": "24 h apjoms",
     "live_data": "Tirgus dati reāllaikā",
+    "where_buy": "Kur iegādāties",
     "mkt_note": "Ir viens vienīgs pūls: augstāk minētais pump.fun pūls. Jupiter maina tieši caur to, tāpēc maks, kas iet caur Jupiter, nonāk pie tās pašas monētas. Grafiki paši atrada pūlu, un Solscan vienkārši ir pati ķēde — nekas no tā nav kotācija, ko kāds būtu pieteicis.",
     "what_h": "Kas tas ir",
     "what_sub": "Pateikts vienkārši, jo vienkāršā versija ir tā, kuru ir vērts izlasīt.",
