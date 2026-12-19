@@ -1160,6 +1160,7 @@
     "chg24": "Cambio 24 h",
     "vol24": "Volumen 24 h",
     "live_data": "Datos de mercado en vivo",
+    "where_buy": "Dónde comprar",
     "mkt_note": "Hay un solo pool: el de pump.fun, arriba. Jupiter intercambia directamente a través de él, así que una cartera que enruta por Jupiter llega a la misma moneda. Los gráficos encontraron el pool por su cuenta, y Solscan es sencillamente la propia cadena — nada de esto es un listado que alguien haya solicitado.",
     "what_h": "Qué es esto",
     "what_sub": "Dicho llanamente, porque la versión llana es la que merece leerse.",

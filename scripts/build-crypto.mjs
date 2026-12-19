@@ -79,6 +79,17 @@ const despre = MINT
     "alternateName": "Rotabo token"
   }`;
 
+/* Where to buy: pump.fun, where the coin lives, and four places that trade
+   the same pool. Each href carries the mint, on both pages. */
+const CUMPARA = [
+  ["pump.fun link", /href="https:\/\/pump\.fun\/coin\/[^"]*"/g, `href="https://pump.fun/coin/${MINT}"`],
+  ["Jupiter link", /href="https:\/\/jup\.ag\/swap\/SOL-[^"]*"/g, `href="https://jup.ag/swap/SOL-${MINT}"`],
+  ["GMGN link", /href="https:\/\/gmgn\.ai\/sol\/token\/[^"]*"/g, `href="https://gmgn.ai/sol/token/${MINT}"`],
+  ["BullX link", /href="https:\/\/neo\.bullx\.io\/terminal\?chainId=1399811149&amp;address=[^"]*"/g,
+   `href="https://neo.bullx.io/terminal?chainId=1399811149&amp;address=${MINT}"`],
+  ["OKX link", /href="https:\/\/web3\.okx\.com\/token\/solana\/[^"]*"/g, `href="https://web3.okx.com/token/solana/${MINT}"`],
+];
+
 /* Each rule is [what it is, the pattern, what it should be]. A pattern that
    does not match exactly once is a page that changed shape under this script,
    which is an error rather than something to guess around. */
@@ -122,6 +133,9 @@ const REGULI = [
    /<div class="hero cs-stage cs-hero" data-mint="[^"]*">/g,
    `<div class="hero cs-stage cs-hero" data-mint="${MINT}">`],
 ];
+
+REGULI.push(...CUMPARA,
+  ["the buy block", /<div class="buy" id="buy"[^>]*>/g, `<div class="buy" id="buy"${MINT ? "" : " hidden"}>`]);
 
 /* The share row: X, Telegram, WhatsApp and Threads put the address in the
    text they post, exactly as the script's share sheet does -- " Contract:"
@@ -176,7 +190,7 @@ const REGULI_ACASA = [
   ["data-mint", /(<section class="cs-stage cs-home"[^>]*\sdata-mint=")[^"]*(")/g, `$1${MINT}$2`],
   ["the address", /(<code class="cs-mint"[^>]*>)[^<]*(<\/code>)/g, `$1${MINT}$2`],
   ["DexScreener link", /href="https:\/\/dexscreener\.com\/solana\/[^"]*"/g, `href="https://dexscreener.com/solana/${MINT}"`],
-  ["Solscan link", /href="https:\/\/solscan\.io\/token\/[^"]*"/g, `href="https://solscan.io/token/${MINT}"`],
+  ["Solscan link", /href="https:\/\/solscan\.io\/token\/[^"]*"/g, `href="https://solscan.io/token/${MINT}"`],  ...CUMPARA,
 ];
 let bloc = blocuri[0];
 for (const [nume, tipar, cum] of REGULI_ACASA) {

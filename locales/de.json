@@ -1160,6 +1160,7 @@
     "chg24": "24h-Änderung",
     "vol24": "24h-Volumen",
     "live_data": "Live-Marktdaten",
+    "where_buy": "Wo kaufen",
     "mkt_note": "Es gibt einen einzigen Pool: den oben genannten auf pump.fun. Jupiter tauscht direkt darüber, ein Wallet, das über Jupiter leitet, erreicht also denselben Token. Die Charts haben den Pool von selbst gefunden, und Solscan ist schlicht die Kette selbst — nichts davon ist eine Notierung, die jemand beantragt hätte.",
     "what_h": "Was das ist",
     "what_sub": "Schlicht gesagt, weil die schlichte Fassung die lesenswerte ist.",

@@ -228,3 +228,8 @@ footer #mainPartnerBrands .mp-kissmyass img { border-radius: .25rem; }
   font: 600 .78rem/1.4 system-ui, sans-serif; white-space: nowrap;
 }
 .rotabo-top-origin .top-visits bdi { font-weight: 800; font-variant-numeric: tabular-nums; color: #7c2596; }
+.rotabo-top-origin .top-visits > span { display: inline-flex; align-items: center; gap: .35em; }
+.rotabo-top-origin .top-online { padding-inline-start: .55em; border-inline-start: 1px solid #e2c3ee; }
+.rotabo-top-origin .top-online i { width: .5em; height: .5em; border-radius: 50%; background: #32bc78; box-shadow: 0 0 0 0 rgba(50,188,120,.6); animation: rotabo-online 1.8s ease-out infinite; }
+@keyframes rotabo-online { to { box-shadow: 0 0 0 6px rgba(50,188,120,0); } }
+@media (prefers-reduced-motion: reduce) { .rotabo-top-origin .top-online i { animation: none; } }

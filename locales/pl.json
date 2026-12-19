@@ -1149,6 +1149,7 @@
     "chg24": "Zmiana 24h",
     "vol24": "Wolumen 24h",
     "live_data": "Dane rynkowe na żywo",
+    "where_buy": "Gdzie kupić",
     "mkt_note": "Jest jedna pula: ta z pump.fun powyżej. Jupiter wymienia bezpośrednio przez nią, więc portfel, który przechodzi przez Jupiter, trafia do tej samej monety. Wykresy same znalazły pulę, a Solscan to po prostu sam łańcuch — nic z tego nie jest notowaniem, o które ktokolwiek wnioskował.",
     "what_h": "Czym to jest",
     "what_sub": "Powiedziane wprost, bo wersja wprost jest tą, którą warto przeczytać.",
