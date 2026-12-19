@@ -1184,3 +1184,8 @@ body.market-body { margin: 0; min-width: 280px; }
 @media (max-width:900px){.neighbourhood .nb-hero-grid {grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.neighbourhood .nb-hero-grid{padding-block:19px 26px;gap:18px}.neighbourhood .nb-quick {margin-top:16px}.neighbourhood .nb-quick .nb-search-box {flex-basis:100%}.neighbourhood .nb-quick .nb-button{min-height:48px}}
 @media(prefers-reduced-motion:no-preference){.neighbourhood .nb-quick-item,.neighbourhood .nb-action-card{transition:background-color .18s,box-shadow .2s,transform .2s}.neighbourhood .nb-action-card:hover {transform:translateY(-3px);box-shadow:0 16px 34px -16px #37134b70}}
+
+.neighbourhood .rotabo-top-origin{align-items:center;gap:clamp(6px,1vw,16px);flex-wrap:wrap;padding:2px 6px}
+.neighbourhood .nb-crypto-direct{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:22px;background:#f0e3f7;color:#65227e;font-size:.85rem;font-weight:750;text-decoration:none}
+.neighbourhood .nb-crypto-direct:is(:hover,:focus-visible){background:#762994;color:white}
+@media(max-width:370px){.neighbourhood .rotabo-top-origin>span{font-size:.68rem}.neighbourhood .nb-crypto-direct{padding:0 8px}}
