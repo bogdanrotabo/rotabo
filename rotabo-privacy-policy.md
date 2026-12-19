@@ -2,4 +2,4 @@
 
 [Read the current Privacy Policy in your language](https://rotabo.app/privacy.html).
 
-Contact [support@rotabo.app](mailto:support@rotabo.app).
+Contact [rotaboapp@gmail.com](mailto:rotaboapp@gmail.com).

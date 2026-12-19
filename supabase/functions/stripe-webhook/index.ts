@@ -10,7 +10,7 @@ const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const FROM_EMAIL = Deno.env.get("ROTABO_FROM_EMAIL") || "Rotabo <no-reply@rotabo.app>";
 // Replies to any of these go to a mailbox a human reads, not to no-reply@.
-const REPLY_TO_EMAIL = Deno.env.get("ROTABO_REPLY_TO_EMAIL") || "support@rotabo.app";
+const REPLY_TO_EMAIL = Deno.env.get("ROTABO_REPLY_TO_EMAIL") || "rotaboapp@gmail.com";
 // Where to send payments that need a human: sponsorships, and anything
 // that cannot be mapped to an access tier.
 const ADMIN_EMAIL = Deno.env.get("ROTABO_ADMIN_EMAIL");
