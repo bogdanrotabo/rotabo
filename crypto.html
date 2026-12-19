@@ -301,6 +301,51 @@
 </style>
 <link rel="stylesheet" href="/language-menu.css?v=1dfd76e7">
 <link rel="stylesheet" href="/site-footer.css?v=a28d83d9">
+<style>
+  /* Touch layout and readable token information */
+  .shell :is(.top a,.badge,.mkt-b,.sharebar .sb-btn,.addr button,.rotabo-language-picker summary){min-height:44px}
+  .top a,.sharebar .sb-btn:not([hidden]){display:inline-flex;align-items:center;justify-content:center}
+  .top .back{margin-left:0;margin-inline-start:auto;gap:.35em}
+  .shell :is(a,button,summary):focus-visible{outline:3px solid #712589;outline-offset:3px}
+  .addr{text-align:start}
+  #addrV,.idpair b{direction:ltr;unicode-bidi:isolate}
+  #addrV{text-align:left;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;letter-spacing:0}
+  .addr button,.addr button:hover{background:#72238d;color:white}
+  .addr button:active{background:#541568}
+  .hero h1 .g{color:#986200}
+  .shell :is(.card,.warn,.clock,.soul,.lede){overflow-wrap:anywhere}
+  .sharebar .sb-btn{max-width:100%;white-space:normal;line-height:1.25}
+  .sharebar .manual-link{width:100%;padding:10px;font-size:16px;direction:ltr}
+  @media(max-width:1024px){
+    .mkt-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .mkt-b{justify-content:center;min-width:0;padding:10px 6px;gap:6px;font-size:.87rem}
+    .sharebar{padding:12px;gap:8px}
+    .sharebar .sb-btn:not([hidden]){flex:1 1 7rem}
+    .clock{margin-top:19px}
+    .hero{padding-top:16px}
+    .top{padding:9px 0}
+  }
+  @media(max-width:600px){
+    .shell{padding-inline:14px}
+    .top.rotabo-language-header{gap:4px 10px}
+    .top .mark{gap:3px}
+    .top .mark svg{width:20px;height:27px}
+    .top .name{margin-inline-end:auto}
+    .top .back{order:4;flex:1 0 100%;margin:0;justify-content:flex-start}
+    .hero{padding-top:12px}
+    .gems{margin-bottom:12px}
+    .gems svg{width:52px}
+    .badges{gap:7px;margin-top:15px}
+    .badge{padding:6px 10px}
+    .clock,.card,.warn,.soul{padding:16px 13px}
+    .addr{padding:13px;margin-top:12px}
+    .idpair{gap:14px;flex-wrap:wrap}
+    .mkt{margin-top:18px}
+    .cell{min-width:0;flex:1;padding:8px 4px}
+    .digits{gap:5px}
+  }
+  @media(max-width:383px){.mkt-row{grid-template-columns:1fr}.shell .sharebar .sb-btn{flex-basis:100%}}
+</style>
 </head>
 <body>
 
@@ -734,12 +779,18 @@ var TOKEN = {
 
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
+      function manualAddress() {
+        copyBtn.textContent = T('copy_manual', 'Select it above and copy');
+        var range = document.createRange();
+        range.selectNodeContents(document.getElementById('addrV'));
+        var selection = window.getSelection();
+        if (selection) { selection.removeAllRanges(); selection.addRange(range); }
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return manualAddress();
       navigator.clipboard.writeText(TOKEN.MINT).then(function () {
         copyBtn.textContent = T('copied', 'Copied');
         setTimeout(function () { copyBtn.textContent = T('copy', 'Copy address'); }, 1600);
-      }).catch(function () {
-        copyBtn.textContent = T('copy_manual', 'Select it above and copy');
-      });
+      }).catch(manualAddress);
     });
   }
 
@@ -754,7 +805,7 @@ var TOKEN = {
     var bar = document.getElementById('cryptoShare');
     if (!bar) return;
 
-    var URL_ = 'https://rotabo.app/crypto.html';
+    var URL_ = document.querySelector('link[rel=canonical]').href;
     var TEXT = 'Rotabo has a token on Solana.'
       + (TOKEN.MINT ? ' Contract: ' + TOKEN.MINT : '');
 
@@ -775,14 +826,24 @@ var TOKEN = {
       var c = e.target.closest('[data-share-copy]');
       if (!c) return;
       e.preventDefault();
-      if (!navigator.clipboard) return;
+      function manualLink(){
+        var field = bar.querySelector('.manual-link');
+        if (!field) {
+          field = document.createElement('input');
+          field.className = 'manual-link';
+          field.readOnly = true;
+          field.value = URL_;
+          field.setAttribute('aria-label',c.textContent);
+          bar.appendChild(field);
+        }
+        field.focus(); field.select();
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return manualLink();
       var was = c.textContent;
       navigator.clipboard.writeText(URL_).then(function () {
         c.textContent = T('copied', 'Copied');
         setTimeout(function () { c.textContent = was; }, 1800);
-      }).catch(function () {
-        setTimeout(function () { c.textContent = was; }, 1800);
-      });
+      }).catch(manualLink);
     });
   })();
 
