@@ -14,7 +14,7 @@
  * the coin except the address.
  *
  * So the address is also written into the markup, into three descriptions,
- * into the JSON-LD, and into the chart and explorer links --
+ * into the JSON-LD, into the chart and explorer links and into the share links --
  * and because a string copied ten times is a string that goes stale in nine
  * of them, none of those are edited by hand. They are derived from
  * TOKEN.MINT, and --check fails the moment one of them disagrees.
@@ -123,12 +123,21 @@ const REGULI = [
    `<div class="hero cs-stage cs-hero" data-mint="${MINT}">`],
 ];
 
+/* The share row: X, Telegram, WhatsApp and Threads put the address in the
+   text they post, exactly as the script's share sheet does -- " Contract:"
+   and the mint after the sentence, and nothing after it when there is no
+   mint. Four links, one rule; Reddit's title carries no address. */
+REGULI.push(["share-link text (x4)",
+  /Rotabo%20has%20a%20token%20on%20Solana\.(?:%20Contract%3A%20[1-9A-HJ-NP-Za-km-z]*)?/g,
+  `Rotabo%20has%20a%20token%20on%20Solana.${MINT ? `%20Contract%3A%20${MINT}` : ""}`,
+  4]);
+
 let out = src;
 let rele = 0;
-for (const [nume, tipar, cum] of REGULI) {
+for (const [nume, tipar, cum, cate = 1] of REGULI) {
   const gasite = src.match(tipar);
-  if (!gasite || gasite.length !== 1) {
-    console.error(`build-crypto: expected exactly 1 ${nume} in crypto.html, found ${gasite ? gasite.length : 0}.`);
+  if (!gasite || gasite.length !== cate) {
+    console.error(`build-crypto: expected exactly ${cate} ${nume} in crypto.html, found ${gasite ? gasite.length : 0}.`);
     process.exit(2);
   }
   const inainte = out;
