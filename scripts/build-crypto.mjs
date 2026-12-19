@@ -116,7 +116,11 @@ const REGULI = [
    `href="https://solscan.io/token/${MINT}"`],
   ["the block itself",
    /<div class="mkt" id="mkt"[^>]*>/g,
-   `<div class="mkt" id="mkt"${MINT ? "" : " hidden"}>`],
+   `<div class="mkt" id="mkt"${MINT ? "" : " hidden"}>`],  /* The violet stage reads the mint off its own attribute, for the live
+     numbers from DexScreener. */
+  ["stage data-mint",
+   /<div class="hero cs-stage cs-hero" data-mint="[^"]*">/g,
+   `<div class="hero cs-stage cs-hero" data-mint="${MINT}">`],
 ];
 
 let out = src;
@@ -145,14 +149,49 @@ catch (e) {
   process.exit(2);
 }
 
-if (out === src) {
-  console.log(`crypto.html is up to date${MINT ? ` with ${MINT}` : " (no mint yet)"}.`);
+/* The front page carries the token too, between two markers in index.html:
+   the same address, the two links that carry it, and the attribute the live
+   numbers are read with. Everything inside the markers that names the mint is
+   rewritten from TOKEN.MINT, so the front page cannot publish a stale one.
+   With no mint the stage is still written, empty, and crypto-stage.js hides
+   it: there is nothing on the front page to point at before a coin exists. */
+const fisierAcasa = join(root, "index.html");
+const acasa = readFileSync(fisierAcasa, "utf8");
+const scena = /<!-- CRYPTO_STAGE_START[\s\S]*?<!-- CRYPTO_STAGE_END -->/g;
+const blocuri = acasa.match(scena);
+if (!blocuri || blocuri.length !== 1) {
+  console.error(`build-crypto: expected exactly 1 crypto stage in index.html, found ${blocuri ? blocuri.length : 0}.`);
+  process.exit(2);
+}
+const REGULI_ACASA = [
+  ["data-mint", /(<section class="cs-stage cs-home"[^>]*\sdata-mint=")[^"]*(")/g, `$1${MINT}$2`],
+  ["the address", /(<code class="cs-mint"[^>]*>)[^<]*(<\/code>)/g, `$1${MINT}$2`],
+  ["DexScreener link", /href="https:\/\/dexscreener\.com\/solana\/[^"]*"/g, `href="https://dexscreener.com/solana/${MINT}"`],
+  ["Solscan link", /href="https:\/\/solscan\.io\/token\/[^"]*"/g, `href="https://solscan.io/token/${MINT}"`],
+];
+let bloc = blocuri[0];
+for (const [nume, tipar, cum] of REGULI_ACASA) {
+  const gasite = bloc.match(tipar);
+  if (!gasite || gasite.length !== 1) {
+    console.error(`build-crypto: expected exactly 1 ${nume} in the index.html crypto stage, found ${gasite ? gasite.length : 0}.`);
+    process.exit(2);
+  }
+  bloc = bloc.replace(tipar, cum);
+}
+const acasaNou = acasa.replace(scena, () => bloc);
+
+if (out === src && acasaNou === acasa) {
+  console.log(`crypto.html and the index.html stage are up to date${MINT ? ` with ${MINT}` : " (no mint yet)"}.`);
   process.exit(0);
 }
 if (process.argv.includes("--check")) {
-  console.error(`crypto.html is STALE — ${rele} place(s) do not match TOKEN.MINT. ` +
+  console.error(`STALE — ${out !== src ? `crypto.html (${rele} place(s))` : ""}` +
+                `${out !== src && acasaNou !== acasa ? " and " : ""}` +
+                `${acasaNou !== acasa ? "the index.html crypto stage" : ""} do not match TOKEN.MINT. ` +
                 `Run: node scripts/build-crypto.mjs`);
   process.exit(1);
 }
-writeFileSync(fisier, out);
-console.log(`crypto.html: ${rele} place(s) rewritten${MINT ? ` from ${MINT}` : " for no mint"}.`);
+if (out !== src) writeFileSync(fisier, out);
+if (acasaNou !== acasa) writeFileSync(fisierAcasa, acasaNou);
+console.log(`Rewritten from ${MINT || "no mint"}: ${out !== src ? `crypto.html (${rele} place(s))` : ""}` +
+            `${acasaNou !== acasa ? " index.html crypto stage" : ""}.`);

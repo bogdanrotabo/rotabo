@@ -1,7 +1,7 @@
 /* Written by scripts/build-sw.mjs from a hash of everything precached below.
    Do not edit by hand: it was a number someone had to remember to raise, and
    for many deploys nobody did. */
-const CACHE_VERSION = "vcc63ade8c9";
+const CACHE_VERSION = "v9e6f725388";
 const CACHE_NAME = "rotabo-cache-" + CACHE_VERSION;
 
 // Where Google tag gateway serves gtag.js and receives its measurement
@@ -50,6 +50,8 @@ const PRECACHE_URLS = [
   "/lang.js",
   "/bands.css",
   "/bands.js",
+  "/crypto-stage.css",
+  "/crypto-stage.js",
   "/viewer.js",
   "/countries.js",
   "/domains.js",
