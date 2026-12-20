@@ -114,7 +114,7 @@ const REGULI = [
      that gets copied once and then goes stale. The block is hidden without
      a mint: before a coin exists there is nothing on the other end. */
   ["DexScreener link",
-   /href="https:\/\/dexscreener\.com\/solana\/[^"]*"/g,
+   /href="https:\/\/dexscreener\.com\/solana\/(?!az3gutncd5ndjwaiechc4c7umqd2cekacojj6u3x6zdf)[^"]*"/g,
    `href="https://dexscreener.com/solana/${MINT}"`],
   ["GeckoTerminal link",
    /href="https:\/\/www\.geckoterminal\.com\/solana\/(?:tokens|pools)\/[^"]*"/g,
@@ -189,7 +189,7 @@ if (!blocuri || blocuri.length !== 1) {
 const REGULI_ACASA = [
   ["data-mint", /(<section class="cs-stage cs-home"[^>]*\sdata-mint=")[^"]*(")/g, `$1${MINT}$2`],
   ["the address", /(<code class="cs-mint"[^>]*>)[^<]*(<\/code>)/g, `$1${MINT}$2`],
-  ["DexScreener link", /href="https:\/\/dexscreener\.com\/solana\/[^"]*"/g, `href="https://dexscreener.com/solana/${MINT}"`],
+  ["DexScreener link", /href="https:\/\/dexscreener\.com\/solana\/(?!az3gutncd5ndjwaiechc4c7umqd2cekacojj6u3x6zdf)[^"]*"/g, `href="https://dexscreener.com/solana/${MINT}"`],
   ["Solscan link", /href="https:\/\/solscan\.io\/token\/[^"]*"/g, `href="https://solscan.io/token/${MINT}"`],  ...CUMPARA,
 ];
 let bloc = blocuri[0];

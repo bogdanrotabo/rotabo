@@ -279,3 +279,9 @@
 .cs-stage .cs-more a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px;}
 .cs-more img{width:16px;height:16px;border-radius:4px;display:block;}
 [dir="rtl"] .cs-stage .cs-more span[aria-hidden]{display:inline-block;transform:scaleX(-1);}
+
+/* Graduation + promotion pills (2026-12-20) */
+.cs-pills li{display:contents;}
+.cs-stage a.cs-pill{text-decoration:none;cursor:pointer;}
+.cs-pill.cs-grad,.badge.cs-grad{background:rgba(255,212,26,.18);border-color:rgba(255,212,26,.55);}
+.cs-pill.cs-promo,.badge.cs-promo{background:rgba(162,57,201,.22);border-color:rgba(162,57,201,.6);}
