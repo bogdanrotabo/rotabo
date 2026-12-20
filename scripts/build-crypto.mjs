@@ -87,7 +87,7 @@ const CUMPARA = [
   ["GMGN link", /href="https:\/\/gmgn\.ai\/sol\/token\/[^"]*"/g, `href="https://gmgn.ai/sol/token/${MINT}"`],
   ["BullX link", /href="https:\/\/neo\.bullx\.io\/terminal\?chainId=1399811149&amp;address=[^"]*"/g,
    `href="https://neo.bullx.io/terminal?chainId=1399811149&amp;address=${MINT}"`],
-  ["OKX link", /href="https:\/\/web3\.okx\.com\/token\/solana\/[^"]*"/g, `href="https://web3.okx.com/token/solana/${MINT}"`],
+  ["OKX link", /href="https:\/\/web3\.okx\.com\/token\/solana\/[^"]*"(?! data-okx)/g, `href="https://web3.okx.com/token/solana/${MINT}"`],
 ];
 
 /* Each rule is [what it is, the pattern, what it should be]. A pattern that
