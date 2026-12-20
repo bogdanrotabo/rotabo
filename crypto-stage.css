@@ -289,7 +289,7 @@
 /* Live chart (DexScreener embed: candles + live trades). OKX forbids framing, so it gets a button. */
 .cs-chart{position:relative;z-index:1;max-width:1100px;margin:22px auto 0;padding:0 16px;}
 .cs-chart-hero{padding:0;width:100%;}
-.cs-chart-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;}
+.cs-chart-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 10px;}
 .cs-chart .cs-pill{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 13px;border-radius:999px;font-size:.86rem;font-weight:700;color:#fff;}
 .cs-okx{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#000;color:#fff;font-weight:800;font-size:.9rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);}
 .cs-okx img{width:18px;height:18px;border-radius:4px;}
