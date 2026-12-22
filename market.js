@@ -139,6 +139,9 @@
   let dictionary = window.__dict || defaults;
   const renderedHome = state.view === 'home' && !!main.querySelector('#nb-quick-input');
   if (!renderedHome) main.innerHTML = build(state,dictionary,defaults);
+  // The token stage sits above the sponsor box, outside <main>; only the front page shows it.
+  const cryptoStage = document.getElementById('cryptoStage');
+  if (cryptoStage && state.view !== 'home') cryptoStage.hidden = true;
   // Keep navigation in the explicitly chosen language, including query views.
   const localePath = location.pathname.match(/^\/([a-z]{2})\//);
   if (localePath) {
