@@ -83,7 +83,11 @@ const despre = MINT
    the same pool. Each href carries the mint, on both pages. */
 const CUMPARA = [
   ["pump.fun link", /href="https:\/\/pump\.fun\/coin\/[^"]*"/g, `href="https://pump.fun/coin/${MINT}"`],
-  ["Jupiter link", /href="https:\/\/jup\.ag\/swap\/SOL-[^"]*"/g, `href="https://jup.ag/swap/SOL-${MINT}"`],
+  /* Jupiter dropped the /swap/SOL-<mint> form: it now opens SOL -> USDC and
+     ignores the mint. The query form is the one that selects the coin. The
+     pattern takes both, so a page still carrying the old link is rewritten. */
+  ["Jupiter link", /href="https:\/\/jup\.ag\/swap[^"]*"/g,
+   `href="https://jup.ag/swap?sell=So11111111111111111111111111111111111111112&amp;buy=${MINT}"`],
   ["GMGN link", /href="https:\/\/gmgn\.ai\/sol\/token\/[^"]*"/g, `href="https://gmgn.ai/sol/token/${MINT}"`],
   ["BullX link", /href="https:\/\/neo\.bullx\.io\/terminal\?chainId=1399811149&amp;address=[^"]*"/g,
    `href="https://neo.bullx.io/terminal?chainId=1399811149&amp;address=${MINT}"`],
