@@ -4,3 +4,6 @@
 .ge-tools img{display:block;width:100px;height:auto;max-width:none}
 .ge-tools a{font-weight:700;color:#67217f;text-decoration:underline}
 @media(max-width:540px){.ge-tools{flex-direction:column;align-items:flex-start;gap:.7rem}#official-partners{margin:.1rem .45rem .25rem}}
+/* Draw the arrow independently of the visitor's symbol fonts. */
+#official-partners b{display:block;width:9px;height:9px;border-block-start:2px solid currentColor;border-right:2px solid currentColor;position:relative;font-size:0;box-sizing:border-box}
+#official-partners b::before{content:"";position:absolute;top:-1px;right:-1px;width:12px;height:2px;transform-origin:100% 50%;transform:rotate(-45deg);background:currentColor}
