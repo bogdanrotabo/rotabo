@@ -1,0 +1,6 @@
+#official-partners{display:inline-flex;align-items:center;justify-content:center;gap:.45em;background:#ffd41a;color:#371749;border:1px solid #ebc111;border-radius:22px;padding:.32em .95em;margin-inline-end:.8em;font:750 .87rem/1.45 system-ui,sans-serif;text-decoration:none;text-align:center;max-width:100%;box-sizing:border-box}
+#official-partners:hover,#official-partners:focus-visible{background:#48145f;color:#fff;border-color:#48145f}
+.ge-tools{display:flex;align-items:center;gap:1.5rem;background:#fff;border:1px solid #ead8f1;border-inline-start:5px solid #7c2d9c;border-radius:16px;padding:1.3rem;margin:1.5rem 0;color:#321b3d;line-height:1.55}
+.ge-tools img{display:block;width:100px;height:auto;max-width:none}
+.ge-tools a{font-weight:700;color:#67217f;text-decoration:underline}
+@media(max-width:540px){.ge-tools{flex-direction:column;align-items:flex-start;gap:.7rem}#official-partners{margin:.1rem .45rem .25rem}}

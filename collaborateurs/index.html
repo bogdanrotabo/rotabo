@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partenaires officiels et guides locaux | Rotabo</title>
+<meta name="description" content="Découvrez les ressources locales présentées par Rotabo et proposez une collaboration à votre bibliothèque d’objets.">
+<link rel="canonical" href="https://rotabo.app/collaborateurs/"><link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/collaborateurs/guide.css">
+</head><body>
+<header><a class="brand" href="/fr/" id="home"><img src="/icons/icon-192.png" alt="" width="38" height="38">Rotabo</a><nav><a href="/collaborateurs/" lang="fr">Français</a><a href="?lang=ro" lang="ro">Română</a><a href="?lang=en" lang="en">English</a></nav></header>
+<main>
+<section class="intro"><h1 id="title">Partenaires officiels</h1>
+<p id="status">Nous publions ici les partenariats confirmés par les deux parties. Aucun partenariat officiel n’est annoncé pour le moment.</p></section>
+<section class="local"><div>
+<p class="tag" id="label">Guide indépendant · Genève</p><h2 id="place">La Manivelle à la MACO</h2>
+<p id="details">Aux Charmilles, vous pouvez emprunter des objets et demander conseil à l’équipe. Rotabo présente ce lieu à titre informatif, sans accord de partenariat officiel.</p>
+<div class="actions"><a class="btn yellow" id="guide" href="/geneve/">Voir le guide de Genève →</a><a href="https://lamaco.ch/">MACO ↗</a></div></div>
+<a class="mark" href="https://manivelle.ch/"><img src="/geneve/la-manivelle.png" alt="La Manivelle" width="456" height="256">manivelle.ch ↗</a></section>
+<h2 id="invite">Proposer une collaboration</h2>
+<p id="about">Votre association souhaite faire connaître un service de proximité ? Nous pouvons envisager un échange de liens gratuit entre nos sites. Chaque organisation reste libre de choisir son texte et de le retirer.</p>
+<a class="btn" href="mailto:support@rotabo.app?subject=Rotabo%20-%20Collaboration">support@rotabo.app</a>
+</main><footer><a href="/community-partners/" lang="en">Community partners</a><a href="/privacy.html" id="privacy">Confidentialité</a></footer>
+<script>
+const copy = {
+ ro:['Colaboratori oficiali','Aici publicăm colaborările confirmate de ambele părți. Deocamdată nu este anunțată nicio colaborare oficială.','Ghid independent · Geneva','La Manivelle la MACO','În cartierul Charmilles poți împrumuta obiecte și cere sfatul echipei. Rotabo prezintă acest loc cu titlu informativ, fără un parteneriat oficial.','Ghidul Genevei în franceză →','Propune o colaborare','Vrei să faci cunoscut un serviciu local? Putem discuta despre un schimb gratuit de linkuri între site-uri. Fiecare organizație poate alege textul și îl poate retrage oricând.','Confidențialitate'],
+ en:['Official partners','We list partnerships here once both sides agree. No official partnerships have been announced yet.','Independent guide · Geneva','La Manivelle at the MACO','At the Charmilles branch you can borrow items and ask the team for advice. This independent listing does not imply an official partnership.','Geneva guide in French →','Propose a collaboration','Want more people to discover your local service? We can discuss a free exchange of links between our websites. Each organisation chooses its wording and can remove it at any time.','Privacy']
+};
+const lang = new URLSearchParams(location.search).get('lang');
+if (Object.hasOwn(copy,lang)) {
+ document.documentElement.lang = lang;
+ document.getElementById('home').href = lang === 'ro' ? '/ro/' : '/';
+ document.title = copy[lang][0] + ' | Rotabo';
+ ['title','status','label','place','details','guide','invite','about','privacy'].forEach((id,i)=>document.getElementById(id).textContent=copy[lang][i]);
+}
+</script></body></html>

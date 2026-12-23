@@ -38,6 +38,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import market from "../market.js";
+import partnerLabels from "../collaborateurs/navigation.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://rotabo.app";
@@ -268,6 +269,10 @@ for (const code of CODES) {
     }
     const t = translate(s, dict, file);
     s = relink(head(t.s, code, page, dict), code);
+    if (!page) {
+      if (!partnerLabels[code]) throw new Error("Missing partner label for " + code);
+      s = s.replace('<span>Official partners</span>', '<span>' + partnerLabels[code] + '</span>');
+    }
     outputs.set(`${code}/${file}`, s);
     if (t.missing) report.push(`${code}/${file}: ${t.missing} of ${t.count} keys not in locales/${code}.json, left in English`);
   }
