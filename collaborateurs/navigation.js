@@ -16,9 +16,26 @@
   if (typeof document === 'undefined') { module.exports = labels; return; }
   const link = document.getElementById('official-partners');
   if (!link) return;
+  const geneva = document.getElementById('ge-local');
+  const translations = {
+    fr:['Emprunt d’outils et conseils sur place','Catalogue','Tarifs','Horaires et accès','Guide PDF','Affiche FR','Guide indépendant de Rotabo'],
+    ro:['Împrumut de unelte și sfaturi la fața locului','Catalog','Tarife','Program și acces','Ghid PDF','Afiș FR','Ghid independent Rotabo'],
+    en:['Borrow tools and ask for advice in person','Catalogue','Fees','Hours and directions','PDF guide','Poster FR','Independent Rotabo guide'],
+    de:['Werkzeuge ausleihen und vor Ort beraten lassen','Katalog','Tarife','Öffnungszeiten und Anfahrt','PDF-Ratgeber','Plakat FR','Unabhängiger Rotabo-Ratgeber'],
+    it:['Prestito di attrezzi e consigli sul posto','Catalogo','Tariffe','Orari e accesso','Guida PDF','Manifesto FR','Guida indipendente di Rotabo'],
+    es:['Préstamo de herramientas y asesoramiento presencial','Catálogo','Tarifas','Horario y acceso','Guía PDF','Cartel FR','Guía independiente de Rotabo'],
+    pt:['Empréstimo de ferramentas e orientação no local','Catálogo','Preços','Horário e acesso','Guia PDF','Cartaz FR','Guia independente da Rotabo']
+  };
+  if (geneva) geneva.hidden = !document.querySelector('#nb-main .nb-hero');
   function localize() {
     const lang = document.documentElement.lang;
     link.querySelector('span').textContent = labels[lang] || labels.en;
+    if (geneva && !geneva.hidden) {
+      geneva.lang = Object.hasOwn(translations,lang) ? lang : 'fr';
+      geneva.querySelectorAll('[data-ge]').forEach(el => {
+        el.textContent = translations[geneva.lang][el.dataset.ge];
+      });
+    }
     link.href = '/collaborateurs/' + (lang === 'ro' || lang === 'en' ? '?lang=' + lang : '');
   }
   localize();
