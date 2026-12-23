@@ -829,9 +829,9 @@
     "offer_title": "لدي ما أقدمه",
     "offer_text": "قدّم خدمة أو غرضًا أو مساعدة، ودع من يحتاجها يجدك.",
     "offer_btn": "انشر ما تقدمه",
-    "crypto_title": "Rotabo <span class=\"g\">Crypto</span>",
+    "crypto_title": "Rotabo <span class=\"g\">Community Token</span>",
     "crypto_text": "عملة Rotabo، على شبكة Solana.",
-    "crypto_btn": "افتح Rotabo Crypto"
+    "crypto_btn": "افتح Rotabo Community Token"
   },
   "posters": {
     "back": "العودة إلى rotabo.app",

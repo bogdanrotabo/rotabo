@@ -614,9 +614,9 @@
     "offer_title": "Van mit ajánlanom",
     "offer_text": "Ajánljon szolgáltatást, tárgyat vagy segítséget, és találják meg azok, akiknek kell.",
     "offer_btn": "Tedd közzé, mit kínálsz",
-    "crypto_title": "Rotabo <span class=\"g\">Crypto</span>",
+    "crypto_title": "Rotabo <span class=\"g\">Community Token</span>",
     "crypto_text": "A Rotabo token, a Solana hálózaton.",
-    "crypto_btn": "Rotabo Crypto megnyitása"
+    "crypto_btn": "Rotabo Community Token megnyitása"
   },
   "posters": {
     "back": "Vissza a rotabo.app oldalra",

@@ -614,9 +614,9 @@
     "offer_title": "Għandi xi ħaġa x'noffri",
     "offer_text": "Offri servizz, oġġett jew għajnuna, u ħalli lil min għandu bżonnu jsibek.",
     "offer_btn": "Ippubblika dak li toffri",
-    "crypto_title": "Rotabo <span class=\"g\">Crypto</span>",
+    "crypto_title": "Rotabo <span class=\"g\">Community Token</span>",
     "crypto_text": "It-token Rotabo, fuq in-netwerk Solana.",
-    "crypto_btn": "Iftaħ Rotabo Crypto"
+    "crypto_btn": "Iftaħ Rotabo Community Token"
   },
   "posters": {
     "back": "Lura għal rotabo.app",

@@ -614,9 +614,9 @@
     "offer_title": "Nekaj lahko ponudim",
     "offer_text": "Ponudite storitev, stvar ali pomoč in naj vas najdejo tisti, ki to potrebujejo.",
     "offer_btn": "Objavi, kaj ponujaš",
-    "crypto_title": "Rotabo <span class=\"g\">Crypto</span>",
+    "crypto_title": "Rotabo <span class=\"g\">Community Token</span>",
     "crypto_text": "Žeton Rotabo, v omrežju Solana.",
-    "crypto_btn": "Odprite Rotabo Crypto"
+    "crypto_btn": "Odprite Rotabo Community Token"
   },
   "posters": {
     "back": "Nazaj na rotabo.app",
