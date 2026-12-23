@@ -219,7 +219,7 @@ function head(s, code, page, dict) {
   } else if (page === "crypto.html") {
     const lede = plain(dict.crypto.lede);
     const first = lede.split(/(?<=[.!?])\s+|(?<=。)/)[0];
-    title = "Rotabo Crypto — " + (first.length < 24 ? lede : first);
+    title = "Rotabo Community Token — " + (first.length < 24 ? lede : first);
     desc = plain(dict.crypto.k_addr) + ": " + CRYPTO_MINT + " — " + lede;
   } else {
     title = plain(dict.posters.title) + " — rotabo.app";
