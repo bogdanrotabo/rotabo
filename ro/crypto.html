@@ -260,6 +260,16 @@
   .soul p.lead{font-size:1.09rem;color:var(--text-dark);}
   @media (min-width:560px){ .soul{padding:36px 34px;} }
 
+  /* ------------------------------------------------------------ gallery */
+  .life-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .life-card{margin:0;background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;}
+  .life-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--border);}
+  .life-card figcaption{padding:16px 18px 20px;}
+  .life-card b{font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--diamond-a);}
+  .life-card h3{margin:6px 0 8px;font-size:1.08rem;font-weight:800;line-height:1.25;color:var(--text-dark);}
+  .life-card p{margin:0;color:var(--text-body);font-size:.96rem;line-height:1.55;}
+  .life-credit{margin:16px 0 0;font-size:.8rem;color:var(--text-eyebrow);}
+
   /* -------------------------------------------------------------- cards */
   section{padding:46px 0 0;}
   h2{
@@ -627,6 +637,62 @@
     <p class="lead" data-i18n="crypto.soul_p1">Rotabo e un loc unde doi oameni se găsesc: unul care are nevoie de o oră, de o mână de ajutor, de o pricepere sau de o unealtă, și unul care le are. Nimic mai măreț de atât — și nici mai mic, fiindcă așa se fac de fapt cele mai multe lucruri.</p>
     <p data-i18n="crypto.soul_p2">Ăsta e primul token care poartă numele Rotabo. Nu conectează el pe nimeni; oamenii fac asta. El poartă numele, iar în spatele numelui e o piață care există, în treizeci și opt de limbi, folosită de oameni care n-o să spună niciodată cuvântul „token”.</p>
     <p data-i18n="crypto.soul_p3">Asta e tot. Fără nicio promisiune — doar singurul lucru pe care majoritatea monedelor nu-l au: ceva real spre care să arate.</p>
+  </section>
+
+  <section id="life" lang="en" dir="ltr" translate="no">
+    <h2>Twelve times somebody needed a hand</h2>
+    <p class="sub">None of these people will ever say the word "token". That is rather the point.</p>
+    <div class="life-grid">
+      <figure class="life-card">
+        <img src="/crypto-life/01.webp" width="960" height="720" alt="A man sits on the floor buried in flat-pack panels while a neighbour in overalls arrives at the door with a drill and a toolbox." loading="lazy" decoding="async">
+        <figcaption><b>01 / 12</b><h3>Step 14 of 9.</h3><p>He was sure he needed no help. Then the wardrobe needed a door. Someone three streets away owns a drill and the patience he ran out of at step six.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/02.webp" width="960" height="720" alt="A young couple pushes a purple sofa wedged in a stairwell while an older man calmly guides it from the top with a rope." loading="lazy" decoding="async">
+        <figcaption><b>02 / 12</b><h3>Pivot.</h3><p>The sofa has been stuck on these stairs since breakfast. It takes one person who has done this before, and he lives next door.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/03.webp" width="960" height="720" alt="A man in pyjamas stands locked out on a balcony as a neighbour arrives below carrying a ladder and gives a thumbs up." loading="lazy" decoding="async">
+        <figcaption><b>03 / 12</b><h3>The door closed. The key stayed in.</h3><p>It is 6:40. He is in pyjamas, holding a coffee, on the wrong side of his own balcony. Somebody nearby has a ladder and has asked no questions.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/04.webp" width="960" height="720" alt="In a rainy car park a stranger in a yellow raincoat connects jumper cables to a woman&#x27;s car while her umbrella turns inside out." loading="lazy" decoding="async">
+        <figcaption><b>04 / 12</b><h3>It was fine yesterday.</h3><p>The battery chose a car park, in the rain, on a Monday. A stranger with two cables needed four minutes. She needed exactly that stranger.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/05.webp" width="960" height="720" alt="A teenage girl helps a grandmother hold her phone properly during a video call, with tea and knitting on the table." loading="lazy" decoding="async">
+        <figcaption><b>05 / 12</b><h3>Technical support, level grandma.</h3><p>She was holding it the wrong way round and the grandchild was waving at her chin. One patient teenager, ten minutes, and now she calls every day. Twice.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/06.webp" width="960" height="720" alt="A young man tangled in leads walks six dogs in a park while their owner, with her leg in a cast, laughs from a bench." loading="lazy" decoding="async">
+        <figcaption><b>06 / 12</b><h3>Six dogs, one volunteer.</h3><p>Her leg is in plaster for six weeks. The dogs do not accept this. He offered an hour and has been walked by them ever since.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/07.webp" width="960" height="720" alt="Water sprays from under a kitchen sink as the owner shelters under a pot and a calm plumber fixes the pipe." loading="lazy" decoding="async">
+        <figcaption><b>07 / 12</b><h3>It is only a small drip.</h3><p>It was not a small drip. He found a pot, then a duck. She found the valve in eleven seconds, which is what knowing how looks like.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/08.webp" width="960" height="720" alt="A woman hammers a nail with a shoe into a wall full of failed holes while a neighbour offers a power drill at the door." loading="lazy" decoding="async">
+        <figcaption><b>08 / 12</b><h3>A drill works about twelve minutes in its whole life.</h3><p>She needed one hole. She made nine, with a shoe. The drill was next door the entire time, doing nothing, like most drills.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/09.webp" width="960" height="720" alt="A confused man stares at an official letter at a kitchen table while a woman with glasses explains it, pointing with a pen." loading="lazy" decoding="async">
+        <figcaption><b>09 / 12</b><h3>A letter, allegedly in a language.</h3><p>Three pages, two stamps, one deadline. He understood his own name. She has read a hundred of these and explains it over one coffee.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/10.webp" width="960" height="720" alt="A dad despairs over a collapsed birthday cake at a garden party as a neighbour in a baker&#x27;s apron brings a tall new one." loading="lazy" decoding="async">
+        <figcaption><b>10 / 12</b><h3>The cake had other plans.</h3><p>He followed the video. The video lied. Twenty minutes before the candles, a neighbour in an apron walked in and saved a seventh birthday.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/11.webp" width="960" height="720" alt="A small elderly man faces a giant hedge with tiny scissors while a gardener arrives with a hedge trimmer and a ladder." loading="lazy" decoding="async">
+        <figcaption><b>11 / 12</b><h3>The hedge is winning.</h3><p>He started in March with the small scissors. The hedge started earlier. She has the big trimmer, a ladder and a free Saturday.</p></figcaption>
+      </figure>
+      <figure class="life-card">
+        <img src="/crypto-life/12.webp" width="960" height="720" alt="An old man in a cardigan repairs a girl&#x27;s flat bicycle tyre with two spoons while she watches, a cat sitting in his toolbox." loading="lazy" decoding="async">
+        <figcaption><b>12 / 12</b><h3>Fixed with two spoons.</h3><p>Flat tyre, long face, school in ten minutes. He retired from the garage in 2009 and has been waiting for exactly this.</p></figcaption>
+      </figure>
+    </div>
+    <p class="life-credit">Original illustrations, AI-generated for Rotabo.</p>
   </section>
 
   <section id="what">
