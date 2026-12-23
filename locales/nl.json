@@ -836,9 +836,9 @@
     "offer_title": "Ik heb iets aan te bieden",
     "offer_text": "Bied een dienst, een voorwerp of hulp aan, en word gevonden door wie het nodig heeft.",
     "offer_btn": "Plaats wat u aanbiedt",
-    "crypto_title": "Rotabo <span class=\"g\">Crypto</span>",
+    "crypto_title": "Rotabo <span class=\"g\">Community Token</span>",
     "crypto_text": "De Rotabo-token, op het Solana-netwerk.",
-    "crypto_btn": "Rotabo Crypto openen"
+    "crypto_btn": "Rotabo Community Token openen"
   },
   "posters": {
     "back": "Terug naar rotabo.app",

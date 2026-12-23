@@ -836,9 +836,9 @@
     "offer_title": "J'ai quelque chose à offrir",
     "offer_text": "Proposez un service, un objet ou un coup de main, et soyez trouvé par ceux qui en ont besoin.",
     "offer_btn": "Publier ce que vous offrez",
-    "crypto_title": "Rotabo <span class=\"g\">Crypto</span>",
+    "crypto_title": "Rotabo <span class=\"g\">Community Token</span>",
     "crypto_text": "Le jeton Rotabo, sur le réseau Solana.",
-    "crypto_btn": "Ouvrir Rotabo Crypto"
+    "crypto_btn": "Ouvrir Rotabo Community Token"
   },
   "posters": {
     "back": "Retour à rotabo.app",

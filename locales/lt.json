@@ -614,9 +614,9 @@
     "offer_title": "Turiu ką pasiūlyti",
     "offer_text": "Pasiūlykite paslaugą, daiktą ar pagalbą, ir tegul jus randa tie, kam to reikia.",
     "offer_btn": "Paskelbk, ką siūlai",
-    "crypto_title": "Rotabo <span class=\"g\">Crypto</span>",
+    "crypto_title": "Rotabo <span class=\"g\">Community Token</span>",
     "crypto_text": "Rotabo žetonas Solana tinkle.",
-    "crypto_btn": "Atidaryti Rotabo Crypto"
+    "crypto_btn": "Atidaryti Rotabo Community Token"
   },
   "posters": {
     "back": "Atgal į rotabo.app",
