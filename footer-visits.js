@@ -1,6 +1,6 @@
-// Keep the official Telegram profile separate from share actions and the token bot.
+// Keep official profile links separate from share actions and the token bot.
 document.querySelectorAll('.rotabo-top-origin .rotabo-top-tt').forEach(tiktok => {
-  if (tiktok.parentElement.querySelector('a[href="https://t.me/rotabotoken"]')) return;
+  if (tiktok.parentElement.querySelector('.rotabo-top-tg')) return;
   const telegram = tiktok.cloneNode(false);
   telegram.removeAttribute('id');
   telegram.className = 'rotabo-top-tg';
@@ -9,7 +9,15 @@ document.querySelectorAll('.rotabo-top-origin .rotabo-top-tt').forEach(tiktok =>
   telegram.title = '@rotabotoken';
   telegram.style.background = '#006da3';
   telegram.innerHTML = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 3.2 2.4 10.7c-1.5.6-1.5 1.4-.3 1.8l5 1.6L18.7 7c.5-.3.9-.1.5.3L9.8 16l-.4 5 3.3-3.2 5.2 3.8c1 .5 1.7.2 2-1l3.4-15.9c.3-1.3-.4-2-1.5-1.5Z"/></svg>Telegram';
-  tiktok.after(telegram);
+  const facebook = tiktok.cloneNode(false);
+  facebook.removeAttribute('id');
+  facebook.className = 'rotabo-top-fb';
+  facebook.href = 'https://www.facebook.com/support.rotaboapp';
+  facebook.setAttribute('aria-label', 'Rotabo App on Facebook');
+  facebook.title = 'Rotabo App';
+  facebook.style.background = '#145ac2';
+  facebook.innerHTML = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 23V13h3.4l.6-4h-4V6.5C14 5.4 14.4 5 16 5h2V1.4C17.3 1.2 16 1 14.6 1 11.4 1 9.5 3 9.5 6.3V9H6v4h3.5v10Z"/></svg>Facebook';
+  tiktok.after(telegram, facebook);
 });
 
 // Keep the support mailbox available across localized footers.
