@@ -1,3 +1,15 @@
+// Keep the support mailbox available across localized footers.
+(() => {
+  const contact = document.querySelector('footer a[href="mailto:rotaboapp@gmail.com"]');
+  if (!contact || contact.parentElement.querySelector('a[href="mailto:support@rotabo.app"]')) return;
+  const support = document.createElement('a');
+  support.href = 'mailto:support@rotabo.app';
+  support.dir = 'ltr';
+  support.textContent = 'support@rotabo.app';
+  if (contact.closest('.nb-contact-line')) contact.after(document.createElement('br'), support);
+  else contact.after(support);
+})();
+
 (() => {
   'use strict';
   const meter = document.querySelector('[data-footer-visits]');
