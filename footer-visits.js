@@ -17,7 +17,22 @@ document.querySelectorAll('.rotabo-top-origin .rotabo-top-tt').forEach(tiktok =>
   facebook.title = 'Rotabo App';
   facebook.style.background = '#145ac2';
   facebook.innerHTML = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 23V13h3.4l.6-4h-4V6.5C14 5.4 14.4 5 16 5h2V1.4C17.3 1.2 16 1 14.6 1 11.4 1 9.5 3 9.5 6.3V9H6v4h3.5v10Z"/></svg>Facebook';
-  tiktok.after(telegram, facebook);
+  const discord = tiktok.cloneNode(false);
+  discord.removeAttribute('id');
+  discord.className = 'rotabo-top-discord';
+  discord.href = 'https://discord.gg/kKAgBZnjv';
+  discord.setAttribute('aria-label', 'Discord (Rotabo)');
+  discord.title = 'Rotabo';
+  discord.style.background = '#4852cc';
+  discord.textContent = 'Discord';
+  const reddit = discord.cloneNode(false);
+  reddit.className = 'rotabo-top-reddit';
+  reddit.href = 'https://www.reddit.com/user/Rotabo-App/';
+  reddit.setAttribute('aria-label', 'Reddit (u/Rotabo-App)');
+  reddit.title = 'u/Rotabo-App';
+  reddit.style.background = '#b33908';
+  reddit.textContent = 'Reddit';
+  tiktok.after(telegram, facebook, discord, reddit);
 });
 
 // Keep the support mailbox available across localized footers.
