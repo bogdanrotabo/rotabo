@@ -1,3 +1,17 @@
+// Keep the official Telegram profile separate from share actions and the token bot.
+document.querySelectorAll('.rotabo-top-origin .rotabo-top-tt').forEach(tiktok => {
+  if (tiktok.parentElement.querySelector('a[href="https://t.me/rotabotoken"]')) return;
+  const telegram = tiktok.cloneNode(false);
+  telegram.removeAttribute('id');
+  telegram.className = 'rotabo-top-tg';
+  telegram.href = 'https://t.me/rotabotoken';
+  telegram.setAttribute('aria-label', 'Rotabo on Telegram (@rotabotoken)');
+  telegram.title = '@rotabotoken';
+  telegram.style.background = '#006da3';
+  telegram.innerHTML = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 3.2 2.4 10.7c-1.5.6-1.5 1.4-.3 1.8l5 1.6L18.7 7c.5-.3.9-.1.5.3L9.8 16l-.4 5 3.3-3.2 5.2 3.8c1 .5 1.7.2 2-1l3.4-15.9c.3-1.3-.4-2-1.5-1.5Z"/></svg>Telegram';
+  tiktok.after(telegram);
+});
+
 // Keep the support mailbox available across localized footers.
 (() => {
   const contact = document.querySelector('footer a[href="mailto:rotaboapp@gmail.com"]');
